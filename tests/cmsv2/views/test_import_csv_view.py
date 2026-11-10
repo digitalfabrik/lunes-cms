@@ -186,4 +186,4 @@ def test_form_explains_the_image_prompt_with_the_job(
 
     content = response.content.decode()
     assert 'class="image-prompt-info"' in content
-    assert f"{image_generation.CONTEXT_NOTE}: Test Job." in content
+    assert "(nur zur Einordnung, nicht abbilden): Test Job." in content
