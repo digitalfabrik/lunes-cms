@@ -241,6 +241,11 @@ LOGIN_URL = "/admin/login/"
 #: The URL or named URL pattern where requests are redirected after login when the
 LOGIN_REDIRECT_URL = "/"
 
+#: The URL or named URL pattern where requests are redirected after logout (see :setting:`django:LOGOUT_REDIRECT_URL`).
+#: ``/`` sends the user to the login and afterwards to the entry point matching their role,
+#: instead of the admin's logout page, whose "log in again" link always leads to the admin.
+LOGOUT_REDIRECT_URL = "/"
+
 
 ############
 # DATABASE #
