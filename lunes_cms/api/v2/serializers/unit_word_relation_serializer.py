@@ -4,6 +4,7 @@ from typing import Optional
 
 from rest_framework import serializers
 
+from ....cmsv2.models.static import PluralArticle
 from ....cmsv2.models.unit import UnitWordRelation
 from ...utils import build_absolute_url
 from .alternative_word_serializer import AlternativeWordSerializer
@@ -18,6 +19,13 @@ class UnitWordRelationSerializer(serializers.ModelSerializer):
     word = serializers.CharField(source="word.word")
     article = serializers.CharField(source="word.singular_article_as_text")
     pronunciation = serializers.CharField(source="word.pronunciation")
+    plural = serializers.CharField(source="word.plural")
+    plural_article = serializers.ChoiceField(
+        source="word.plural_article",
+        choices=PluralArticle.choices,
+        allow_null=True,
+        read_only=True,
+    )
     alternative_words = AlternativeWordSerializer(
         many=True, read_only=True, source="word.alternative_words"
     )
@@ -95,6 +103,8 @@ class UnitWordRelationSerializer(serializers.ModelSerializer):
             "word",
             "article",
             "pronunciation",
+            "plural",
+            "plural_article",
             "alternative_words",
             "images",
             "audio",
