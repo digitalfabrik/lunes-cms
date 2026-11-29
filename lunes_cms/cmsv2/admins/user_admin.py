@@ -217,7 +217,12 @@ class LunesUserAdmin(PermissionLabelMixin, DjangoUserAdmin):
         """
         users = list(queryset)
         invited = [
-            user for user in users if user.email and not user.has_usable_password()
+            user
+            for user in users
+            if user.email
+            and not user.has_usable_password()
+            and user.is_active
+            and user.last_login is None
         ]
         sent = sum(self.send_mail(request, user) for user in invited)
         if sent:
