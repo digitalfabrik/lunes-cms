@@ -11,7 +11,6 @@ from conftest import DocPage
 from playwright.sync_api import expect, Page
 
 USERNAME = "test_lunes_user_edit_permissions"
-PASSWORD = "lunes2024!"
 
 
 @pytest.mark.e2e
@@ -25,7 +24,7 @@ def test_edit_user_permissions(
     request: pytest.FixtureRequest,
 ) -> None:
     request.addfinalizer(lambda: delete_user(USERNAME))
-    add_user(USERNAME, PASSWORD)
+    add_user(USERNAME)
 
     page.goto(f"{base_url}/de/admin/auth/user/")
 

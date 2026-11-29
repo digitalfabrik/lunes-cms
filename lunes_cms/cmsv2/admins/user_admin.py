@@ -1,13 +1,19 @@
 from __future__ import absolute_import, annotations, unicode_literals
 
 import smtplib
+import unicodedata
+from collections.abc import Iterator
 from typing import Any
 
 from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.widgets import FilteredSelectMultiple
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
-from django.contrib.auth.forms import AdminUserCreationForm, UserChangeForm
+from django.contrib.auth.forms import (
+    AdminUserCreationForm,
+    PasswordResetForm,
+    UserChangeForm,
+)
 from django.contrib.auth.models import User
 from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import PermissionDenied
@@ -25,6 +31,47 @@ from lunes_cms.cmsv2.admins.permission_labels import PermissionLabelMixin
 from lunes_cms.cmsv2.models.area import Area
 from lunes_cms.cmsv2.models.review import Review
 from lunes_cms.cmsv2.notifications import notify_units_assigned
+
+
+def is_pending_invitation(user: User) -> bool:
+    """
+    Whether ``user`` was invited but has not set a password yet.
+
+    Only an account that never logged in counts: one that had access and
+    has an unusable password now had it disabled on purpose, so a new link
+    to set a password would let them back in against the admin's will.
+    Inactive accounts could not log in with a new password anyway.
+    """
+    return user.is_active and user.last_login is None and not user.has_usable_password()
+
+
+class LunesPasswordResetForm(PasswordResetForm):
+    """
+    "Forgot password" form that also accepts pending invitations.
+
+    Django's form ignores accounts without a usable password. An invited
+    user whose link expired or was already used would then be stuck: the
+    page for the invalid link tells them to request a new password reset,
+    which would silently send nothing.
+    """
+
+    def get_users(self, email: str) -> Iterator[User]:
+        yield from super().get_users(email)
+        for user in User.objects.filter(email__iexact=email):
+            if is_pending_invitation(user) and _same_email(email, user.email):
+                yield user
+
+
+def _same_email(first: str, second: str) -> bool:
+    """
+    Compare two email addresses the way :class:`PasswordResetForm` does:
+    ``__iexact`` alone also matches addresses that only look alike after
+    the database's case folding, which must not receive the reset link.
+    """
+    return (
+        unicodedata.normalize("NFKC", first).casefold()
+        == unicodedata.normalize("NFKC", second).casefold()
+    )
 
 
 class LunesUserCreationForm(AdminUserCreationForm):
@@ -210,20 +257,13 @@ class LunesUserAdmin(PermissionLabelMixin, DjangoUserAdmin):
         Send the invitation email again, with a fresh link, to the selected
         users who have not set a password yet.
 
-        Users who already have a password are skipped: for them the
-        invitation text would be wrong, and they can use "forgot password"
-        instead, which ignores accounts without a usable password. Users
-        without an email address are skipped as well.
+        Only pending invitations (see :func:`is_pending_invitation`) with an
+        email address are sent. Users who already have a password are
+        skipped: for them the invitation text would be wrong, and they can
+        use "forgot password" instead.
         """
         users = list(queryset)
-        invited = [
-            user
-            for user in users
-            if user.email
-            and not user.has_usable_password()
-            and user.is_active
-            and user.last_login is None
-        ]
+        invited = [user for user in users if user.email and is_pending_invitation(user)]
         sent = sum(self.send_mail(request, user) for user in invited)
         if sent:
             messages.success(

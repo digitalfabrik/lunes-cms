@@ -11,7 +11,6 @@ from conftest import DocPage
 from playwright.sync_api import expect, Page
 
 USERNAME = "test_lunes_user_neu"
-PASSWORD = "lunes2024!"
 
 
 @pytest.mark.e2e
@@ -25,7 +24,7 @@ def test_delete_user(
     request: pytest.FixtureRequest,
 ) -> None:
     request.addfinalizer(lambda: delete_user(USERNAME))
-    add_user(USERNAME, PASSWORD)
+    add_user(USERNAME)
 
     page.get_by_role("link", name="Benutzer", exact=True).click()
     expect(page).to_have_url(f"{base_url}/de/admin/auth/user/")

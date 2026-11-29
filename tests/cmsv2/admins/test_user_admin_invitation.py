@@ -1,5 +1,6 @@
 """
-Tests for the "Resend invitation email" action of the user admin.
+Tests for the "Resend invitation email" action of the user admin and for
+"forgot password" on accounts that were invited but have no password yet.
 """
 
 from __future__ import annotations
@@ -184,3 +185,56 @@ def test_action_requires_change_permission(
     _resend(client, user)
 
     assert not mailoutbox
+
+
+def _request_password_reset(client: Client, email: str) -> None:
+    client.post(reverse("admin_password_reset"), {"email": email})
+
+
+def test_invited_user_can_request_a_new_link(
+    client: Client, mailoutbox: list[EmailMessage]
+) -> None:
+    """
+    An invited user whose link expired or was already used gets a new one
+    through "forgot password", which the page for the invalid link sends
+    them to. Django's own form ignores accounts without a usable password.
+    """
+    user = _invited_user()
+
+    _request_password_reset(client, user.email.upper())
+
+    assert [mail.to for mail in mailoutbox] == [[user.email]]
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        pytest.param({"is_active": False}, id="inactive"),
+        pytest.param({"last_login": timezone.now()}, id="logged in before"),
+    ],
+)
+def test_password_reset_ignores_users_who_are_not_pending(
+    client: Client, mailoutbox: list[EmailMessage], fields: dict[str, object]
+) -> None:
+    """
+    A deactivated account, or one whose password an admin disabled after it
+    had access, must not get back in through "forgot password".
+    """
+    user = _invited_user(**fields)
+
+    _request_password_reset(client, user.email)
+
+    assert not mailoutbox
+
+
+def test_password_reset_still_works_for_users_with_a_password(
+    client: Client, mailoutbox: list[EmailMessage]
+) -> None:
+    """Users with a password get exactly one email, as before."""
+    user = User.objects.create_user(
+        username="editor", email="editor@example.com", password="sup3rSecret!pw"
+    )
+
+    _request_password_reset(client, user.email)
+
+    assert [mail.to for mail in mailoutbox] == [[user.email]]
