@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import re
 import smtplib
-from typing import TYPE_CHECKING
+from typing import Any, TYPE_CHECKING
 from unittest import mock
 
 import pytest
@@ -84,7 +84,7 @@ def test_resent_link_lets_the_user_set_a_password(
     _resend(superuser_client, user)
     superuser_client.logout()
 
-    link = re.search(r"https?://\S+", mailoutbox[0].body)
+    link = re.search(r"https?://\S+", str(mailoutbox[0].body))
     assert link is not None
     response = superuser_client.get(link.group(), follow=True)
 
@@ -101,7 +101,7 @@ def test_resent_link_lets_the_user_set_a_password(
     ],
 )
 def test_user_who_is_not_pending_is_skipped(
-    superuser_client: Client, mailoutbox: list[EmailMessage], fields: dict[str, object]
+    superuser_client: Client, mailoutbox: list[EmailMessage], fields: dict[str, Any]
 ) -> None:
     """
     Users without an email address, deactivated users and users who already
@@ -214,7 +214,7 @@ def test_invited_user_can_request_a_new_link(
     ],
 )
 def test_password_reset_ignores_users_who_are_not_pending(
-    client: Client, mailoutbox: list[EmailMessage], fields: dict[str, object]
+    client: Client, mailoutbox: list[EmailMessage], fields: dict[str, Any]
 ) -> None:
     """
     A deactivated account, or one whose password an admin disabled after it

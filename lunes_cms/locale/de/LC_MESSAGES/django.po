@@ -2152,6 +2152,7 @@ msgstr "Vielen Dank für Ihre Unterstützung!"
 #: cmsv2/templates/cmsv2/emails/expert_notification.txt
 msgid "Your Lunes team"
 msgstr "Ihr Lunes-Team"
+
 #: cmsv2/templates/registration/password_reset_confirm.html
 msgid ""
 "Please enter your new password twice so we can verify you typed it in "
@@ -2175,10 +2176,6 @@ msgid ""
 msgstr ""
 "Der Link zum Zurücksetzen Ihres Passworts ist ungültig, wahrscheinlich weil "
 "er schon einmal benutzt wurde. Bitte setzen Sie Ihr Passwort erneut zurück."
-
-#: cmsv2/utils.py
-msgid "Generate example sentence"
-msgstr "Beispielsatz generieren"
 
 #: cmsv2/utils.py
 msgid "Regenerate example sentence"
