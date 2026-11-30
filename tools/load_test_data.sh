@@ -10,9 +10,7 @@ require_installed
 migrate_database
 
 echo "Importing test data..." | print_info
-# Load cms test data first (includes auth.user and auth.group)
-lunes-cms-cli loaddata "${PACKAGE_DIR}/cms/fixtures/test_data.json"
-# Load cmsv2 test data (jobs, units, words)
+# Load test data (users, groups, jobs, units, words)
 lunes-cms-cli loaddata "${PACKAGE_DIR}/cmsv2/fixtures/test_data.json"
 # The fixture jobs, units and words have no area, i.e. they belong to the
 # main app. Area scoping (#1016) hides them from everybody but an

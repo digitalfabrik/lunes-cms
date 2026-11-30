@@ -30,7 +30,7 @@ fi
 
 # Generate .rst files
 echo -e "Scanning Python source code and generating reStructuredText files from it..." | print_info
-sphinx-apidoc --no-toc --module-first -o "${DOC_SRC_REF_DIR}" "${PACKAGE_DIR}" "${PACKAGE_DIR}/cms/migrations" "${PACKAGE_DIR}/cmsv2/views/*.py"
+sphinx-apidoc --no-toc --module-first -o "${DOC_SRC_REF_DIR}" "${PACKAGE_DIR}" "${PACKAGE_DIR}/cmsv2/views/*.py"
 
 # Modify .rst files to remove unnecessary submodule- & subpackage-titles
 # At first, the 'find'-command returns all .rst files in the sphinx directory

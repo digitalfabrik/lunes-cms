@@ -44,7 +44,7 @@ steps:
       command: lunes-cms-cli migrate
   - run:
       name: Load basic test data
-      command: lunes-cms-cli loaddata lunes_cms/cms/fixtures/test_data.json
+      command: lunes-cms-cli loaddata lunes_cms/cmsv2/fixtures/test_data.json
   - run:
       name: Start Django server
       command: lunes-cms-cli runserver --noreload 0.0.0.0:8080
