@@ -1,5 +1,57 @@
 [
   {
+    "model": "auth.group",
+    "fields": {
+      "name": "Berufsschule Musterstadt",
+      "permissions": []
+    }
+  },
+  {
+    "model": "auth.group",
+    "fields": {
+      "name": "Vokabelverwalter:innen",
+      "permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "fields": {
+      "password": "pbkdf2_sha256$260000$tX360jOwBEnw2Ia8XAn0au$aLj/XCWIIqNKbv1UayRjYQA/CUo0AsFto5HuGUZBHPs=",
+      "last_login": "2022-06-28T23:21:07.074Z",
+      "is_superuser": true,
+      "username": "lunes",
+      "first_name": "Lunes",
+      "last_name": "Superuser",
+      "email": "admin@lunes.app",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2022-04-16T11:20:36.269Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "fields": {
+      "password": "pbkdf2_sha256$260000$tX360jOwBEnw2Ia8XAn0au$aLj/XCWIIqNKbv1UayRjYQA/CUo0AsFto5HuGUZBHPs=",
+      "last_login": "2022-06-28T23:17:49.927Z",
+      "is_superuser": false,
+      "username": "max.mustermann",
+      "first_name": "Max",
+      "last_name": "Mustermann",
+      "email": "max.mustermann@berufsschule-musterstadt.de",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2022-06-28T23:02:40Z",
+      "groups": [
+        [
+          "Berufsschule Musterstadt"
+        ]
+      ],
+      "user_permissions": []
+    }
+  },
+  {
     "model": "cmsv2.job",
     "pk": 15,
     "fields": {
@@ -44999,7 +45051,6 @@
     "model": "auth.group",
     "fields": {
       "name": "Lunes Vokabelverwaltung (v2)",
-      "icon": "",
       "permissions": [
         ["add_job", "cmsv2", "job"],
         ["change_job", "cmsv2", "job"],
@@ -45028,7 +45079,6 @@
     "model": "auth.group",
     "fields": {
       "name": "Expert:innen",
-      "icon": "",
       "permissions": [
         ["can_review", "cmsv2", "review"]
       ]
@@ -45037,7 +45087,6 @@
     "model": "auth.group",
     "fields": {
       "name": "Lunes Partnermanagement (v2)",
-      "icon": "",
       "permissions": [
         ["add_job", "cmsv2", "job"],
         ["change_job", "cmsv2", "job"],

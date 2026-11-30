@@ -40,7 +40,6 @@ dependencies = [
 	"django==5.2.18",
 	"django-import-export==4.4.4",
 	"django-jazzmin==3.0.4",
-	"django-mptt==0.21.0",
 	"django-qr-code==5.0.0",
 	"djangorestframework==3.18.3",
 	"drf-spectacular==0.30.0",
@@ -113,7 +112,6 @@ exclude_also = [
 plugins = ["mypy_django_plugin.main"]
 python_version = "3.13"
 exclude = [
-    '^lunes_cms/cms/',
     '^tests/api/',
 ]
 ignore_missing_imports = true
@@ -121,10 +119,6 @@ warn_unused_ignores = true
 warn_redundant_casts = true
 check_untyped_defs = true
 disallow_untyped_defs = true
-
-[[tool.mypy.overrides]]
-module = "lunes_cms.cms.*"
-follow_imports = "skip"
 
 [[tool.mypy.overrides]]
 module = "*.migrations.*"

@@ -36,11 +36,8 @@ for _section in _config.sections():
     for _key, _value in _config.items(_section):
         os.environ.setdefault(f"LUNES_CMS_{_key.upper()}", _value)
 
-#: How many documents a training sets needs at least to get released
-TRAININGSET_MIN_DOCS = int(os.environ.get("LUNES_CMS_TRAININGSET_MIN_DOCS", 4))
-
 #: URL of the privacy policy which is linked in the admin (user menu, footer and
-#: login page) and on the public upload page. If empty, no link is shown.
+#: login page). If empty, no link is shown.
 PRIVACY_POLICY_URL = os.environ.get("LUNES_CMS_PRIVACY_POLICY_URL", "")
 
 #: URL of the imprint which is linked in the same places as the privacy policy
@@ -146,9 +143,7 @@ INSTALLED_APPS = [
     # Installed custom apps
     "lunes_cms.activation",
     "lunes_cms.api",
-    "lunes_cms.cms",
     "lunes_cms.cmsv2",
-    "lunes_cms.help",
     "lunes_cms.bildschatz",
     "lunes_cms.analytics",
     "lunes_cms.expert_access",
@@ -163,7 +158,6 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # Installed third-party-apps
     "drf_spectacular",
-    "mptt",
     "rest_framework",
     "qr_code",
     "import_export",
@@ -223,7 +217,6 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "lunes_cms.core.context_processors.feedback_processor",
                 "lunes_cms.core.context_processors.feedbackv2_processor",
                 "lunes_cms.core.context_processors.notification_processor",
                 "lunes_cms.core.context_processors.legal_links_processor",
@@ -607,8 +600,7 @@ REST_FRAMEWORK = {
     # "DEFAULT_SCHEMA_CLASS": "rest_framework.schemas.coreapi.AutoSchema",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_VERSIONING_CLASS": "rest_framework.versioning.NamespaceVersioning",
-    "ALLOWED_VERSIONS": ("v1", "v2"),
-    "DEFAULT_VERSION": "default",
+    "ALLOWED_VERSIONS": ("v2",),
     "DEFAULT_API_URL": "http://localhost:8080/api/",
     "EXCEPTION_HANDLER": "lunes_cms.api.exception_handler.custom_exception_handler",
     "DEFAULT_THROTTLE_RATES": {
@@ -668,12 +660,6 @@ JAZZMIN_SETTINGS = {
     "icons": {
         "auth.user": "fas fa-user-edit",
         "auth.Group": "fas fa-users",
-        "cms.Discipline": "fas fa-book",
-        "cms.TrainingSet": "fas fa-stream",
-        "cms.Document": "fab fa-amilia",
-        "cms.GroupAPIKey": "fas fa-key",
-        "cms.Feedback": "fas fa-comment",
-        "cms.Sponsor": "fas fa-star",
         "cmsv2.Area": "fa-solid fa-object-group",
         "cmsv2.Job": "fas fa-briefcase",
         "cmsv2.Unit": "fas fa-book",
@@ -687,7 +673,7 @@ JAZZMIN_SETTINGS = {
     "usermenu_links": legal_menu_links(PRIVACY_POLICY_URL, IMPRINT_URL),
     # Render the Analytics app section directly below Dashboard. Jazzmin's
     # sidebar lists apps in this order; anything not mentioned trails after.
-    "order_with_respect_to": ["cmsv2", "analytics", "auth", "cms"],
+    "order_with_respect_to": ["cmsv2", "analytics", "auth"],
     "topmenu_links": [
         {
             "name": _("Review"),

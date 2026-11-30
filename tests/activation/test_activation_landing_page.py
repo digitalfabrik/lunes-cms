@@ -6,8 +6,7 @@ opened without the app installed (or the OS did not route the App/Universal
 Link to it) - it must be reachable without any login, must not error and
 must surface the code, the store links and a deeplink retry button.
 
-``<code>`` is an opaque identifier (not necessarily a
-:class:`~lunes_cms.cms.models.group_api_key.GroupAPIKey` token), so it is
+``<code>`` is an opaque identifier, so it is
 accepted as any non-empty path segment - these tests use a lower case,
 non-token-shaped example on purpose to cover that.
 """

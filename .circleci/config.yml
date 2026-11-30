@@ -383,7 +383,7 @@ jobs:
                 command: lunes-cms-cli migrate
                 name: Migrate database
             - run:
-                command: lunes-cms-cli loaddata lunes_cms/cms/fixtures/test_data.json
+                command: lunes-cms-cli loaddata lunes_cms/cmsv2/fixtures/test_data.json
                 name: Load basic test data
             - run:
                 background: true
@@ -577,7 +577,7 @@ jobs:
                 command: echo "source .venv/bin/activate" >> $BASH_ENV
                 name: Activate virtual environment
             - run:
-                command: lunes-cms-cli makemigrations cms --check
+                command: lunes-cms-cli makemigrations --check
                 name: Check for missing migrations
             - run:
                 command: lunes-cms-cli migrate
@@ -619,7 +619,7 @@ jobs:
             - run:
                 command: |
                     source .venv/bin/activate
-                    lunes-cms-cli loaddata lunes_cms/cms/fixtures/test_data.json
+                    lunes-cms-cli loaddata lunes_cms/cmsv2/fixtures/test_data.json
                 name: Load basic test data
             - run:
                 command: |

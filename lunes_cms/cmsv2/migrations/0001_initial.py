@@ -2,8 +2,8 @@
 
 import django.db.models.deletion
 from django.db import migrations, models
-import lunes_cms.cms.models.static
-import lunes_cms.cms.validators
+import lunes_cms.cmsv2.models.static
+import lunes_cms.cmsv2.validators
 
 
 class Migration(migrations.Migration):
@@ -44,7 +44,7 @@ class Migration(migrations.Migration):
                     "icon",
                     models.ImageField(
                         blank=True,
-                        upload_to=lunes_cms.cms.models.static.convert_umlaute_images,
+                        upload_to=lunes_cms.cmsv2.models.static.convert_umlaute_images,
                         verbose_name="icon",
                     ),
                 ),
@@ -153,11 +153,11 @@ class Migration(migrations.Migration):
                     models.FileField(
                         blank=True,
                         null=True,
-                        upload_to=lunes_cms.cms.models.static.convert_umlaute_audio,
+                        upload_to=lunes_cms.cmsv2.models.static.convert_umlaute_audio,
                         validators=[
-                            lunes_cms.cms.validators.validate_file_extension,
-                            lunes_cms.cms.validators.validate_file_size,
-                            lunes_cms.cms.validators.validate_multiple_extensions,
+                            lunes_cms.cmsv2.validators.validate_file_extension,
+                            lunes_cms.cmsv2.validators.validate_file_size,
+                            lunes_cms.cmsv2.validators.validate_multiple_extensions,
                         ],
                         verbose_name="audio",
                     ),
@@ -246,7 +246,7 @@ class Migration(migrations.Migration):
                     "icon",
                     models.ImageField(
                         blank=True,
-                        upload_to=lunes_cms.cms.models.static.convert_umlaute_images,
+                        upload_to=lunes_cms.cmsv2.models.static.convert_umlaute_images,
                         verbose_name="icon",
                     ),
                 ),

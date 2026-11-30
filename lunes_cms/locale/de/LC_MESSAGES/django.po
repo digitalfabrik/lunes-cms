@@ -29,42 +29,6 @@ msgstr "Analytik"
 msgid "API"
 msgstr "API"
 
-#: api/utils.py
-msgid "This word is assigned to no training set."
-msgstr "Das word ist zu keinem Modul zugeordnet."
-
-#: api/utils.py
-msgid "This word is already registered in the system."
-msgstr "Das Wort ist schon im System hinterlegt."
-
-#: api/utils.py
-msgid "Definition: "
-msgstr "Definition: "
-
-#: api/utils.py
-msgid "No definition is provided for this word."
-msgstr "Für dieses Wort ist keine Definition hinterlegt."
-
-#: api/utils.py
-msgid "Training sets: "
-msgstr "Module: "
-
-#: api/utils.py
-msgid "This word is not yet registered in the system"
-msgstr "Das Wort ist noch nicht im System hinterlegt."
-
-#: api/v1/serializers/feedback_serializer.py
-msgid ""
-"The content type must be either 'discipline', 'training set' or 'document'."
-msgstr ""
-"Der Inhaltstyp muss entweder 'discipline', 'trainingset' oder 'document' "
-"sein."
-
-#: api/v1/serializers/feedback_serializer.py
-#: api/v2/serializers/feedback_serializer.py
-msgid "{} with id {} does not exist."
-msgstr "{} mit der ID {} existiert nicht."
-
 #: api/v2/authentication.py
 msgid "This access token is not valid."
 msgstr "Dieses Zugangstoken ist nicht gültig."
@@ -72,6 +36,10 @@ msgstr "Dieses Zugangstoken ist nicht gültig."
 #: api/v2/serializers/feedback_serializer.py
 msgid "The content type must be either 'job', 'unit' or 'word'."
 msgstr "Der Inhaltstyp muss entweder 'job', 'unit' oder 'word' sein."
+
+#: api/v2/serializers/feedback_serializer.py
+msgid "{} with id {} does not exist."
+msgstr "{} mit der ID {} existiert nicht."
 
 #: api/v2/views/area_registration_view.py
 msgid "This code is not valid."
@@ -89,628 +57,6 @@ msgstr "Der Suchbegriff muss mindestens %(min)d Zeichen lang sein."
 #: bildschatz/apps.py
 msgid "Bildschatz"
 msgstr "Bildschatz"
-
-#: cms/admin.py cms/admins/document_admin.py cms/admins/training_set_admin.py
-#: cms/forms.py cms/list_filter.py cms/models/discipline.py
-msgid "disciplines"
-msgstr "Modulgruppen"
-
-#: cms/admin.py cms/list_filter.py cms/models/training_set.py
-msgid "training sets"
-msgstr "Module"
-
-#: cms/admin.py cms/forms.py cms/models/document.py
-msgid "vocabulary"
-msgstr "Vokabeln"
-
-#: cms/admin.py
-msgid "api keys"
-msgstr "API Keys"
-
-#: cms/admin.py cms/models/feedback.py cmsv2/models/feedback.py
-msgid "feedback"
-msgstr "Feedback"
-
-#: cms/admins/discipline_admin.py
-msgid "Release selected disciplines"
-msgstr "Ausgewählte Modulgruppen veröffentlichen"
-
-#: cms/admins/discipline_admin.py
-msgid "Unrelease selected disciplines"
-msgstr "Ausgewählte Modulgruppen zurückhalten"
-
-#: cms/admins/discipline_admin.py
-msgid "Export all vocabulary for this discipline to CSV"
-msgstr "Alle Vokabeln dieser Modulgruppe aus CSV importieren"
-
-#: cms/admins/discipline_admin.py
-msgid "released modules"
-msgstr "veröffentlichte Module"
-
-#: cms/admins/discipline_admin.py
-msgid "unreleased modules"
-msgstr "unveröffentlichte Module"
-
-#: cms/admins/discipline_admin.py
-msgid "published words in released modules"
-msgstr "veröffentlichte Vokabeln in veröffentlichten Modulen"
-
-#: cms/admins/discipline_admin.py cms/admins/document_admin.py
-#: cms/admins/training_set_admin.py
-msgid "creator group"
-msgstr "Besitzergruppe"
-
-#: cms/admins/document_admin.py cms/models/training_set.py
-msgid "training set"
-msgstr "Modul"
-
-#: cms/admins/document_admin.py cms/models/document.py
-#: cmsv2/admins/word_admin_list_renderers.py cmsv2/models/word.py
-msgid "audio"
-msgstr "Audio"
-
-#: cms/admins/document_admin.py cms/models/document_image.py
-#: cmsv2/models/unit.py cmsv2/models/word.py
-msgid "image"
-msgstr "Bild"
-
-#: cms/admins/document_admin.py cms/models/alternative_word.py
-#: cms/models/document.py cmsv2/admins/word_admin.py
-#: cmsv2/models/alternative_word.py cmsv2/models/word.py
-msgid "singular article"
-msgstr "Singular-Artikel"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-#: cmsv2/models/word.py cmsv2/templates/admin/image_prompt_info.html
-msgid "Word"
-msgstr "Vokabel"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-#: cmsv2/models/review.py
-msgid "Word type"
-msgstr "Wortart"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-msgid "Singular Article"
-msgstr "Singularartikel"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-msgid "Plural Article"
-msgstr "Pluralartikel"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-msgid "Has audio?"
-msgstr "Audio"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-#: cmsv2/admins/word_filters.py
-msgid "Yes"
-msgstr "Ja"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-#: cmsv2/admins/word_filters.py
-msgid "No"
-msgstr "Nein"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_admin_list_renderers.py
-#: cmsv2/admins/word_export_resource.py cmsv2/models/static.py
-msgid "Example sentence"
-msgstr "Beispielsatz"
-
-#: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-msgid "Creation date"
-msgstr "Erstellt am"
-
-#: cms/admins/document_resource.py
-msgid "Training Sets"
-msgstr "Module"
-
-#: cms/admins/feedback_admin.py cmsv2/admins/feedback_admin.py
-#: cmsv2/admins/notification_admin.py
-msgid "Mark as read"
-msgstr "Als gelesen markieren"
-
-#: cms/admins/feedback_admin.py cmsv2/admins/feedback_admin.py
-msgid "The selected feedback entries were successfully marked as read."
-msgstr ""
-"Die ausgewählten Feedback-Einträge wurden erfolgreich als gelesen markiert."
-
-#: cms/admins/feedback_admin.py cmsv2/admins/feedback_admin.py
-#: cmsv2/admins/notification_admin.py
-msgid "Mark as unread"
-msgstr "Als ungelesen markieren"
-
-#: cms/admins/feedback_admin.py cmsv2/admins/feedback_admin.py
-msgid "The selected feedback entries were successfully marked as unread."
-msgstr ""
-"Die ausgewählten Feedback-Einträge wurden erfolgreich als ungelesen markiert."
-
-#: cms/admins/sponsor_admin.py cms/models/sponsor.py cmsv2/models/area.py
-msgid "logo"
-msgstr "Logo"
-
-#: cms/admins/training_set_admin.py
-msgid "Release selected training sets"
-msgstr "Ausgewählte Module veröffentlichen"
-
-#: cms/admins/training_set_admin.py
-msgid ""
-"The training set {} could not be released because it contains less than {} "
-"vocabulary words with confirmed images."
-msgid_plural ""
-"The training sets {} could not be released because they contain less than {} "
-"vocabulary words with confirmed images."
-msgstr[0] ""
-"Das Modul {} konnte nicht veröffentlicht werden, da es weniger als {} "
-"Vokabeln mit bestätigten Bildern enthält."
-msgstr[1] ""
-"Die Module {} konnten nicht veröffentlicht werden, da sie weniger als {} "
-"Vokabeln mit bestätigten Bildern enthalten."
-
-#: cms/admins/training_set_admin.py
-msgid "The training set {} is already released."
-msgid_plural "The training sets {} are already released."
-msgstr[0] "Das Modul {} ist bereits veröffentlicht."
-msgstr[1] "Die Module {} sind bereits veröffentlicht."
-
-#: cms/admins/training_set_admin.py
-msgid "The training set {} was successfully released."
-msgid_plural "The training sets {} were successfully released."
-msgstr[0] "Das Modul {} wurde erfolgreich veröffentlicht."
-msgstr[1] "Die Module {} wurden erfolgreich veröffentlicht."
-
-#: cms/admins/training_set_admin.py
-msgid "Unrelease selected training sets"
-msgstr "Ausgewählte Module zurückhalten"
-
-#: cms/admins/training_set_admin.py
-msgid "The training set {} is already unreleased."
-msgid_plural "The training sets {} are already unreleased."
-msgstr[0] "Das Modul {} ist bereits zurückgehalten."
-msgstr[1] "Die Module {} sind bereits zurückgehalten."
-
-#: cms/admins/training_set_admin.py
-msgid "The training set {} was successfully unreleased."
-msgid_plural "The training sets {} were successfully unreleased."
-msgstr[0] "Das Modul {} wurde erfolgreich zurückgehalten."
-msgstr[1] "Die Module {} wurden erfolgreich zurückgehalten."
-
-#: cms/admins/training_set_admin.py
-msgid "words"
-msgstr "Vokabeln"
-
-#: cms/admins/training_set_admin.py
-msgid "published words"
-msgstr "veröffentlichte Vokabeln"
-
-#: cms/admins/training_set_admin.py
-msgid "unpublished words"
-msgstr "unveröffentlichte Vokabeln"
-
-#: cms/apps.py
-msgid "Vocabulary Management"
-msgstr "Vokabelverwaltung"
-
-#: cms/forms.py
-msgid ""
-"Please select some vocabularies for your training set. To see a preview of "
-"the corresponding image and audio files, press the alt key while selecting."
-msgstr ""
-"Bitte wähle ein paar Vokabeln für dein Modul aus. Um eine Vorschau der "
-"Bilder und Audio-Dateien zu sehen, drücke die Alt-Taste, während du ein "
-"Element auswählst."
-
-#: cms/forms.py
-msgid ""
-"You can only release a training set that contains at least {} vocabulary "
-"words with confirmed images."
-msgstr ""
-"Sie können nur Module veröffentlichen, die mindestens {} Vokabeln mit "
-"bestätigten Bildern enthalten."
-
-#: cms/list_filter.py
-msgid "Images"
-msgstr "Bilder"
-
-#: cms/list_filter.py
-msgid "At least one approved image"
-msgstr "Mind. ein bestätigtes Bild"
-
-#: cms/list_filter.py
-msgid "At least one pending image"
-msgstr "Mind. ein unbestätigtes Bild"
-
-#: cms/list_filter.py
-msgid "No approved images"
-msgstr "Keine bestätigten Bilder"
-
-#: cms/list_filter.py
-msgid "No images"
-msgstr "Keine Bilder"
-
-#: cms/list_filter.py
-msgid "Assignments"
-msgstr "Zuweisungen"
-
-#: cms/list_filter.py
-msgid "Not assigned to any module"
-msgstr "Keinem Modul zugewiesen"
-
-#: cms/list_filter.py
-msgid "Assigned to at least one module"
-msgstr "Mind. einem Modul zugewiesen"
-
-#: cms/list_filter.py
-msgid "Assigned to released modules"
-msgstr "Veröffentlichten Modulen zugewiesen"
-
-#: cms/list_filter.py
-msgid "Assigned to released modules in released disciplines"
-msgstr "Veröffentlichten Modulen in veröffentlichten Modulgruppen zugewiesen"
-
-#: cms/list_filter.py
-msgid "Assigned to unreleased modules"
-msgstr "Unveröffentlichten Modulen zugewiesen"
-
-#: cms/models/alternative_word.py cmsv2/admins/word_inlines.py
-#: cmsv2/models/alternative_word.py
-msgid "alternative word"
-msgstr "Alternatives Wort"
-
-#: cms/models/alternative_word.py
-msgid "grammatical gender"
-msgstr "Genus"
-
-#: cms/models/alternative_word.py cms/models/document.py
-#: cmsv2/models/alternative_word.py cmsv2/models/word.py
-msgid "plural"
-msgstr "Plural"
-
-#: cms/models/alternative_word.py cms/models/document.py
-#: cmsv2/models/alternative_word.py cmsv2/models/word.py
-msgid "plural article"
-msgstr "Plural-Artikel"
-
-#: cms/models/alternative_word.py cmsv2/models/alternative_word.py
-msgid "alternative words"
-msgstr "Alternative Wörter"
-
-#: cms/models/discipline.py cms/models/training_set.py cmsv2/models/job.py
-#: cmsv2/models/unit.py
-msgid "released"
-msgstr "veröffentlicht"
-
-#: cms/models/discipline.py cms/models/training_set.py
-msgid "discipline"
-msgstr "Modulgruppe"
-
-#: cms/models/discipline.py cms/models/training_set.py cmsv2/models/unit.py
-msgid "description"
-msgstr "Beschreibung"
-
-#: cms/models/discipline.py cms/models/group.py cms/models/training_set.py
-#: cmsv2/models/job.py cmsv2/models/unit.py
-msgid "icon"
-msgstr "Icon"
-
-#: cms/models/discipline.py cms/models/document.py cms/models/training_set.py
-msgid "created by"
-msgstr "Erstellt von"
-
-#: cms/models/discipline.py cms/models/document.py cms/models/training_set.py
-#: cmsv2/models/job.py cmsv2/models/unit.py cmsv2/models/word.py
-msgid "admin"
-msgstr "Admin"
-
-#: cms/models/discipline.py cms/models/training_set.py
-msgid "parent"
-msgstr "Übergeordnete Modulgruppe"
-
-#: cms/models/document.py cmsv2/models/word.py
-msgid "word type"
-msgstr "Wortart"
-
-#: cms/models/document.py cmsv2/models/alternative_word.py
-#: cmsv2/models/pending_notification.py cmsv2/models/review.py
-#: cmsv2/models/unit.py cmsv2/models/word.py
-msgid "word"
-msgstr "Wort"
-
-#: cms/models/document.py cmsv2/models/alternative_word.py cmsv2/models/word.py
-msgid "Grammatical gender"
-msgstr "Genus"
-
-#: cms/models/document.py cmsv2/models/unit.py cmsv2/models/word.py
-msgid "example sentence"
-msgstr "Beispielsatz"
-
-#: cms/models/document.py cms/models/group_api_key.py
-#: cmsv2/admins/word_admin.py cmsv2/models/word.py
-msgid "creation date"
-msgstr "Erstellt am"
-
-#: cms/models/document.py
-msgid "definition"
-msgstr "Definition"
-
-#: cms/models/document.py
-msgid "additional meaning 1"
-msgstr "Zusätzliche Bedeutung 1"
-
-#: cms/models/document.py
-msgid "additional meaning 2"
-msgstr "Zusätzliche Bedeutung 2"
-
-#: cms/models/document_image.py
-msgid "images"
-msgstr "Bilder"
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "content type"
-msgstr "Inhaltstyp"
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "The content type this feedback entry refers to."
-msgstr "Der Inhaltstyp, auf den sich dieser Feedback-Eintrag bezieht."
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "object id"
-msgstr "Objekt-ID"
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "The id of the object this feedback entry refers to."
-msgstr "Die ID des Objekts, auf das sich dieser Feedback-Eintrag bezieht."
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "refers to"
-msgstr "bezieht sich auf"
-
-#: cms/models/feedback.py cmsv2/models/feedback.py cmsv2/models/review.py
-msgid "comment"
-msgstr "Kommentar"
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "marked as read by"
-msgstr "als gelesen markiert von"
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid ""
-"The user who marked this feedback as read. If the feedback is unread, this "
-"field is empty."
-msgstr ""
-"Die nutzende Person, die dieses Feedback als gelesen markiert hat. Wenn das "
-"Feedback ungelesen ist, ist dieses Feld leer."
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "submitted on"
-msgstr "übermittelt am"
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "The time and date when the feedback was submitted."
-msgstr "Uhrzeit und Datum, an dem das Feedback eingereicht wurde."
-
-#: cms/models/feedback.py cmsv2/models/feedback.py
-msgid "feedback entries"
-msgstr "Feedback-Einträge"
-
-#: cms/models/group_api_key.py cmsv2/admins/unit_admin.py
-#: cmsv2/admins/word_admin.py cmsv2/models/job.py cmsv2/models/unit.py
-#: cmsv2/models/word.py
-msgid "group"
-msgstr "Gruppe"
-
-#: cms/models/group_api_key.py cmsv2/models/area_access_token.py
-msgid "token"
-msgstr "Token"
-
-#: cms/models/group_api_key.py
-msgid "10-50 characters, only digits and upper case letters allowed."
-msgstr "10-50 Zeichen, nur Ziffern und Großbuchstaben erlaubt."
-
-#: cms/models/group_api_key.py cmsv2/models/area_code.py
-msgid "Only digits and upper case letters allowed"
-msgstr "Nur Ziffern und Großbuchstaben erlaubt"
-
-#: cms/models/group_api_key.py cmsv2/models/area_access_token.py
-msgid "revoked"
-msgstr "widerrufen"
-
-#: cms/models/group_api_key.py
-msgid "If the API key is revoked, clients cannot use it anymore."
-msgstr ""
-"Wenn der API-Schlüssel widerrufen wird, können Clients ihn nicht mehr "
-"verwenden."
-
-#: cms/models/group_api_key.py
-msgid "expiration date"
-msgstr "Ablaufdatum"
-
-#: cms/models/group_api_key.py
-msgid "Once API key expires, clients cannot use it anymore."
-msgstr ""
-"Sobald der API-Schlüssel abläuft, können die Clients ihn nicht mehr "
-"verwenden."
-
-#: cms/models/group_api_key.py
-msgid "valid"
-msgstr "gültig"
-
-#: cms/models/group_api_key.py
-msgid "Download"
-msgstr "Herunterladen"
-
-#: cms/models/group_api_key.py
-msgid "QR code"
-msgstr "QR-Code"
-
-#: cms/models/group_api_key.py
-msgid "Download QR code"
-msgstr "QR-Code herunterladen"
-
-#: cms/models/group_api_key.py
-msgid "{}: Token for the group \"{}\""
-msgstr "{}: Token für die Gruppe \"{}\""
-
-#: cms/models/group_api_key.py
-msgid "API Key"
-msgstr "API-Key"
-
-#: cms/models/group_api_key.py
-msgid "API Keys"
-msgstr "API-Keys"
-
-#: cms/models/sponsor.py
-msgid "name"
-msgstr "Name"
-
-#: cms/models/sponsor.py
-msgid "URL"
-msgstr "URL"
-
-#: cms/models/sponsor.py
-msgid "sponsor"
-msgstr "Sponsor:in"
-
-#: cms/models/sponsor.py
-msgid "sponsors"
-msgstr "Sponsor:innen"
-
-#: cms/models/training_set.py
-msgid "document"
-msgstr "Dokument"
-
-#: cms/models/training_set.py
-msgid ""
-"It is not possible to create child elements for training sets (unlike "
-"disciplines)."
-msgstr ""
-"Es ist nicht möglich, untergeordnete Elemente für Module zu erstellen (im "
-"Gegensatz zu Modulgruppen)"
-
-#: cms/templates/admin/delete_confirmation.html
-#: cms/templates/admin/delete_selected_confirmation.html
-#: cmsv2/templates/admin/cmsv2/assign_to_user.html
-#: cmsv2/templates/admin/cmsv2/assign_words_to_user.html
-#: cmsv2/templates/admin/csv_form.html
-#: cmsv2/templates/admin/generate_audio_base.html
-#: cmsv2/templates/admin/generate_image_base.html
-msgid "Home"
-msgstr "Home"
-
-#: cms/templates/admin/delete_confirmation.html
-msgid "Delete"
-msgstr "Löschen"
-
-#: cms/templates/admin/delete_confirmation.html
-#, python-format
-msgid ""
-"Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
-"related objects, but your account doesn't have permission to delete the "
-"following types of objects:"
-msgstr ""
-"Löschen von %(object_name)s '%(escaped_object)s' würde verwandte Objekte "
-"ebenfalls löschen, wofür Ihnen aber Berechtigungen fehlen."
-
-#: cms/templates/admin/delete_confirmation.html
-#, python-format
-msgid ""
-"Deleting the %(object_name)s '%(escaped_object)s' would require deleting the "
-"following protected related objects:"
-msgstr ""
-"Löschen von %(object_name)s '%(escaped_object)s' würde verwandte Objekte "
-"ebenfalls löschen, die allerdings geschützt sind."
-
-#: cms/templates/admin/delete_confirmation.html
-#, python-format
-msgid ""
-"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
-"It eventually will delete related objects as well, as shown in the summary:"
-msgstr ""
-"Bist du sicher, dass du %(object_name)s '%(escaped_object)s' löschen "
-"möchtest? Eventuell werden verwandte Objekte ebenfalls gelöscht, wie du in "
-"der Zusammenfassung sehen kannst:"
-
-#: cms/templates/admin/delete_confirmation.html
-#: cms/templates/admin/delete_selected_confirmation.html
-msgid "Yes, I’m sure"
-msgstr "Ja, ich bin mir sicher"
-
-#: cms/templates/admin/delete_confirmation.html
-#: cms/templates/admin/delete_selected_confirmation.html
-msgid "No, take me back"
-msgstr "Nein, bitte abbrechen"
-
-#: cms/templates/admin/delete_selected_confirmation.html
-msgid "Delete multiple objects"
-msgstr "Mehrere Objekte löschen"
-
-#: cms/templates/admin/delete_selected_confirmation.html
-#, python-format
-msgid ""
-"Deleting the selected %(objects_name)s would result in deleting related "
-"objects, but your account doesn't have permission to delete the following "
-"types of objects:"
-msgstr ""
-"Löschen der ausgewählten %(objects_name)s würde die folgenden verwandten "
-"Objekte ebenfalls löschen, wofür Ihnen aber Berechtigungen fehlen:"
-
-#: cms/templates/admin/delete_selected_confirmation.html
-#, python-format
-msgid ""
-"Deleting the selected %(objects_name)s would require deleting the following "
-"protected related objects:"
-msgstr ""
-"Löschen der ausgewählten %(objects_name)s würde die folgenden verwandten "
-"Objekte ebenfalls löschen, die allerdings geschützt sind:"
-
-#: cms/templates/admin/delete_selected_confirmation.html
-#, python-format
-msgid ""
-"Are you sure you want to delete the selected %(objects_name)s? It eventually "
-"will delete related objects as well, as shown in the summary:"
-msgstr ""
-"Bist du sicher, dass du die ausgewählten %(objects_name)s löschen möchtest? "
-"Eventuell werden verwandte Objekte ebenfalls gelöscht, wie du in der "
-"Zusammenfassung sehen kannst:"
-
-#: cms/templates/admin/delete_selected_confirmation.html
-#, python-format
-msgid "and %(remaining)s more object will be deleted"
-msgid_plural "and %(remaining)s more objects will be deleted"
-msgstr[0] "und %(remaining)s weiteres Objekt wird gelöscht"
-msgstr[1] "und %(remaining)s weitere Objekte werden gelöscht"
-
-#: cms/templates/admin/includes/legal_links.html core/utils.py
-msgid "Privacy policy"
-msgstr "Datenschutzerklärung"
-
-#: cms/templates/admin/includes/legal_links.html core/utils.py
-msgid "Imprint"
-msgstr "Impressum"
-
-#: cms/templates/admin/object_delete_summary.html
-msgid "Summary"
-msgstr "Zusammenfassung"
-
-#: cms/urls.py
-msgid "Dashboard"
-msgstr "Dashboard"
-
-#: cms/utils.py cmsv2/utils.py
-msgid "and"
-msgstr "und"
-
-#: cms/validators.py cmsv2/validators.py
-msgid "File type not supported! Use: .mp3 .aac .wav .m4a .wma .ogg"
-msgstr "Unerlaubtes Dateiformat! Erlaubt: .mp3 .aac .wav .m4a .wma .ogg"
-
-#: cms/validators.py cmsv2/validators.py
-msgid "File too large! Max. 5 MB"
-msgstr "Datei zu groß! Max. 5 MB"
-
-#: cms/validators.py cmsv2/validators.py
-msgid "Only use one file extension!"
-msgstr "Nur maximal ein Dateityp erlaubt!"
 
 #: cmsv2/admins/area_admin.py cmsv2/models/area_access_token.py
 #: cmsv2/models/area_code.py
@@ -764,6 +110,24 @@ msgstr "Nicht mehr verfügbar"
 #: cmsv2/models/word.py
 msgid "area"
 msgstr "Bereich"
+
+#: cmsv2/admins/feedback_admin.py cmsv2/admins/notification_admin.py
+msgid "Mark as read"
+msgstr "Als gelesen markieren"
+
+#: cmsv2/admins/feedback_admin.py
+msgid "The selected feedback entries were successfully marked as read."
+msgstr ""
+"Die ausgewählten Feedback-Einträge wurden erfolgreich als gelesen markiert."
+
+#: cmsv2/admins/feedback_admin.py cmsv2/admins/notification_admin.py
+msgid "Mark as unread"
+msgstr "Als ungelesen markieren"
+
+#: cmsv2/admins/feedback_admin.py
+msgid "The selected feedback entries were successfully marked as unread."
+msgstr ""
+"Die ausgewählten Feedback-Einträge wurden erfolgreich als ungelesen markiert."
 
 #: cmsv2/admins/job_admin.py cmsv2/admins/unit_admin.py
 #: cmsv2/admins/word_filters.py
@@ -939,6 +303,11 @@ msgstr ""
 msgid "Assign selected units to user"
 msgstr "Ausgewählte Einheiten zuweisen"
 
+#: cmsv2/admins/unit_admin.py cmsv2/admins/word_admin.py cmsv2/models/job.py
+#: cmsv2/models/unit.py cmsv2/models/word.py
+msgid "group"
+msgstr "Gruppe"
+
 #: cmsv2/admins/user_admin.py
 msgid "areas"
 msgstr "Bereiche"
@@ -993,6 +362,15 @@ msgstr "Ausgewählte Vokabeln zuweisen"
 msgid "%(count)d word(s) were skipped, because they do not belong to any unit."
 msgstr ""
 "%(count)d Vokabel(n) wurden übersprungen, da sie zu keiner Einheit gehören."
+
+#: cmsv2/admins/word_admin.py cmsv2/models/alternative_word.py
+#: cmsv2/models/word.py
+msgid "singular article"
+msgstr "Singular-Artikel"
+
+#: cmsv2/admins/word_admin.py cmsv2/models/word.py
+msgid "creation date"
+msgstr "Erstellt am"
 
 #: cmsv2/admins/word_admin.py cmsv2/models/word.py
 msgid "audio check status"
@@ -1103,6 +481,15 @@ msgstr "Audio hochladen"
 msgid "Delete audio"
 msgstr "Audio löschen"
 
+#: cmsv2/admins/word_admin_list_renderers.py cmsv2/models/word.py
+msgid "audio"
+msgstr "Audio"
+
+#: cmsv2/admins/word_admin_list_renderers.py
+#: cmsv2/admins/word_export_resource.py cmsv2/models/static.py
+msgid "Example sentence"
+msgstr "Beispielsatz"
+
 #: cmsv2/admins/word_admin_list_renderers.py
 msgid "more"
 msgstr "mehr"
@@ -1146,9 +533,42 @@ msgstr "Bild hochladen"
 msgid "Delete image"
 msgstr "Bild löschen"
 
+#: cmsv2/admins/word_export_resource.py cmsv2/models/word.py
+#: cmsv2/templates/admin/image_prompt_info.html
+msgid "Word"
+msgstr "Vokabel"
+
+#: cmsv2/admins/word_export_resource.py cmsv2/models/review.py
+msgid "Word type"
+msgstr "Wortart"
+
+#: cmsv2/admins/word_export_resource.py
+msgid "Singular Article"
+msgstr "Singularartikel"
+
 #: cmsv2/admins/word_export_resource.py
 msgid "Plural"
 msgstr "Plural"
+
+#: cmsv2/admins/word_export_resource.py
+msgid "Plural Article"
+msgstr "Pluralartikel"
+
+#: cmsv2/admins/word_export_resource.py
+msgid "Has audio?"
+msgstr "Audio"
+
+#: cmsv2/admins/word_export_resource.py cmsv2/admins/word_filters.py
+msgid "Yes"
+msgstr "Ja"
+
+#: cmsv2/admins/word_export_resource.py cmsv2/admins/word_filters.py
+msgid "No"
+msgstr "Nein"
+
+#: cmsv2/admins/word_export_resource.py
+msgid "Creation date"
+msgstr "Erstellt am"
 
 #: cmsv2/admins/word_export_resource.py cmsv2/models/unit.py
 msgid "Units"
@@ -1209,6 +629,10 @@ msgstr "Zeile %(n)s: Unerwarteter Fehler - %(e)s"
 #, python-format
 msgid "Row %(n)s: %(msg)s"
 msgstr "Zeile %(n)s: %(msg)s"
+
+#: cmsv2/admins/word_inlines.py cmsv2/models/alternative_word.py
+msgid "alternative word"
+msgstr "Alternatives Wort"
 
 #: cmsv2/admins/word_inlines.py
 msgid "Alternative Words"
@@ -1316,6 +740,31 @@ msgstr "KI-Generierung"
 #: cmsv2/models/ai_generation.py
 msgid "AI generations"
 msgstr "KI-Generierungen"
+
+#: cmsv2/models/alternative_word.py cmsv2/models/word.py
+msgid "Grammatical gender"
+msgstr "Genus"
+
+#: cmsv2/models/alternative_word.py cmsv2/models/word.py
+msgid "plural"
+msgstr "Plural"
+
+#: cmsv2/models/alternative_word.py cmsv2/models/word.py
+msgid "plural article"
+msgstr "Plural-Artikel"
+
+#: cmsv2/models/alternative_word.py cmsv2/models/pending_notification.py
+#: cmsv2/models/review.py cmsv2/models/unit.py cmsv2/models/word.py
+msgid "word"
+msgstr "Wort"
+
+#: cmsv2/models/alternative_word.py
+msgid "alternative words"
+msgstr "Alternative Wörter"
+
+#: cmsv2/models/area.py
+msgid "logo"
+msgstr "Logo"
 
 #: cmsv2/models/area.py
 msgid "The main logo, shown in the center of the header in the app."
@@ -1475,6 +924,10 @@ msgid "token hash"
 msgstr "Token-Hash"
 
 #: cmsv2/models/area_access_token.py
+msgid "token"
+msgstr "Token"
+
+#: cmsv2/models/area_access_token.py
 msgid ""
 "The first characters of the token. The token itself is only known to the "
 "client it was handed to."
@@ -1485,6 +938,10 @@ msgstr ""
 #: cmsv2/models/area_access_token.py
 msgid "installation"
 msgstr "Installation"
+
+#: cmsv2/models/area_access_token.py
+msgid "revoked"
+msgstr "widerrufen"
 
 #: cmsv2/models/area_access_token.py
 msgid "A revoked token cannot be used anymore."
@@ -1513,12 +970,72 @@ msgid "At least 8 characters, only digits and upper case letters allowed."
 msgstr "Mindestens 8 Zeichen, nur Ziffern und Großbuchstaben erlaubt."
 
 #: cmsv2/models/area_code.py
+msgid "Only digits and upper case letters allowed"
+msgstr "Nur Ziffern und Großbuchstaben erlaubt"
+
+#: cmsv2/models/area_code.py
 msgid "Area code"
 msgstr "Bereichscode"
 
 #: cmsv2/models/area_code.py
 msgid "Area codes"
 msgstr "Bereichscodes"
+
+#: cmsv2/models/feedback.py
+msgid "content type"
+msgstr "Inhaltstyp"
+
+#: cmsv2/models/feedback.py
+msgid "The content type this feedback entry refers to."
+msgstr "Der Inhaltstyp, auf den sich dieser Feedback-Eintrag bezieht."
+
+#: cmsv2/models/feedback.py
+msgid "object id"
+msgstr "Objekt-ID"
+
+#: cmsv2/models/feedback.py
+msgid "The id of the object this feedback entry refers to."
+msgstr "Die ID des Objekts, auf das sich dieser Feedback-Eintrag bezieht."
+
+#: cmsv2/models/feedback.py cmsv2/models/review.py
+msgid "comment"
+msgstr "Kommentar"
+
+#: cmsv2/models/feedback.py
+msgid "marked as read by"
+msgstr "als gelesen markiert von"
+
+#: cmsv2/models/feedback.py
+msgid ""
+"The user who marked this feedback as read. If the feedback is unread, this "
+"field is empty."
+msgstr ""
+"Die nutzende Person, die dieses Feedback als gelesen markiert hat. Wenn das "
+"Feedback ungelesen ist, ist dieses Feld leer."
+
+#: cmsv2/models/feedback.py
+msgid "submitted on"
+msgstr "übermittelt am"
+
+#: cmsv2/models/feedback.py
+msgid "The time and date when the feedback was submitted."
+msgstr "Uhrzeit und Datum, an dem das Feedback eingereicht wurde."
+
+#: cmsv2/models/feedback.py
+msgid "refers to"
+msgstr "bezieht sich auf"
+
+#: cmsv2/models/feedback.py
+msgid "feedback"
+msgstr "Feedback"
+
+#: cmsv2/models/feedback.py
+msgid "feedback entries"
+msgstr "Feedback-Einträge"
+
+#: cmsv2/models/job.py cmsv2/models/unit.py
+msgid "released"
+msgstr "veröffentlicht"
 
 #: cmsv2/models/job.py
 msgid "expert reviewed"
@@ -1546,6 +1063,10 @@ msgstr ""
 msgid "job"
 msgstr "Beruf"
 
+#: cmsv2/models/job.py cmsv2/models/unit.py
+msgid "icon"
+msgstr "Icon"
+
 #: cmsv2/models/job.py
 msgid ""
 "Jobs of an area are only visible to the administrators of that area. Jobs of "
@@ -1553,6 +1074,10 @@ msgid ""
 msgstr ""
 "Berufe eines Bereichs sind nur für die Administratoren dieses Bereichs "
 "sichtbar. Berufe des Hauptapp-Katalogs gehören zum Bereich 'Lunes'."
+
+#: cmsv2/models/job.py cmsv2/models/unit.py cmsv2/models/word.py
+msgid "admin"
+msgstr "Admin"
 
 #: cmsv2/models/job.py cmsv2/models/unit.py cmsv2/models/word.py
 msgid "creator"
@@ -1863,8 +1388,16 @@ msgid "Example sentence audio"
 msgstr "Beispielsatz-Audio"
 
 #: cmsv2/models/unit.py cmsv2/models/word.py
+msgid "image"
+msgstr "Bild"
+
+#: cmsv2/models/unit.py cmsv2/models/word.py
 msgid "image source"
 msgstr "Bildquelle"
+
+#: cmsv2/models/unit.py cmsv2/models/word.py
+msgid "example sentence"
+msgstr "Beispielsatz"
 
 #: cmsv2/models/unit.py cmsv2/models/word.py
 msgid "example sentence audio"
@@ -1902,6 +1435,10 @@ msgid "Unit-Word Relation"
 msgstr "Einheit-Wort Beziehung"
 
 #: cmsv2/models/unit.py
+msgid "description"
+msgstr "Beschreibung"
+
+#: cmsv2/models/unit.py
 msgid ""
 "Units of an area are only visible to the administrators of that area. A unit "
 "can only be assigned to jobs of its own area."
@@ -1909,6 +1446,10 @@ msgstr ""
 "Einheiten eines Bereichs sind nur für die Administratoren dieses Bereichs "
 "sichtbar. Eine Einheit kann nur Berufen des eigenen Bereichs zugeordnet "
 "werden."
+
+#: cmsv2/models/word.py
+msgid "word type"
+msgstr "Wortart"
 
 #: cmsv2/models/word.py
 msgid "pronunciation"
@@ -1985,6 +1526,16 @@ msgstr "Ausgewählte Berufe"
 
 #: cmsv2/templates/admin/cmsv2/assign_to_user.html
 #: cmsv2/templates/admin/cmsv2/assign_words_to_user.html
+#: cmsv2/templates/admin/csv_form.html
+#: cmsv2/templates/admin/delete_confirmation.html
+#: cmsv2/templates/admin/delete_selected_confirmation.html
+#: cmsv2/templates/admin/generate_audio_base.html
+#: cmsv2/templates/admin/generate_image_base.html
+msgid "Home"
+msgstr "Home"
+
+#: cmsv2/templates/admin/cmsv2/assign_to_user.html
+#: cmsv2/templates/admin/cmsv2/assign_words_to_user.html
 msgid "Assign to user"
 msgstr "An nutzende Person zuweisen"
 
@@ -2051,6 +1602,89 @@ msgstr "Bild-Generierung"
 msgid "Start import"
 msgstr "Import starten"
 
+#: cmsv2/templates/admin/delete_confirmation.html
+msgid "Delete"
+msgstr "Löschen"
+
+#: cmsv2/templates/admin/delete_confirmation.html
+#, python-format
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
+"related objects, but your account doesn't have permission to delete the "
+"following types of objects:"
+msgstr ""
+"Löschen von %(object_name)s '%(escaped_object)s' würde verwandte Objekte "
+"ebenfalls löschen, wofür Ihnen aber Berechtigungen fehlen."
+
+#: cmsv2/templates/admin/delete_confirmation.html
+#, python-format
+msgid ""
+"Deleting the %(object_name)s '%(escaped_object)s' would require deleting the "
+"following protected related objects:"
+msgstr ""
+"Löschen von %(object_name)s '%(escaped_object)s' würde verwandte Objekte "
+"ebenfalls löschen, die allerdings geschützt sind."
+
+#: cmsv2/templates/admin/delete_confirmation.html
+#, python-format
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"It eventually will delete related objects as well, as shown in the summary:"
+msgstr ""
+"Bist du sicher, dass du %(object_name)s '%(escaped_object)s' löschen "
+"möchtest? Eventuell werden verwandte Objekte ebenfalls gelöscht, wie du in "
+"der Zusammenfassung sehen kannst:"
+
+#: cmsv2/templates/admin/delete_confirmation.html
+#: cmsv2/templates/admin/delete_selected_confirmation.html
+msgid "Yes, I’m sure"
+msgstr "Ja, ich bin mir sicher"
+
+#: cmsv2/templates/admin/delete_confirmation.html
+#: cmsv2/templates/admin/delete_selected_confirmation.html
+msgid "No, take me back"
+msgstr "Nein, bitte abbrechen"
+
+#: cmsv2/templates/admin/delete_selected_confirmation.html
+msgid "Delete multiple objects"
+msgstr "Mehrere Objekte löschen"
+
+#: cmsv2/templates/admin/delete_selected_confirmation.html
+#, python-format
+msgid ""
+"Deleting the selected %(objects_name)s would result in deleting related "
+"objects, but your account doesn't have permission to delete the following "
+"types of objects:"
+msgstr ""
+"Löschen der ausgewählten %(objects_name)s würde die folgenden verwandten "
+"Objekte ebenfalls löschen, wofür Ihnen aber Berechtigungen fehlen:"
+
+#: cmsv2/templates/admin/delete_selected_confirmation.html
+#, python-format
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr ""
+"Löschen der ausgewählten %(objects_name)s würde die folgenden verwandten "
+"Objekte ebenfalls löschen, die allerdings geschützt sind:"
+
+#: cmsv2/templates/admin/delete_selected_confirmation.html
+#, python-format
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? It eventually "
+"will delete related objects as well, as shown in the summary:"
+msgstr ""
+"Bist du sicher, dass du die ausgewählten %(objects_name)s löschen möchtest? "
+"Eventuell werden verwandte Objekte ebenfalls gelöscht, wie du in der "
+"Zusammenfassung sehen kannst:"
+
+#: cmsv2/templates/admin/delete_selected_confirmation.html
+#, python-format
+msgid "and %(remaining)s more object will be deleted"
+msgid_plural "and %(remaining)s more objects will be deleted"
+msgstr[0] "und %(remaining)s weiteres Objekt wird gelöscht"
+msgstr[1] "und %(remaining)s weitere Objekte werden gelöscht"
+
 #: cmsv2/templates/admin/generate_audio_base.html
 msgid "Generate Audio"
 msgstr "Audio generieren"
@@ -2081,6 +1715,18 @@ msgstr "nicht enthalten (keine oder mehrere)"
 msgid "Prompt preview"
 msgstr "Prompt-Vorschau"
 
+#: cmsv2/templates/admin/includes/legal_links.html core/utils.py
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+#: cmsv2/templates/admin/includes/legal_links.html core/utils.py
+msgid "Imprint"
+msgstr "Impressum"
+
+#: cmsv2/templates/admin/object_delete_summary.html
+msgid "Summary"
+msgstr "Zusammenfassung"
+
 #: cmsv2/templates/cmsv2/emails/expert_notification.txt
 #, python-format
 msgid "Hello %(name)s,"
@@ -2099,12 +1745,28 @@ msgid "Your Lunes team"
 msgstr "Ihr Lunes-Team"
 
 #: cmsv2/utils.py
+msgid "and"
+msgstr "und"
+
+#: cmsv2/utils.py
 msgid "Regenerate example sentence"
 msgstr "Beispielsatz neu generieren"
 
 #: cmsv2/validators.py
 msgid "Enter a valid hex color, e.g. #000000."
 msgstr "Bitte einen gültigen Hex-Farbcode eingeben, z. B. #000000."
+
+#: cmsv2/validators.py
+msgid "File type not supported! Use: .mp3 .aac .wav .m4a .wma .ogg"
+msgstr "Unerlaubtes Dateiformat! Erlaubt: .mp3 .aac .wav .m4a .wma .ogg"
+
+#: cmsv2/validators.py
+msgid "File too large! Max. 5 MB"
+msgstr "Datei zu groß! Max. 5 MB"
+
+#: cmsv2/validators.py
+msgid "Only use one file extension!"
+msgstr "Nur maximal ein Dateityp erlaubt!"
 
 #: cmsv2/views/decorators.py
 msgid "Permission denied"
@@ -2433,6 +2095,10 @@ msgstr "Lunes-Verwaltung"
 msgid "Welcome to the vocabulary management of Lunes!"
 msgstr "Willkommen bei der Vokabelverwaltung von Lunes!"
 
+#: core/urls.py
+msgid "Dashboard"
+msgstr "Dashboard"
+
 #: expert_access/apps.py
 msgid "expert access"
 msgstr "Zugang für Expert:innen"
@@ -2578,9 +2244,256 @@ msgstr "Vorherige Vokabel wurde ausgewählt"
 msgid "Review was saved"
 msgstr "Prüfung wurde gespeichert"
 
-#: help/apps.py
-msgid "help"
-msgstr "Hilfe"
+#~ msgid "This word is assigned to no training set."
+#~ msgstr "Das word ist zu keinem Modul zugeordnet."
+
+#~ msgid "This word is already registered in the system."
+#~ msgstr "Das Wort ist schon im System hinterlegt."
+
+#~ msgid "Definition: "
+#~ msgstr "Definition: "
+
+#~ msgid "No definition is provided for this word."
+#~ msgstr "Für dieses Wort ist keine Definition hinterlegt."
+
+#~ msgid "Training sets: "
+#~ msgstr "Module: "
+
+#~ msgid "This word is not yet registered in the system"
+#~ msgstr "Das Wort ist noch nicht im System hinterlegt."
+
+#~ msgid ""
+#~ "The content type must be either 'discipline', 'training set' or "
+#~ "'document'."
+#~ msgstr ""
+#~ "Der Inhaltstyp muss entweder 'discipline', 'trainingset' oder 'document' "
+#~ "sein."
+
+#~ msgid "disciplines"
+#~ msgstr "Modulgruppen"
+
+#~ msgid "training sets"
+#~ msgstr "Module"
+
+#~ msgid "vocabulary"
+#~ msgstr "Vokabeln"
+
+#~ msgid "api keys"
+#~ msgstr "API Keys"
+
+#~ msgid "Release selected disciplines"
+#~ msgstr "Ausgewählte Modulgruppen veröffentlichen"
+
+#~ msgid "Unrelease selected disciplines"
+#~ msgstr "Ausgewählte Modulgruppen zurückhalten"
+
+#~ msgid "Export all vocabulary for this discipline to CSV"
+#~ msgstr "Alle Vokabeln dieser Modulgruppe aus CSV importieren"
+
+#~ msgid "released modules"
+#~ msgstr "veröffentlichte Module"
+
+#~ msgid "unreleased modules"
+#~ msgstr "unveröffentlichte Module"
+
+#~ msgid "published words in released modules"
+#~ msgstr "veröffentlichte Vokabeln in veröffentlichten Modulen"
+
+#~ msgid "creator group"
+#~ msgstr "Besitzergruppe"
+
+#~ msgid "training set"
+#~ msgstr "Modul"
+
+#~ msgid "Training Sets"
+#~ msgstr "Module"
+
+#~ msgid "Release selected training sets"
+#~ msgstr "Ausgewählte Module veröffentlichen"
+
+#~ msgid ""
+#~ "The training set {} could not be released because it contains less than "
+#~ "{} vocabulary words with confirmed images."
+#~ msgid_plural ""
+#~ "The training sets {} could not be released because they contain less than "
+#~ "{} vocabulary words with confirmed images."
+#~ msgstr[0] ""
+#~ "Das Modul {} konnte nicht veröffentlicht werden, da es weniger als {} "
+#~ "Vokabeln mit bestätigten Bildern enthält."
+#~ msgstr[1] ""
+#~ "Die Module {} konnten nicht veröffentlicht werden, da sie weniger als {} "
+#~ "Vokabeln mit bestätigten Bildern enthalten."
+
+#~ msgid "The training set {} is already released."
+#~ msgid_plural "The training sets {} are already released."
+#~ msgstr[0] "Das Modul {} ist bereits veröffentlicht."
+#~ msgstr[1] "Die Module {} sind bereits veröffentlicht."
+
+#~ msgid "The training set {} was successfully released."
+#~ msgid_plural "The training sets {} were successfully released."
+#~ msgstr[0] "Das Modul {} wurde erfolgreich veröffentlicht."
+#~ msgstr[1] "Die Module {} wurden erfolgreich veröffentlicht."
+
+#~ msgid "Unrelease selected training sets"
+#~ msgstr "Ausgewählte Module zurückhalten"
+
+#~ msgid "The training set {} is already unreleased."
+#~ msgid_plural "The training sets {} are already unreleased."
+#~ msgstr[0] "Das Modul {} ist bereits zurückgehalten."
+#~ msgstr[1] "Die Module {} sind bereits zurückgehalten."
+
+#~ msgid "The training set {} was successfully unreleased."
+#~ msgid_plural "The training sets {} were successfully unreleased."
+#~ msgstr[0] "Das Modul {} wurde erfolgreich zurückgehalten."
+#~ msgstr[1] "Die Module {} wurden erfolgreich zurückgehalten."
+
+#~ msgid "words"
+#~ msgstr "Vokabeln"
+
+#~ msgid "published words"
+#~ msgstr "veröffentlichte Vokabeln"
+
+#~ msgid "unpublished words"
+#~ msgstr "unveröffentlichte Vokabeln"
+
+#~ msgid "Vocabulary Management"
+#~ msgstr "Vokabelverwaltung"
+
+#~ msgid ""
+#~ "Please select some vocabularies for your training set. To see a preview "
+#~ "of the corresponding image and audio files, press the alt key while "
+#~ "selecting."
+#~ msgstr ""
+#~ "Bitte wähle ein paar Vokabeln für dein Modul aus. Um eine Vorschau der "
+#~ "Bilder und Audio-Dateien zu sehen, drücke die Alt-Taste, während du ein "
+#~ "Element auswählst."
+
+#~ msgid ""
+#~ "You can only release a training set that contains at least {} vocabulary "
+#~ "words with confirmed images."
+#~ msgstr ""
+#~ "Sie können nur Module veröffentlichen, die mindestens {} Vokabeln mit "
+#~ "bestätigten Bildern enthalten."
+
+#~ msgid "Images"
+#~ msgstr "Bilder"
+
+#~ msgid "At least one approved image"
+#~ msgstr "Mind. ein bestätigtes Bild"
+
+#~ msgid "At least one pending image"
+#~ msgstr "Mind. ein unbestätigtes Bild"
+
+#~ msgid "No approved images"
+#~ msgstr "Keine bestätigten Bilder"
+
+#~ msgid "No images"
+#~ msgstr "Keine Bilder"
+
+#~ msgid "Assignments"
+#~ msgstr "Zuweisungen"
+
+#~ msgid "Not assigned to any module"
+#~ msgstr "Keinem Modul zugewiesen"
+
+#~ msgid "Assigned to at least one module"
+#~ msgstr "Mind. einem Modul zugewiesen"
+
+#~ msgid "Assigned to released modules"
+#~ msgstr "Veröffentlichten Modulen zugewiesen"
+
+#~ msgid "Assigned to released modules in released disciplines"
+#~ msgstr ""
+#~ "Veröffentlichten Modulen in veröffentlichten Modulgruppen zugewiesen"
+
+#~ msgid "Assigned to unreleased modules"
+#~ msgstr "Unveröffentlichten Modulen zugewiesen"
+
+#~ msgid "grammatical gender"
+#~ msgstr "Genus"
+
+#~ msgid "discipline"
+#~ msgstr "Modulgruppe"
+
+#~ msgid "created by"
+#~ msgstr "Erstellt von"
+
+#~ msgid "parent"
+#~ msgstr "Übergeordnete Modulgruppe"
+
+#~ msgid "definition"
+#~ msgstr "Definition"
+
+#~ msgid "additional meaning 1"
+#~ msgstr "Zusätzliche Bedeutung 1"
+
+#~ msgid "additional meaning 2"
+#~ msgstr "Zusätzliche Bedeutung 2"
+
+#~ msgid "images"
+#~ msgstr "Bilder"
+
+#~ msgid "10-50 characters, only digits and upper case letters allowed."
+#~ msgstr "10-50 Zeichen, nur Ziffern und Großbuchstaben erlaubt."
+
+#~ msgid "If the API key is revoked, clients cannot use it anymore."
+#~ msgstr ""
+#~ "Wenn der API-Schlüssel widerrufen wird, können Clients ihn nicht mehr "
+#~ "verwenden."
+
+#~ msgid "expiration date"
+#~ msgstr "Ablaufdatum"
+
+#~ msgid "Once API key expires, clients cannot use it anymore."
+#~ msgstr ""
+#~ "Sobald der API-Schlüssel abläuft, können die Clients ihn nicht mehr "
+#~ "verwenden."
+
+#~ msgid "valid"
+#~ msgstr "gültig"
+
+#~ msgid "Download"
+#~ msgstr "Herunterladen"
+
+#~ msgid "QR code"
+#~ msgstr "QR-Code"
+
+#~ msgid "Download QR code"
+#~ msgstr "QR-Code herunterladen"
+
+#~ msgid "{}: Token for the group \"{}\""
+#~ msgstr "{}: Token für die Gruppe \"{}\""
+
+#~ msgid "API Key"
+#~ msgstr "API-Key"
+
+#~ msgid "API Keys"
+#~ msgstr "API-Keys"
+
+#~ msgid "name"
+#~ msgstr "Name"
+
+#~ msgid "URL"
+#~ msgstr "URL"
+
+#~ msgid "sponsor"
+#~ msgstr "Sponsor:in"
+
+#~ msgid "sponsors"
+#~ msgstr "Sponsor:innen"
+
+#~ msgid "document"
+#~ msgstr "Dokument"
+
+#~ msgid ""
+#~ "It is not possible to create child elements for training sets (unlike "
+#~ "disciplines)."
+#~ msgstr ""
+#~ "Es ist nicht möglich, untergeordnete Elemente für Module zu erstellen (im "
+#~ "Gegensatz zu Modulgruppen)"
+
+#~ msgid "help"
+#~ msgstr "Hilfe"
 
 #~ msgid "A second logo, shown at the side of the header in the app."
 #~ msgstr ""

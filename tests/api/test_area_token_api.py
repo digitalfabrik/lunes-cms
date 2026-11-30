@@ -7,14 +7,12 @@ import io
 from types import SimpleNamespace
 
 import pytest
-from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test.client import Client
 from PIL import Image
 from rest_framework.throttling import SimpleRateThrottle
 
-from lunes_cms.cms.models import GroupAPIKey
 from lunes_cms.cmsv2.models import Area, AreaAccessToken, AreaCode, Job
 
 from .area_content import (
@@ -522,24 +520,6 @@ def test_another_authorization_keyword_is_treated_as_no_token(area, main_app):
 
 
 @pytest.mark.django_db()
-def test_a_group_api_key_of_the_v1_api_is_rejected(area, main_app):
-    """
-    The v2 API shares the ``Api-Key`` keyword with the v1 API.
-
-    A group API key of the v1 API therefore reaches this authentication and
-    does not resolve, which is an error like any other unresolvable token. The
-    v1 endpoints are unaffected, they never see this authentication class.
-    """
-    group = Group.objects.create(name="Some group")
-    api_key = GroupAPIKey.objects.create(group=group)
-
-    response = Client(HTTP_AUTHORIZATION=f"Api-Key {api_key.token}").get(JOBS_ENDPOINT)
-
-    assert response.status_code == 401
-    assert response.json()["error"] == "invalid_area_token"
-
-
-@pytest.mark.django_db()
 def test_a_keyword_without_a_token_is_treated_as_no_token(area, main_app):
     """An empty header is answered with the main app, not with an error."""
     response = Client(HTTP_AUTHORIZATION="Api-Key").get(JOBS_ENDPOINT)
@@ -548,23 +528,6 @@ def test_a_keyword_without_a_token_is_treated_as_no_token(area, main_app):
     returned_ids = {job["id"] for job in response.json()}
     assert main_app.job.pk in returned_ids
     assert area.job.pk not in returned_ids
-
-
-#
-# Endpoints that are the same for everybody
-#
-
-
-@pytest.mark.django_db()
-def test_sponsors_and_feedback_are_not_scoped(area):
-    """Endpoints that publish no content of an area are untouched by the token."""
-    client = registered_client()
-
-    assert client.get("/api/v2/sponsors/").status_code == 200
-    assert (
-        Client().get("/api/v2/sponsors/").json()
-        == client.get("/api/v2/sponsors/").json()
-    )
 
 
 #

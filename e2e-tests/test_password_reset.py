@@ -25,7 +25,7 @@ def context(browser: Browser) -> Generator[BrowserContext, None, None]:
 
 @pytest.fixture
 def password_reset_user() -> Generator[None, None, None]:
-    """max.mustermann is provided by the seed fixture (cms/fixtures/test_data.json)
+    """max.mustermann is provided by the seed fixture (cmsv2/fixtures/test_data.json)
     with email TEST_EMAIL, so the password reset flow needs no extra setup."""
     yield
 

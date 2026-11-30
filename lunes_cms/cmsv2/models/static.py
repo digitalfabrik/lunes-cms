@@ -258,20 +258,6 @@ def convert_umlaute_audio(_: models.Model, filename: str) -> str:
     return os.path.join("audio", f"{safe_stem}.mp3")
 
 
-def upload_sponsor_logos(_: models.Model, filename: str) -> str:
-    """
-    Upload path for sponsor logos
-
-
-    :param filename: name of the file
-    :type filename: str
-
-    :return: file path for sponsor logos
-    :rtype: str
-    """
-    return create_resource_path("sponsors", filename)
-
-
 def upload_area_logos(_: models.Model, filename: str) -> str:
     """
     Upload path for area logos
