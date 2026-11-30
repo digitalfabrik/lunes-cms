@@ -1,0 +1,91 @@
+{% load i18n %}
+<section class="filter-bar" aria-labelledby="filter-bar-heading">
+    <h2 id="filter-bar-heading" class="visually-hidden">
+        {% blocktranslate with name=cl.opts.verbose_name_plural %}Search and filter {{ name }}{% endblocktranslate %}
+    </h2>
+    <p id="filter-bar-hint" class="visually-hidden">{% translate "The list updates as soon as you change a filter or type a search." %}</p>
+
+    <div class="filter-bar__main">
+        {% if cl.search_fields %}
+            <form id="changelist-search" class="filter-bar__search" method="get" role="search">
+                <label for="searchbar" class="form-label filter-bar__label">{% translate "Search" %}</label>
+                <div class="input-group">
+                    <input type="search" class="form-control" name="q" id="searchbar" value="{{ cl.query }}"
+                           {% if cl.search_help_text %}placeholder="{{ cl.search_help_text }}"{% endif %}
+                           autocomplete="off" aria-describedby="filter-bar-hint" data-filter-bar-search>
+                    <button type="submit" class="btn filter-bar__search-button" aria-label="{% translate 'Search' %}">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                    </button>
+                </div>
+                {% for name, value in hidden_params %}
+                    <input type="hidden" name="{{ name }}" value="{{ value }}">
+                {% endfor %}
+            </form>
+        {% endif %}
+
+        {% for filter in primary %}
+            {% include "admin/cmsv2/filter_bar/filter_field.html" %}
+        {% endfor %}
+
+        {% if groups %}
+            <div class="filter-bar__field filter-bar__field--toggle">
+                <button type="button" class="btn filter-bar__toggle"
+                        aria-expanded="{{ panel_open|yesno:'true,false' }}" aria-controls="filter-bar-panel"
+                        data-filter-bar-toggle>
+                    <i class="fas fa-sliders-h" aria-hidden="true"></i>
+                    {% translate "More filters" %}
+                    {% if more_count %}
+                        <span class="filter-bar__badge">{{ more_count }}<span class="visually-hidden"> {% translate "active" %}</span></span>
+                    {% endif %}
+                </button>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if groups %}
+        <div id="filter-bar-panel" class="filter-bar__panel"{% if not panel_open %} hidden{% endif %}>
+            {% for group in groups %}
+                <fieldset class="filter-bar__group" style="flex-grow: {{ group.filters|length }}">
+                    <legend class="filter-bar__legend">{{ group.title }}</legend>
+                    <div class="filter-bar__group-fields">
+                        {% for filter in group.filters %}
+                            {% include "admin/cmsv2/filter_bar/filter_field.html" %}
+                        {% endfor %}
+                    </div>
+                </fieldset>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if chips or quick_views %}
+        <div class="filter-bar__footer">
+            {% if chips %}
+                <div class="filter-bar__row">
+                    <span class="filter-bar__row-label" id="filter-bar-active-label">{% translate "Active filters" %}</span>
+                    <ul class="filter-bar__chips" aria-labelledby="filter-bar-active-label">
+                        {% for chip in chips %}
+                            <li class="filter-bar__chip">
+                                <span><span class="filter-bar__chip-title">{{ chip.title }}:</span> <strong>{{ chip.value }}</strong></span>
+                                <a href="{{ chip.remove_url }}" class="filter-bar__chip-remove"
+                                   aria-label="{% blocktranslate with title=chip.title %}Remove filter {{ title }}{% endblocktranslate %}">
+                                    <i class="fas fa-times" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <a href="{{ clear_url }}" class="filter-bar__clear">{% translate "Clear all" %}</a>
+                </div>
+            {% endif %}
+            {% if quick_views %}
+                <div class="filter-bar__row">
+                    <span class="filter-bar__row-label">{% translate "Quick views" %}</span>
+                    {% for view in quick_views %}
+                        <a href="{{ view.url }}" class="filter-bar__view{% if view.active %} filter-bar__view--active{% endif %}"{% if view.active %} aria-current="true"{% endif %}>{{ view.label }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+
+<p class="filter-bar__count" role="status">{{ count_text }}</p>

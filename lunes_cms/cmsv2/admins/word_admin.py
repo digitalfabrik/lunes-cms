@@ -16,11 +16,18 @@ from django.utils.translation import gettext_lazy as _
 
 from lunes_cms.cmsv2.admins.area_content_admin import AreaContentAdmin
 from lunes_cms.cmsv2.admins.area_filters import AreaListFilter
+from lunes_cms.cmsv2.admins.filter_bar import (
+    FilterBarMixin,
+    FilterGroup,
+    OwnerGroupFilter,
+    QuickView,
+)
 from lunes_cms.cmsv2.admins.word_admin_asset_widgets import WordAdminAssetWidgetsMixin
 from lunes_cms.cmsv2.admins.word_admin_list_renderers import (
     WordAdminListRenderersMixin,
 )
 from lunes_cms.cmsv2.admins.word_filters import (
+    HasAudioFilter,
     HasCompleteExampleSentenceFilter,
     HasImageFilter,
     ImageSourceFilter,
@@ -83,7 +90,10 @@ class WordAdminForm(ModelForm):
 
 
 class WordAdmin(
-    AreaContentAdmin, WordAdminAssetWidgetsMixin, WordAdminListRenderersMixin
+    FilterBarMixin,
+    AreaContentAdmin,
+    WordAdminAssetWidgetsMixin,
+    WordAdminListRenderersMixin,
 ):
     """
     Admin interface for the Word model.
@@ -181,18 +191,51 @@ class WordAdmin(
         "creation_date_display",
     )
     list_filter = [
-        "word_type",
-        "audio_check_status",
-        "image_check_status",
-        HasImageFilter,
-        ImageSourceFilter,
-        ("area", AreaListFilter),
         JobDropdownFilter,
         UnitDropdownFilter,
+        "word_type",
+        ("area", AreaListFilter),
+        "audio_check_status",
+        "image_check_status",
+        HasAudioFilter,
+        HasImageFilter,
+        ImageSourceFilter,
         HasCompleteExampleSentenceFilter,
         MigratedFilter,
-        "created_by",
+        ("created_by", OwnerGroupFilter),
     ]
+    search_help_text = _("Search by word")
+    primary_filters = ("job", "unit", "word_type", "area")
+    filter_groups = (
+        FilterGroup(
+            _("Media & review"),
+            (
+                "audio_check_status",
+                "image_check_status",
+                "has_audio",
+                "has_image",
+                "image_source",
+                "has_complete_example_sentence",
+            ),
+        ),
+        FilterGroup(_("Administration"), ("migrated", "created_by")),
+    )
+    quick_views = (
+        # A missing asset also counts as not checked, so these views only list
+        # words that actually have the asset to review.
+        QuickView(
+            _("Needs audio review"),
+            {"audio_check_status__exact": "NOT_CHECKED", "has_audio": "yes"},
+        ),
+        QuickView(
+            _("Needs image review"),
+            {"image_check_status__exact": "NOT_CHECKED", "has_image": "yes"},
+        ),
+        QuickView(_("Missing image"), {"has_image": "no"}),
+        QuickView(
+            _("Incomplete example sentence"), {"has_complete_example_sentence": "no"}
+        ),
+    )
     list_select_related = ["area", "created_by", "created_by_user"]
     list_per_page = 25
     actions = ["assign_to_user"]
