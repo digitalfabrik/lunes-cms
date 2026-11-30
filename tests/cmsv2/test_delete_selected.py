@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
 import pytest
@@ -44,7 +45,7 @@ def admin_client_fixture(settings: Settings) -> Client:
 def post_delete_selected_confirmation(
     admin_client: Client,
     model_name: str,
-    objects: list[Model],
+    objects: Sequence[Model],
     post: bool = False,
 ) -> _MonkeyPatchedWSGIResponse:
     """
@@ -55,7 +56,7 @@ def post_delete_selected_confirmation(
     :param model_name: Admin URL model name
     :type model_name: str
     :param objects: Selected model objects
-    :type objects: list[django.db.models.Model]
+    :type objects: ~collections.abc.Sequence[django.db.models.Model]
     :param post: Whether to confirm deletion
     :type post: bool
     :return: Admin response
