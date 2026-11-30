@@ -577,7 +577,7 @@ jobs:
                 command: echo "source .venv/bin/activate" >> $BASH_ENV
                 name: Activate virtual environment
             - run:
-                command: lunes-cms-cli makemigrations cms --check
+                command: lunes-cms-cli makemigrations --check
                 name: Check for missing migrations
             - run:
                 command: lunes-cms-cli migrate

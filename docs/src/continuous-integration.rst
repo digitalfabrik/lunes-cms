@@ -104,7 +104,7 @@ test
 ----
 
 This job runs the tests on the default Python version. It sets up a temporary postgres database,
-checks that no migrations are missing (``makemigrations cms --check``) and runs the migrations
+checks that no migrations are missing (``makemigrations --check``) and runs the migrations
 before testing. It runs pytest and passes the coverage report ``coverage.xml`` and the JUnit
 results in ``test-results`` to the :ref:`circleci-upload-test-coverage` job and the build
 artifacts.

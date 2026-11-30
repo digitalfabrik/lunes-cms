@@ -5,7 +5,7 @@ graft lunes_cms
 prune lunes_cms/media
 
 # Exclude test data
-exclude lunes_cms/cms/fixtures/test_*.json
+exclude lunes_cms/cmsv2/fixtures/test_*.json
 
 # Exclude byte code cache files
 global-exclude *.py[co]

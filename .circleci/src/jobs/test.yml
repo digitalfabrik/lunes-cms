@@ -16,7 +16,7 @@ steps:
       command: echo "source .venv/bin/activate" >> $BASH_ENV
   - run:
       name: Check for missing migrations
-      command: lunes-cms-cli makemigrations cms --check
+      command: lunes-cms-cli makemigrations --check
   - run:
       name: Migrate database
       command: lunes-cms-cli migrate

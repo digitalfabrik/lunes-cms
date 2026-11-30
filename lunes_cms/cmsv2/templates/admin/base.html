@@ -12,17 +12,6 @@
 {% endblock %}
 {% block extrajs %}
     <script>
-        let unread_feedback_count = {{ unread_feedback_count }};
-        let feedbackNavItem = $("#jazzy-sidebar a.nav-link[href$='/admin/cms/feedback/']");
-        if (feedbackNavItem && unread_feedback_count > 0) {
-            let counterSpan = $(document.createElement("span"));
-            counterSpan.text(unread_feedback_count);
-            counterSpan.addClass("position-absolute text-center rounded-circle bg-danger ml-2 px-1");
-            counterSpan.css("min-width", "22.5px");
-            feedbackNavItem.append(counterSpan);
-            feedbackNavItem.find("p").width("auto");
-        }
-
         let unread_feedbackv2_count = {{ unread_feedbackv2_count }};
         let feedbackv2NavItem = $("#jazzy-sidebar a.nav-link[href$='/admin/cmsv2/feedback/']");
         if (feedbackv2NavItem && unread_feedbackv2_count > 0) {
