@@ -10,11 +10,13 @@ from django.urls import path
 from django.utils.translation import gettext_lazy as _
 from django.views.i18n import JavaScriptCatalog
 
+from lunes_cms.cmsv2.admins.user_admin import LunesPasswordResetForm
+
 #: The url patterns of this module (see :doc:`django:topics/http/urls`)
 urlpatterns = [
     path(
         "admin/password_reset/",
-        auth_views.PasswordResetView.as_view(),
+        auth_views.PasswordResetView.as_view(form_class=LunesPasswordResetForm),
         name="admin_password_reset",
     ),
     path(

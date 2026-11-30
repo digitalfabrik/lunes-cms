@@ -259,11 +259,12 @@ def delete_word(page: Page, base_url: str) -> Callable[[str], None]:
 
 
 @pytest.fixture
-def add_user(page: Page, base_url: str) -> Callable[[str, str], None]:
+def add_user(page: Page, base_url: str) -> Callable[[str], None]:
     """Returns a function that creates a user from the Django admin.
-    Asserts the user does not already exist before creating it."""
+    Asserts the user does not already exist before creating it. The user gets
+    no password; they would set it through the invitation email."""
 
-    def _add(username: str, password: str) -> None:
+    def _add(username: str) -> None:
         page.goto(f"{base_url}/de/admin/auth/user/")
         page.fill("#searchbar", username)
         page.get_by_role("button", name="Suchen").click()
@@ -271,8 +272,6 @@ def add_user(page: Page, base_url: str) -> Callable[[str, str], None]:
         page.goto(f"{base_url}/de/admin/auth/user/add/")
         page.fill("[name=username]", username)
         page.fill("[name=email]", f"{username}@example.com")
-        page.fill("[name=password1]", password)
-        page.fill("[name=password2]", password)
         page.click("[name=_save]")
 
     return _add
