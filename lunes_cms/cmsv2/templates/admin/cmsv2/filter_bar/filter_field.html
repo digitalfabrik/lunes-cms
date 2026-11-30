@@ -1,0 +1,9 @@
+<div class="filter-bar__field">
+    <label for="{{ filter.dom_id }}" class="form-label filter-bar__label">{{ filter.title }}</label>
+    <select id="{{ filter.dom_id }}" class="form-select{% if filter.active %} filter-bar__select--active{% endif %}"
+            aria-describedby="filter-bar-hint" data-filter-bar-select>
+        {% for option in filter.options %}
+            <option value="{{ option.url }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+        {% endfor %}
+    </select>
+</div>

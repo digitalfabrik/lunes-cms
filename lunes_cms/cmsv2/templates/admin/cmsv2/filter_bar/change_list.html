@@ -1,0 +1,36 @@
+{% extends "admin/change_list.html" %}
+{% load i18n static admin_list cmsv2_filter_bar %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/filter_bar.css' %}">
+{% endblock %}
+
+{% block page_actions %}
+    <div class="filter-bar-page-actions clearfix">
+        {% block object-tools %}
+            {% block object-tools-items %}
+                {% change_list_object_tools %}
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{% block search %}
+    <div class="col-12" id="change-list-filters">
+        {% filter_bar cl %}
+    </div>
+{% endblock %}
+
+{% block result_list %}
+    {% if cl.result_count == 0 and cl.has_active_filters or cl.result_count == 0 and cl.query %}
+        {% include "admin/cmsv2/filter_bar/empty_state.html" %}
+    {% else %}
+        {{ block.super }}
+    {% endif %}
+{% endblock %}
+
+{% block extrajs %}
+    {{ block.super }}
+    <script src="{% static 'js/filter_bar.js' %}"></script>
+{% endblock %}

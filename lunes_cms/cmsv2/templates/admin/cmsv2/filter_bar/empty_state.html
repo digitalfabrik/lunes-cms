@@ -1,0 +1,11 @@
+{% load i18n cmsv2_filter_bar %}
+<div class="filter-bar-empty">
+    <i class="fas fa-search filter-bar-empty__icon" aria-hidden="true"></i>
+    <h2 class="filter-bar-empty__title">
+        {% blocktranslate with name=cl.opts.verbose_name_plural %}No {{ name }} match these filters{% endblocktranslate %}
+    </h2>
+    <p class="filter-bar-empty__text">
+        {% translate "Try removing a filter or changing the search. Filters are combined, so every filter you add narrows the list further." %}
+    </p>
+    <a href="{% filter_bar_clear_url cl %}" class="btn btn-primary">{% translate "Clear all filters" %}</a>
+</div>
