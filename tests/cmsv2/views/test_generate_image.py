@@ -16,6 +16,7 @@ from django.urls import reverse
 from lunes_cms.cmsv2.models import (
     AIGeneration,
     Area,
+    ImagePrompt,
     Job,
     Unit,
     UnitWordRelation,
@@ -98,7 +99,8 @@ def test_word_endpoint_sends_the_job_and_unit_of_the_word(
         word, additional_info="mit Holzgriff", allow_text_in_image=True
     )
     assert (
-        f"{image_generation.CONTEXT_NOTE}: Tischler/in." in image_call.call_args.args[0]
+        "(nur zur Einordnung, nicht abbilden): Tischler/in."
+        in image_call.call_args.args[0]
     )
 
 
@@ -119,11 +121,48 @@ def test_unitword_endpoint_uses_the_unit_of_the_relation(
 
     assert response.status_code == 200
     assert (
-        f"{image_generation.CONTEXT_NOTE}: Werkzeuge." in image_call.call_args.args[0]
+        "(nur zur Einordnung, nicht abbilden): Werkzeuge."
+        in image_call.call_args.args[0]
     )
     assert (
-        f"{image_generation.CONTEXT_NOTE}: Tischler/in." in image_call.call_args.args[0]
+        "(nur zur Einordnung, nicht abbilden): Tischler/in."
+        in image_call.call_args.args[0]
     )
+
+
+@pytest.mark.django_db
+def test_generating_an_image_locks_the_default_prompt(
+    admin_client: Client, fake_openai: None
+) -> None:
+    word = _content(Area.objects.create(name="Testarea")).word
+
+    admin_client.post(reverse("cmsv2:word_generate_image_via_openai", args=[word.pk]))
+
+    assert ImagePrompt.get_default().is_used
+
+
+@pytest.mark.django_db
+def test_a_failed_generation_leaves_the_prompt_unlocked(admin_client: Client) -> None:
+    word = _content(Area.objects.create(name="Testarea")).word
+
+    with mock.patch.object(
+        generate_image, "openai_image_bytes", side_effect=ValueError("boom")
+    ):
+        response = admin_client.post(
+            reverse("cmsv2:word_generate_image_via_openai", args=[word.pk])
+        )
+
+    assert response.status_code == 500
+    assert not ImagePrompt.get_default().is_used
+
+
+@pytest.mark.django_db
+def test_the_prompt_preview_leaves_the_prompt_unlocked(admin_client: Client) -> None:
+    word = _content(Area.objects.create(name="Testarea")).word
+
+    admin_client.post(reverse("cmsv2:word_image_prompt_preview", args=[word.pk]))
+
+    assert not ImagePrompt.get_default().is_used
 
 
 @pytest.mark.django_db
@@ -155,7 +194,9 @@ def test_unitword_prompt_preview_uses_the_unit_of_the_relation(
         reverse("cmsv2:unitword_image_prompt_preview", args=[unitword.pk])
     )
 
-    assert f"{image_generation.CONTEXT_NOTE}: Werkzeuge." in response.json()["prompt"]
+    assert (
+        "(nur zur Einordnung, nicht abbilden): Werkzeuge." in response.json()["prompt"]
+    )
 
 
 @pytest.mark.django_db
@@ -169,7 +210,7 @@ def test_unitword_page_explains_the_prompt(admin_client: Client) -> None:
     content = response.content.decode()
     assert 'class="image-prompt-info"' in content
     assert reverse("cmsv2:unitword_image_prompt_preview", args=[unitword.pk]) in content
-    assert f"{image_generation.CONTEXT_NOTE}: Werkzeuge." in content
+    assert "(nur zur Einordnung, nicht abbilden): Werkzeuge." in content
     # The generate url block spans several lines after djlint, so it has to
     # end up in a template literal: a "..." string with a newline is a syntax
     # error that leaves the button dead.
