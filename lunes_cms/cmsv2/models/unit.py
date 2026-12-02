@@ -391,7 +391,7 @@ class UnitWordRelation(models.Model):
             generate_html = f'<a class="button" href="{url}" style="display: inline-block; margin-top: 8px;">Generate Image</a>'
 
         return mark_safe(
-            f"<div>{image_html}{controls_html}{status_html}{generate_html}</div>"
+            f'<div class="unitword-image-container">{image_html}{controls_html}{status_html}{generate_html}</div>'
         )
 
     image_with_controls.short_description = _("Image")  # type: ignore[attr-defined]
