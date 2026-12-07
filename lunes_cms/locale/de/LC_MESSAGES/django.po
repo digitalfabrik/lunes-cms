@@ -811,6 +811,14 @@ msgid_plural "%(count)d prompts were copied."
 msgstr[0] "%(count)d Prompt wurde kopiert."
 msgstr[1] "%(count)d Prompts wurden kopiert."
 
+#: cmsv2/admins/job_admin.py
+msgid "Unit-Job Relation"
+msgstr "Einheit-Beruf Beziehung"
+
+#: cmsv2/admins/job_admin.py
+msgid "Unit-Job Relations"
+msgstr "Einheit-Beruf Beziehungen"
+
 #: cmsv2/admins/job_admin.py cmsv2/admins/unit_admin.py
 #: cmsv2/admins/word_filters.py
 msgid "migration status"

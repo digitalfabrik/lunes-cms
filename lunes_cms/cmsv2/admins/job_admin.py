@@ -32,6 +32,7 @@ from ..utils import make_safe_filename
 from .area_content_admin import AreaContentAdmin
 from .area_filters import AreaListFilter
 from .word_export_resource import WordExportResource
+from .word_inlines import format_html_lazy
 
 if TYPE_CHECKING:
     from django.contrib.admin.filters import _ListFilterChoices
@@ -108,6 +109,8 @@ class UnitInline(admin.TabularInline):
 
     model = Unit.jobs.through
     formset = UnitJobInlineFormSet
+    verbose_name = _("Unit-Job Relation")
+    verbose_name_plural = format_html_lazy("<h2>{}</h2>", _("Unit-Job Relations"))
     extra = 1
     autocomplete_fields = ["unit"]
 
