@@ -34,15 +34,15 @@
     </dl>
     {% if with_selection %}
         <div class="image-prompt-selection">
-            <label>
-                {% translate "Model" %}
-                <select class="prompt-image-model">
+            <div class="image-prompt-field">
+                <span class="image-prompt-field-label">{% translate "Model" %}</span>
+                <select class="prompt-image-model" aria-label="{% translate "Model" %}">
                     {% for model in image_models %}<option value="{{ model }}">{{ model }}</option>{% endfor %}
                 </select>
-            </label>
-            <label>
-                {% translate "Prompt" %}
-                <select class="prompt-image-prompt">
+            </div>
+            <div class="image-prompt-field">
+                <span class="image-prompt-field-label">{% translate "Prompt" %}</span>
+                <select class="prompt-image-prompt" aria-label="{% translate "Prompt" %}">
                     {% for option in image_prompts %}
                         <option value="{{ option.pk }}"
                                 {% if option.pk == image_prompt.pk %}selected{% endif %}>
@@ -53,7 +53,7 @@
                         </option>
                     {% endfor %}
                 </select>
-            </label>
+            </div>
         </div>
     {% endif %}
     <div class="image-prompt-show-people-block"
