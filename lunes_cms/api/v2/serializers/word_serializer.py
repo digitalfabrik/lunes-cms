@@ -7,6 +7,7 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from ....cmsv2.models import Word
+from ....cmsv2.models.static import PluralArticle
 from ...utils import build_absolute_url
 from .alternative_word_serializer import AlternativeWordSerializer
 
@@ -17,6 +18,11 @@ class WordSerializer(serializers.ModelSerializer):
     """
 
     article = serializers.CharField(source="singular_article_as_text")
+    plural_article = serializers.ChoiceField(
+        choices=PluralArticle.choices,
+        allow_null=True,
+        read_only=True,
+    )
     alternative_words = AlternativeWordSerializer(many=True, read_only=True)
     images = serializers.ListSerializer(
         child=serializers.ImageField(), source="images_for_api"
@@ -82,4 +88,6 @@ class WordSerializer(serializers.ModelSerializer):
             "example_sentence",
             "example_sentence_audio",
             "migrated",
+            "plural",
+            "plural_article",
         )
