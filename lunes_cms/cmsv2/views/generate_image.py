@@ -125,9 +125,10 @@ def _generate_temp_image(
     Generates an image for ``word`` with the prompt and model the editor
     selected (#1146), and saves it temporarily.
 
-    The generation is recorded for the word's area, and the stored prompt
-    is marked as used. The prompt and model are recorded next to the
-    temporary file, so storing the image can keep them.
+    The generation is recorded for the word's area. The prompt and model are
+    recorded next to the temporary file, so storing the image can keep them.
+    The prompt is only marked as used once the image is stored (#1182), so a
+    discarded try-out leaves it editable.
 
     If the editor changed the show-people toggle, the new choice is stored
     on the word (#1145).
@@ -144,7 +145,6 @@ def _generate_temp_image(
 
     try:
         image_data = openai_image_bytes(prompt, word.area, model)
-        image_prompt.mark_used()
 
         os.makedirs(settings.TEMP_IMAGE_DIR, exist_ok=True)
 

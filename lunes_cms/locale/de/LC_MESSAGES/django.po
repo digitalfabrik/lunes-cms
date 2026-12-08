@@ -1702,11 +1702,11 @@ msgstr "zuerst verwendet am"
 
 #: cmsv2/models/image_prompt.py
 msgid ""
-"When the prompt was first used to generate an image. From then on its text "
-"can't be changed any more, only copied."
+"When an image generated with the prompt was first saved. From then on its "
+"text can't be changed any more, only copied."
 msgstr ""
-"Wann der Prompt zum ersten Mal zur Bildgenerierung verwendet wurde. Ab dann "
-"kann sein Text nicht mehr geändert, sondern nur noch kopiert werden."
+"Wann zum ersten Mal ein mit dem Prompt generiertes Bild gespeichert wurde. "
+"Ab dann kann sein Text nicht mehr geändert, sondern nur noch kopiert werden."
 
 #: cmsv2/models/image_prompt.py cmsv2/models/unit.py cmsv2/models/word.py
 msgid "image prompt"

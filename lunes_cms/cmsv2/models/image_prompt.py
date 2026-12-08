@@ -191,8 +191,8 @@ class ImagePrompt(models.Model):
         editable=False,
         verbose_name=_("first used at"),
         help_text=_(
-            "When the prompt was first used to generate an image. From then on "
-            "its text can't be changed any more, only copied."
+            "When an image generated with the prompt was first saved. From then "
+            "on its text can't be changed any more, only copied."
         ),
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name=_("created at"))
@@ -257,7 +257,7 @@ class ImagePrompt(models.Model):
     @property
     def is_used(self) -> bool:
         """
-        Whether an image has been generated with the prompt.
+        Whether an image generated with the prompt has been saved.
         """
         return self.used_at is not None
 
@@ -395,8 +395,8 @@ class ImagePrompt(models.Model):
 
     def mark_used(self) -> None:
         """
-        Record that an image has been generated with the prompt, which locks
-        its text. Only the first use is recorded.
+        Record that an image generated with the prompt has been saved, which
+        locks its text (#1182). Only the first use is recorded.
         """
         if self.used_at is None:
             now = timezone.now()
