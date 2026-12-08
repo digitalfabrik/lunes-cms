@@ -16,18 +16,43 @@ if TYPE_CHECKING:
     from django.utils.functional import _StrOrPromise
 
 
+class HasAudioFilter(admin.SimpleListFilter):
+    """Filter for displaying words with or without audio."""
+
+    title = _("Audio")
+    parameter_name = "has_audio"
+
+    def lookups(
+        self, request: HttpRequest, model_admin: admin.ModelAdmin[Word]
+    ) -> Iterable[tuple[str, _StrOrPromise]]:
+        return [
+            ("yes", _("With audio")),
+            ("no", _("Without audio")),
+        ]
+
+    def queryset(
+        self, request: HttpRequest, queryset: QuerySet[Word]
+    ) -> QuerySet[Word] | None:
+        missing = Q(audio="") | Q(audio__isnull=True)
+        if self.value() == "yes":
+            return queryset.exclude(missing)
+        if self.value() == "no":
+            return queryset.filter(missing)
+        return queryset
+
+
 class HasImageFilter(admin.SimpleListFilter):
     """Filter for displaying words with or without images."""
 
-    title = _("Has Image")
+    title = _("Image")
     parameter_name = "has_image"
 
     def lookups(
         self, request: HttpRequest, model_admin: admin.ModelAdmin[Word]
     ) -> Iterable[tuple[str, _StrOrPromise]]:
         return [
-            ("yes", _("Yes")),
-            ("no", _("No")),
+            ("yes", _("With image")),
+            ("no", _("Without image")),
         ]
 
     def queryset(
@@ -116,27 +141,63 @@ class UnitDropdownFilter(admin.SimpleListFilter):
         """
         return True
 
+    def is_ignored(self) -> bool:
+        """
+        Whether the selected unit is ignored because it does not belong to the
+        selected job, e.g. because the job was changed after the unit had been
+        selected.
+        """
+        value = self.value()
+        return value is not None and value not in {
+            key for key, _title in self.lookup_choices
+        }
+
     def queryset(
         self, request: HttpRequest, queryset: QuerySet[Word]
     ) -> QuerySet[Word] | None:
-        value = self.value()
-        if value in {key for key, _title in self.lookup_choices}:
+        if (value := self.value()) and not self.is_ignored():
             return queryset.filter(units__id=value).distinct()
+        return queryset
+
+
+class HasExampleSentenceFilter(admin.SimpleListFilter):
+    """Filter for displaying words with or without an example sentence."""
+
+    title = _("Example sentence text")
+    parameter_name = "has_example_sentence"
+
+    def lookups(
+        self, request: HttpRequest, model_admin: admin.ModelAdmin[Word]
+    ) -> Iterable[tuple[str, _StrOrPromise]]:
+        return [
+            ("yes", _("With example sentence")),
+            ("no", _("Without example sentence")),
+        ]
+
+    def queryset(
+        self, request: HttpRequest, queryset: QuerySet[Word]
+    ) -> QuerySet[Word] | None:
+        # A sentence of only whitespace counts as missing, as in Word.save()
+        missing = Q(example_sentence__regex=r"^\s*$") | Q(example_sentence__isnull=True)
+        if self.value() == "yes":
+            return queryset.exclude(missing)
+        if self.value() == "no":
+            return queryset.filter(missing)
         return queryset
 
 
 class HasCompleteExampleSentenceFilter(admin.SimpleListFilter):
     """Filter for displaying words that have a complete example sentence package."""
 
-    title = _("Has Complete Example Sentence")
+    title = _("Example sentence")
     parameter_name = "has_complete_example_sentence"
 
     def lookups(
         self, request: HttpRequest, model_admin: admin.ModelAdmin[Word]
     ) -> Iterable[tuple[str, _StrOrPromise]]:
         return [
-            ("yes", _("Yes")),
-            ("no", _("No")),
+            ("yes", _("Complete")),
+            ("no", _("Incomplete")),
         ]
 
     def queryset(
@@ -177,7 +238,7 @@ class MigratedFilter(admin.SimpleListFilter):
     Allows filtering words by whether they were migrated from v1 or created in v2.
     """
 
-    title = _("migration status")
+    title = _("Migration status")
     parameter_name = "migrated"
 
     def lookups(

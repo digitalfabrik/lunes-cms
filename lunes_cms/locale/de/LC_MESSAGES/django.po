@@ -183,17 +183,16 @@ msgid "Has audio?"
 msgstr "Audio"
 
 #: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-#: cmsv2/admins/word_filters.py
 msgid "Yes"
 msgstr "Ja"
 
 #: cms/admins/document_resource.py cmsv2/admins/word_export_resource.py
-#: cmsv2/admins/word_filters.py
 msgid "No"
 msgstr "Nein"
 
 #: cms/admins/document_resource.py cmsv2/admins/word_admin_list_renderers.py
-#: cmsv2/admins/word_export_resource.py cmsv2/models/static.py
+#: cmsv2/admins/word_export_resource.py cmsv2/admins/word_filters.py
+#: cmsv2/models/static.py
 msgid "Example sentence"
 msgstr "Beispielsatz"
 
@@ -766,6 +765,10 @@ msgstr "Nicht mehr verfügbar"
 msgid "area"
 msgstr "Bereich"
 
+#: cmsv2/admins/filter_bar.py
+msgid "Owner group"
+msgstr "Eigentümergruppe"
+
 #: cmsv2/admins/image_prompt_admin.py
 msgid ""
 "Prompts use the Django template language. Available variables: word, job, "
@@ -812,7 +815,6 @@ msgstr[0] "%(count)d Prompt wurde kopiert."
 msgstr[1] "%(count)d Prompts wurden kopiert."
 
 #: cmsv2/admins/job_admin.py cmsv2/admins/unit_admin.py
-#: cmsv2/admins/word_filters.py
 msgid "migration status"
 msgstr "Ablaufdatum"
 
@@ -946,8 +948,8 @@ msgid "word and article"
 msgstr "Wort und Artikel"
 
 #: cmsv2/admins/review_admin.py cmsv2/admins/word_admin.py
-#: cmsv2/admins/word_admin_list_renderers.py cmsv2/models/review.py
-#: cmsv2/models/static.py cmsv2/models/unit.py
+#: cmsv2/admins/word_admin_list_renderers.py cmsv2/admins/word_filters.py
+#: cmsv2/models/review.py cmsv2/models/static.py cmsv2/models/unit.py
 msgid "Image"
 msgstr "Bild"
 
@@ -1076,13 +1078,42 @@ msgstr "Wort Informationen"
 msgid "Pronunciation"
 msgstr "Aussprache"
 
-#: cmsv2/admins/word_admin.py cmsv2/models/review.py
+#: cmsv2/admins/word_admin.py cmsv2/admins/word_filters.py
+#: cmsv2/models/review.py
 msgid "Audio"
 msgstr "Audio"
 
 #: cmsv2/admins/word_admin.py
 msgid "Example Sentence"
 msgstr "Beispielsatz"
+
+#: cmsv2/admins/word_admin.py
+msgid "Search by word"
+msgstr "Nach Wort suchen"
+
+#: cmsv2/admins/word_admin.py
+msgid "Media & review"
+msgstr "Medien & Prüfung"
+
+#: cmsv2/admins/word_admin.py
+msgid "Administration"
+msgstr "Verwaltung"
+
+#: cmsv2/admins/word_admin.py
+msgid "Needs audio review"
+msgstr "Audio ungeprüft"
+
+#: cmsv2/admins/word_admin.py
+msgid "Needs image review"
+msgstr "Bild ungeprüft"
+
+#: cmsv2/admins/word_admin.py
+msgid "Missing image"
+msgstr "Bild fehlt"
+
+#: cmsv2/admins/word_admin.py
+msgid "Needs example sentence review"
+msgstr "Beispielsatz ungeprüft"
 
 #: cmsv2/admins/word_admin.py
 #: cmsv2/templates/admin/cmsv2/assign_words_to_user.html
@@ -1256,8 +1287,20 @@ msgid "Units"
 msgstr "Einheit"
 
 #: cmsv2/admins/word_filters.py
-msgid "Has Image"
-msgstr "Hat Bild"
+msgid "With audio"
+msgstr "Mit Audio"
+
+#: cmsv2/admins/word_filters.py
+msgid "Without audio"
+msgstr "Ohne Audio"
+
+#: cmsv2/admins/word_filters.py
+msgid "With image"
+msgstr "Mit Bild"
+
+#: cmsv2/admins/word_filters.py
+msgid "Without image"
+msgstr "Ohne Bild"
 
 #: cmsv2/admins/word_filters.py
 msgid "Image source"
@@ -1274,8 +1317,28 @@ msgid "Unit"
 msgstr "Einheit"
 
 #: cmsv2/admins/word_filters.py
-msgid "Has Complete Example Sentence"
-msgstr "Hat vollständigen Beispielsatz"
+msgid "Example sentence text"
+msgstr "Beispielsatz vorhanden"
+
+#: cmsv2/admins/word_filters.py
+msgid "With example sentence"
+msgstr "Mit Beispielsatz"
+
+#: cmsv2/admins/word_filters.py
+msgid "Without example sentence"
+msgstr "Ohne Beispielsatz"
+
+#: cmsv2/admins/word_filters.py
+msgid "Complete"
+msgstr "Vollständig"
+
+#: cmsv2/admins/word_filters.py
+msgid "Incomplete"
+msgstr "Unvollständig"
+
+#: cmsv2/admins/word_filters.py
+msgid "Migration status"
+msgstr "Migrationsstatus"
 
 #: cmsv2/admins/word_import_resource.py
 msgid "The file is not in the correct format."
@@ -1685,6 +1748,7 @@ msgstr ""
 "Prompt zum Standard, verliert der bisherige Standard diese Markierung."
 
 #: cmsv2/models/image_prompt.py
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
 msgid "active"
 msgstr "aktiv"
 
@@ -2300,6 +2364,59 @@ msgstr ""
 msgid "These words do not belong to any unit and will be skipped:"
 msgstr "Diese Vokabeln gehören zu keiner Einheit und werden übersprungen:"
 
+#: cmsv2/templates/admin/cmsv2/filter_bar/empty_state.html
+#, python-format
+msgid "No %(name)s match these filters"
+msgstr "Keine %(name)s passen zu diesen Filtern"
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/empty_state.html
+msgid ""
+"Try removing a filter or changing the search. Filters are combined, so every "
+"filter you add narrows the list further."
+msgstr ""
+"Entfernen Sie einen Filter oder ändern Sie die Suche. Filter werden "
+"kombiniert, jeder weitere Filter grenzt die Liste also weiter ein."
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/empty_state.html
+msgid "Clear all filters"
+msgstr "Alle Filter entfernen"
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
+#, python-format
+msgid "Search and filter %(name)s"
+msgstr "%(name)s suchen und filtern"
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
+msgid "The list updates as soon as you change a filter or type a search."
+msgstr ""
+"Die Liste aktualisiert sich, sobald Sie einen Filter ändern oder einen "
+"Suchbegriff eingeben."
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
+msgid "Search"
+msgstr "Suchen"
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
+msgid "More filters"
+msgstr "Weitere Filter"
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
+msgid "Active filters"
+msgstr "Aktive Filter"
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
+#, python-format
+msgid "Remove filter %(title)s"
+msgstr "Filter %(title)s entfernen"
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
+msgid "Clear all"
+msgstr "Alle entfernen"
+
+#: cmsv2/templates/admin/cmsv2/filter_bar/filter_bar.html
+msgid "Quick views"
+msgstr "Schnellansichten"
+
 #: cmsv2/templates/admin/cmsv2/import_csv_button.html
 #: cmsv2/templates/admin/csv_form.html
 msgid "Import CSV"
@@ -2413,6 +2530,28 @@ msgid ""
 msgstr ""
 "Der Link zum Zurücksetzen Ihres Passworts ist ungültig, wahrscheinlich weil "
 "er schon einmal benutzt wurde. Bitte setzen Sie Ihr Passwort erneut zurück."
+
+#: cmsv2/templatetags/cmsv2_filter_bar.py
+msgid "Any"
+msgstr "Alle"
+
+#: cmsv2/templatetags/cmsv2_filter_bar.py
+#, python-format
+msgid "%(count)s of %(total)s %(name)s"
+msgstr "%(count)s von %(total)s %(name)s"
+
+#: cmsv2/templatetags/cmsv2_filter_bar.py
+#, python-format
+msgid "%(count)s %(name)s"
+msgstr "%(count)s %(name)s"
+
+#: cmsv2/templatetags/cmsv2_filter_bar.py
+msgid "Other filters"
+msgstr "Weitere Filter"
+
+#: cmsv2/templatetags/cmsv2_filter_bar.py
+msgid "Search term"
+msgstr "Suchbegriff"
 
 #: cmsv2/utils.py
 msgid "Regenerate example sentence"
@@ -2906,6 +3045,15 @@ msgstr "Prüfung wurde gespeichert"
 #: help/apps.py
 msgid "help"
 msgstr "Hilfe"
+
+#~ msgid "Incomplete example sentence"
+#~ msgstr "Beispielsatz unvollständig"
+
+#~ msgid "Has Image"
+#~ msgstr "Hat Bild"
+
+#~ msgid "Has Complete Example Sentence"
+#~ msgstr "Hat vollständigen Beispielsatz"
 
 #~ msgid "A second logo, shown at the side of the header in the app."
 #~ msgstr ""
