@@ -29,6 +29,7 @@ from lunes_cms.cmsv2.areas import (
     visible_unit_word_relations,
 )
 from lunes_cms.cmsv2.models.unit import Unit, UnitWordRelation
+from lunes_cms.cmsv2.models.word import Word
 from lunes_cms.cmsv2.notifications import notify_words_added
 from lunes_cms.cmsv2.reviews import assign_reviews, may_assign_reviews
 
@@ -79,6 +80,38 @@ class UnitAdminForm(ModelForm):
         return cleaned_data
 
 
+class UnitWordRelationForm(ModelForm):
+    """
+    Form for a row of the word inline that adopts words without units.
+
+    A word that is not used in any unit yet, such as one just created from the
+    popup of the inline, is moved into the area of the unit instead of being
+    rejected. This happens in :meth:`clean`, before
+    ``UnitWordRelation.clean()`` compares the areas of the unit and the word.
+    """
+
+    def __init__(self, *args: Any, unit: Unit | None = None, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.unit = unit
+        self.word_to_move: Word | None = None
+
+    def clean(self) -> dict[str, Any]:
+        super().clean()
+        cleaned_data = self.cleaned_data
+        word = cleaned_data.get("word")
+        if self.unit is None or not word or cleaned_data.get("DELETE"):
+            return cleaned_data
+        if self.instance.pk and "word" not in self.changed_data:
+            return cleaned_data
+        other_units = (
+            word.units.exclude(pk=self.unit.pk) if self.unit.pk else word.units.all()
+        )
+        if word.area_id != self.unit.area_id and not other_units.exists():
+            word.area = self.unit.area
+            self.word_to_move = word
+        return cleaned_data
+
+
 class WordInlineFormSet(BaseInlineFormSet):
     """
     Formset that keeps the words of a unit inside a single area.
@@ -87,8 +120,19 @@ class WordInlineFormSet(BaseInlineFormSet):
     the main app cannot be added to a unit of an area and vice versa. While a
     unit is being added, its rows have no unit yet, so the check cannot be
     left to ``UnitWordRelation.clean()``, which takes over once the unit is
-    saved.
+    saved. Words without units are moved into the area of the unit, see
+    :class:`UnitWordRelationForm`.
     """
+
+    def get_form_kwargs(self, index: int | None) -> dict[str, Any]:
+        return {**super().get_form_kwargs(index), "unit": self.instance}
+
+    def save(self, commit: bool = True) -> list[Any]:
+        for form in self.forms:
+            word = getattr(form, "word_to_move", None)
+            if word is not None:
+                Word.objects.filter(pk=word.pk).update(area=word.area)
+        return super().save(commit)
 
     def clean(self) -> None:
         super().clean()
@@ -111,6 +155,7 @@ class WordInline(admin.TabularInline):
     """
 
     model = UnitWordRelation
+    form = UnitWordRelationForm
     formset = WordInlineFormSet
     extra = 1
     autocomplete_fields = ["word"]
@@ -269,14 +314,16 @@ class UnitAdmin(AreaContentAdmin):
 
     def get_fields(self, request: HttpRequest, obj: Unit | None = None) -> _FieldGroups:
         """
-        Leave out the jobs when the unit is added from a popup.
+        Leave out the jobs and the area when the unit is added from a popup.
 
         The popup is opened from the job inline, where the relation to the job
         is only saved together with the job, so the unit must not save it too.
+        The job also moves the unit into its own area when it is saved, see
+        :class:`~lunes_cms.cmsv2.admins.job_admin.UnitJobInlineFormSet`.
         """
         fields = super().get_fields(request, obj)
         if IS_POPUP_VAR in request.GET or IS_POPUP_VAR in request.POST:
-            return [field for field in fields if field != "jobs"]
+            return [field for field in fields if field not in {"jobs", "area"}]
         return fields
 
     def formfield_for_manytomany(
