@@ -19,12 +19,13 @@ from lunes_cms.cmsv2.admins.word_import_resource import (
     import_words_from_csv,
     map_plural_article_to_int,
     map_word_type,
+    parse_alternative_words,
     parse_row,
     ParsedRow,
     RowResult,
     validate_header_structure,
 )
-from lunes_cms.cmsv2.models import Area, Unit, Word
+from lunes_cms.cmsv2.models import AlternativeWord, Area, SingularArticle, Unit, Word
 from lunes_cms.cmsv2.models.job import Job
 
 # ---------------------------------------------------------------------------
@@ -712,3 +713,129 @@ def test_extending_a_unit_leaves_its_own_attributes_alone(job: Job, user: User) 
     unit = _job_units(job, "Werkzeug").get()
     assert unit.created_by_user == owner
     assert unit.jobs.count() == 1
+
+
+# ---------------------------------------------------------------------------
+# Alternative words
+# ---------------------------------------------------------------------------
+
+
+def test_parse_alternative_words_sorts_by_number() -> None:
+    row = _make_row(
+        **{
+            "Alternative word 2": "Fäustel",
+            "Alternative singular article 2": "der",
+            "alternative word 1": " Schlegel ",
+            "ALTERNATIVE SINGULAR ARTICLE 1": "Der",
+        }
+    )
+
+    alternative_words, invalid_count = parse_alternative_words(row)
+
+    assert [word.word for word in alternative_words] == ["Schlegel", "Fäustel"]
+    assert [word.singular_article for word in alternative_words] == [
+        SingularArticle.DER,
+        SingularArticle.DER,
+    ]
+    assert invalid_count == 0
+
+
+def test_parse_alternative_words_ignores_empty_slots() -> None:
+    row = _make_row(**{"Alternative word 1": "", "Alternative singular article 1": " "})
+
+    assert parse_alternative_words(row) == ((), 0)
+
+
+def test_parse_alternative_words_counts_words_without_word_as_invalid() -> None:
+    row = _make_row(
+        **{"Alternative word 1": "", "Alternative singular article 1": "der"}
+    )
+
+    assert parse_alternative_words(row) == ((), 1)
+
+
+@pytest.mark.parametrize("article", ["", "dem"])
+def test_parse_alternative_words_maps_missing_or_unknown_article_to_none(
+    article: str,
+) -> None:
+    """Like for the main word, the article is optional."""
+    row = _make_row(
+        **{"Alternative word 1": "Schlegel", "Alternative singular article 1": article}
+    )
+
+    alternative_words, invalid_count = parse_alternative_words(row)
+
+    assert [word.singular_article for word in alternative_words] == [
+        SingularArticle.NONE
+    ]
+    assert invalid_count == 0
+
+
+def test_parse_row_does_not_report_alternative_word_columns_as_unexpected(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    row = _make_row(
+        **{"Alternative word 1": "Schlegel", "Alternative singular article 1": "der"}
+    )
+    with caplog.at_level(logging.INFO):
+        result = parse_row(row, 1)
+
+    assert isinstance(result, ParsedRow)
+    assert len(result.alternative_words) == 1
+    assert "unexpected columns" not in caplog.text
+
+
+@pytest.mark.django_db
+def test_import_stores_alternative_words(job: Job, user: User) -> None:
+    ds = _make_dataset(
+        [
+            "Einheit",
+            "Vokabel",
+            "Artikel",
+            "Alternative word 1",
+            "Alternative singular article 1",
+        ],
+        [["Werkzeug", "Hammer", "der", "Schlegel", "der"]],
+    )
+
+    errors = import_words_from_csv(ds, job, user).errors
+
+    assert errors == []
+    alternative_word = AlternativeWord.objects.get(
+        word=_job_words(job).get(word="Hammer")
+    )
+    assert alternative_word.alt_word == "Schlegel"
+    assert alternative_word.singular_article == SingularArticle.DER
+
+
+@pytest.mark.django_db
+def test_import_reports_the_number_of_invalid_alternative_words(
+    job: Job, user: User
+) -> None:
+    """Invalid alternative words are skipped and counted in a single error,
+    while their words and valid alternative words are still imported."""
+    ds = _make_dataset(
+        [
+            "Einheit",
+            "Vokabel",
+            "Artikel",
+            "Alternative word 1",
+            "Alternative singular article 1",
+            "Alternative word 2",
+            "Alternative singular article 2",
+        ],
+        [
+            ["Werkzeug", "Hammer", "der", "Schlegel", "der", "", "das"],
+            ["Werkzeug", "Säge", "die", "", "die", "", ""],
+        ],
+    )
+
+    summary = import_words_from_csv(ds, job, user)
+
+    assert summary.errors == [
+        "2 alternative words could not be imported due to errors."
+    ]
+    assert summary.words_created == 2
+    assert list(AlternativeWord.objects.values_list("alt_word", flat=True)) == [
+        "Schlegel"
+    ]
