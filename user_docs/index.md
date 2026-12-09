@@ -20,6 +20,7 @@ Willkommen im Benutzerhandbuch für das **Lunes CMS** – das Content Management
     2. [Job bearbeiten](edit_job.md) — Bestehenden Job umbenennen
     3. [Job löschen](delete_job.md) — Bestehenden Job entfernen
     4. [Mehrere Jobs löschen](bulk_delete_jobs.md) — Mehrere Jobs gleichzeitig entfernen
+    5. [CSV-Datei von Wörtern importieren](import_csv.md) — Eine Liste von Wörtern importieren
 1. Einheiten
     1. [Einheit hinzufügen](add_unit.md) — Neue Lerneinheit einem Job zuordnen
     2. [Einheit bearbeiten](edit_unit.md) — Bestehende Einheit ändern
