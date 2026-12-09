@@ -115,12 +115,19 @@ class ParsedAlternativeWord:
 
     word: str = dataclasses.field(
         default="",
-        metadata={"regex": re.compile(r"alternative word (\d+)", re.IGNORECASE)},
+        metadata={
+            "regex": re.compile(
+                r"(?:alternative word|alternatives wort) (\d+)", re.IGNORECASE
+            )
+        },
     )
     article: str = dataclasses.field(
         default="",
         metadata={
-            "regex": re.compile(r"alternative singular article (\d+)", re.IGNORECASE)
+            "regex": re.compile(
+                r"(?:alternative singular article|alternativer singularartikel) (\d+)",
+                re.IGNORECASE,
+            )
         },
     )
 

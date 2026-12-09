@@ -740,6 +740,34 @@ def test_parse_alternative_words_sorts_by_number() -> None:
     assert invalid_count == 0
 
 
+@pytest.mark.parametrize(
+    "word_header, article_header",
+    [
+        ("Alternative word 1", "Alternative singular article 1"),
+        ("Alternatives Wort 1", "Alternativer Singularartikel 1"),
+    ],
+)
+def test_parse_alternative_words_recognises_english_and_german_headers(
+    word_header: str, article_header: str
+) -> None:
+    row = _make_row(**{word_header: "Schlegel", article_header: "der"})
+
+    alternative_words, invalid_count = parse_alternative_words(row)
+
+    assert [word.word for word in alternative_words] == ["Schlegel"]
+    assert [word.singular_article for word in alternative_words] == [
+        SingularArticle.DER
+    ]
+    assert invalid_count == 0
+
+
+@pytest.mark.parametrize(
+    "header", ["Alternative word", "Alternatives Wort", "Alternative singular article"]
+)
+def test_parse_alternative_words_ignores_headers_without_number(header: str) -> None:
+    assert parse_alternative_words(_make_row(**{header: "Schlegel"})) == ((), 0)
+
+
 def test_parse_alternative_words_ignores_empty_slots() -> None:
     row = _make_row(**{"Alternative word 1": "", "Alternative singular article 1": " "})
 
