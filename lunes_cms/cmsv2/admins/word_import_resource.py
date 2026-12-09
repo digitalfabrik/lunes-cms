@@ -1,12 +1,19 @@
+from __future__ import annotations
+
+import dataclasses
 import logging
+import re
+from collections import defaultdict
 from dataclasses import dataclass, field
-from typing import Dict, Optional, TYPE_CHECKING
+from typing import Dict, Optional, Self, TYPE_CHECKING
 
 from django.contrib.auth.models import User
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from tablib import Dataset
 
 from ..models import (
+    AlternativeWord,
     Job,
     PluralArticle,
     SingularArticle,
@@ -79,7 +86,7 @@ HEADER_ROW = 1
 
 def validate_header_structure(
     headers: Optional[list[str]],
-) -> "Optional[_StrOrPromise]":
+) -> Optional[_StrOrPromise]:
     """
     Checks that the dataset's header row contains the structurally required
     columns (unit and word). Returns a translated error message if the file
@@ -99,6 +106,65 @@ def validate_header_structure(
     return _("The file is not in the correct format.")
 
 
+@dataclass
+class ParsedAlternativeWord:
+    """
+    One alternative word of a row, collected from the numbered columns
+    "Alternative word <n>" and "Alternative singular article <n>".
+    """
+
+    word: str = dataclasses.field(
+        default="",
+        metadata={
+            "regex": re.compile(
+                r"(?:alternative word|alternatives wort) (\d+)", re.IGNORECASE
+            )
+        },
+    )
+    article: str = dataclasses.field(
+        default="",
+        metadata={
+            "regex": re.compile(
+                r"(?:alternative singular article|alternativer singularartikel) (\d+)",
+                re.IGNORECASE,
+            )
+        },
+    )
+
+    @classmethod
+    def match_value(cls, key: str) -> tuple[int, dataclasses.Field[Self]] | None:
+        """
+        Returns the alternative word number and the field a column header
+        belongs to, or ``None`` if it is no alternative word column.
+        """
+        for cls_field in dataclasses.fields(cls):
+            pattern: re.Pattern[str] = cls_field.metadata["regex"]
+            if match := pattern.fullmatch(key.strip()):
+                alternative_word_index = int(match.group(1))
+                return alternative_word_index, cls_field
+        return None
+
+    @property
+    def singular_article(self) -> int:
+        """
+        The article as stored in the database
+        """
+        return map_article_to_int(self.article.lower())
+
+    def is_empty(self) -> bool:
+        """
+        Whether neither column of this alternative word is filled in.
+        """
+        return not self.word and not self.article
+
+    def is_valid(self) -> bool:
+        """
+        Whether the word is filled in. Like for the main word, the article is
+        optional.
+        """
+        return bool(self.word)
+
+
 @dataclass(frozen=True)
 class ParsedRow:  # pylint: disable=too-many-instance-attributes
     """
@@ -108,11 +174,53 @@ class ParsedRow:  # pylint: disable=too-many-instance-attributes
     unit: str
     word: str
     article: str
-    plural: str = ""
-    plural_article: str = ""
-    pronunciation: str = ""
-    example: str = ""
-    word_type: str = ""
+    plural: str
+    plural_article: str
+    pronunciation: str
+    example: str
+    word_type: str
+    alternative_words: tuple[ParsedAlternativeWord, ...]
+    invalid_alternative_word_count: int
+
+    @classmethod
+    def from_row(cls, raw_row: dict, mapped: dict[str, str]) -> Self | _StrOrPromise:
+        """
+        Parses a mapped row from the CSV file.
+        A mapped row is a row where all the keys have been normalized according to ``_build_column_mapping``
+        :param raw_row: The row as read from the file, for the numbered alternative word columns that the mapping does not cover
+        :param mapped: The mapped row
+        :return: A parsed row or the translated name of an empty required column
+        """
+        unit = mapped.get("unit", "")
+        if not unit:
+            return _("Unit column")
+
+        word = mapped.get("word", "")
+        if not word:
+            return _("Vocabulary column")
+
+        article = mapped.get("article", "").lower()
+        plural = mapped.get("plural", "")
+        plural_article = mapped.get("plural_article", "")
+        pronunciation = mapped.get("pronunciation", "")
+        example = mapped.get("example", "")
+        word_type = mapped.get("word_type", "")
+        alternative_words, invalid_alternative_word_count = parse_alternative_words(
+            raw_row
+        )
+
+        return cls(
+            unit=unit,
+            word=word,
+            article=article,
+            plural=plural,
+            plural_article=plural_article,
+            pronunciation=pronunciation,
+            example=example,
+            word_type=word_type,
+            alternative_words=alternative_words,
+            invalid_alternative_word_count=invalid_alternative_word_count,
+        )
 
 
 class InvalidRowError(ValueError):
@@ -233,6 +341,31 @@ def _creator_fields_for_user(user: User) -> dict:
     }
 
 
+def parse_alternative_words(
+    raw_row: dict,
+) -> tuple[tuple[ParsedAlternativeWord, ...], int]:
+    """
+    Parses alternative words from the row.
+    Works by collecting columns like "Alternative word 1" and
+    "Alternative singular article 1" into alternative words.
+    The numbers do not have to be ascending.
+    :param raw_row: The current row
+    :return: The valid alternative words of this row, and the number of alternative words that are filled in but invalid
+    """
+    alternative_words: defaultdict[int, ParsedAlternativeWord] = defaultdict(
+        ParsedAlternativeWord
+    )
+    for key, value in raw_row.items():
+        if key and (match := ParsedAlternativeWord.match_value(key)):
+            index, cls_field = match
+            setattr(alternative_words[index], cls_field.name, (value or "").strip())
+
+    sorted_words = [word for _, word in sorted(alternative_words.items())]
+    filled_in_words = [word for word in sorted_words if not word.is_empty()]
+    valid_words = tuple(word for word in filled_in_words if word.is_valid())
+    return valid_words, len(filled_in_words) - len(valid_words)
+
+
 def parse_row(raw_row: dict, row_number: int) -> ParsedRow | RowResult:
     """
     Parses a single row and returns either a ParsedRow or a RowResult (error).
@@ -256,7 +389,9 @@ def parse_row(raw_row: dict, row_number: int) -> ParsedRow | RowResult:
         unknown_keys = {
             key.strip()
             for key in raw_row.keys()
-            if key and not column_mapping.get(key.strip().lower())
+            if key
+            and not column_mapping.get(key.strip().lower())
+            and not ParsedAlternativeWord.match_value(key)
         }
         if unknown_keys:
             logger.info(
@@ -265,37 +400,13 @@ def parse_row(raw_row: dict, row_number: int) -> ParsedRow | RowResult:
                 ", ".join(sorted(unknown_keys)),
             )
 
-        unit = mapped.get("unit", "")
-        if not unit:
+        row_or_error = ParsedRow.from_row(raw_row, mapped)
+        if not isinstance(row_or_error, ParsedRow):
             return RowResult(
-                error=_("Row %(n)s: Unit column is empty, row will be skipped.")
-                % {"n": row_number}
+                error=_("Row %(n)s: %(name)s is empty, row will be skipped.")
+                % {"n": row_number, "name": row_or_error}
             )
-
-        word = mapped.get("word", "")
-        if not word:
-            return RowResult(
-                error=_("Row %(n)s: Vocabulary column is empty, row will be skipped.")
-                % {"n": row_number}
-            )
-
-        article = mapped.get("article", "").lower()
-        plural = mapped.get("plural", "")
-        plural_article = mapped.get("plural_article", "")
-        pronunciation = mapped.get("pronunciation", "")
-        example = mapped.get("example", "")
-        word_type = mapped.get("word_type", "")
-
-        return ParsedRow(
-            unit=unit,
-            word=word,
-            article=article,
-            plural=plural,
-            plural_article=plural_article,
-            pronunciation=pronunciation,
-            example=example,
-            word_type=word_type,
-        )
+        return row_or_error
 
     except (AttributeError, TypeError) as exc:
         logger.warning("Row %s – malformed column data: %s", row_number, exc)
@@ -382,6 +493,15 @@ def process_row(
     )
     word = create_word(parsed.word, attributes, creator_fields)
 
+    AlternativeWord.objects.bulk_create(
+        AlternativeWord(
+            word=word,
+            alt_word=alternative_word.word,
+            singular_article=alternative_word.singular_article,
+        )
+        for alternative_word in parsed.alternative_words
+    )
+
     # Bypasses ``unit.words.add``, which would first query for links that a
     # word created a line ago cannot have.
     unit_words = UnitWordRelation.objects.bulk_create(
@@ -401,6 +521,7 @@ def import_words_from_csv(dataset: Dataset, job: Job, user: User) -> ImportSumma
     creator_fields = {**_creator_fields_for_user(user), "area": job.area}
     units = UnitResolver(job, creator_fields)
     unit_words: list[UnitWordRelation] = []
+    invalid_alternative_word_count = 0
 
     for row_number, raw_row in enumerate(dataset.dict, start=HEADER_ROW + 1):
         parsed_or_error = parse_row(raw_row, row_number)
@@ -423,6 +544,17 @@ def import_words_from_csv(dataset: Dataset, job: Job, user: User) -> ImportSumma
         if result.word_id is not None:
             summary.imported_word_ids.append(result.word_id)
         unit_words.extend(result.unit_words)
+        invalid_alternative_word_count += parsed_or_error.invalid_alternative_word_count
+
+    if invalid_alternative_word_count:
+        summary.errors.append(
+            ngettext(
+                "%(count)s alternative word could not be imported due to errors.",
+                "%(count)s alternative words could not be imported due to errors.",
+                invalid_alternative_word_count,
+            )
+            % {"count": invalid_alternative_word_count}
+        )
 
     notify_words_added(unit_words, added_by=user)
 

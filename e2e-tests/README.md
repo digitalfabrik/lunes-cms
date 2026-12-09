@@ -15,6 +15,13 @@ uv sync --extra dev --extra e2e
 
 ## Running tests
 
+```shell
+# Make sure that the database is in a clean state
+rm lunes_cms/db.sqlite3
+./lunes_cms/lunes-cms-cli migrate
+./lunes_cms/lunes-cms-cli loaddata lunes_cms/cms/fixtures/test_data.json
+```
+
 ```sh
 # Start the dev server first. Two settings matter for the e2e suite:
 #   LUNES_CMS_DEBUG=True         — enables the file-based email backend that

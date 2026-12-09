@@ -1353,19 +1353,22 @@ msgid "The file is not in the correct format."
 msgstr "Die Datei hat nicht das richtige Format."
 
 #: cmsv2/admins/word_import_resource.py
+msgid "Unit column"
+msgstr "Spalte Einheit"
+
+#: cmsv2/admins/word_import_resource.py
+msgid "Vocabulary column"
+msgstr "Spalte Vokabel"
+
+#: cmsv2/admins/word_import_resource.py
 #, python-format
 msgid "Row %(n)s: No recognised columns – row will be skipped."
 msgstr "Zeile %(n)s: Keine erkannten Spalten – Zeile wird übersprungen."
 
 #: cmsv2/admins/word_import_resource.py
 #, python-format
-msgid "Row %(n)s: Unit column is empty, row will be skipped."
-msgstr "Zeile %(n)s: Die Spalte Einheit ist leer, wird übersprungen."
-
-#: cmsv2/admins/word_import_resource.py
-#, python-format
-msgid "Row %(n)s: Vocabulary column is empty, row will be skipped."
-msgstr "Zeile %(n)s: Die Spalte Vokabel ist leer, wird übersprungen."
+msgid "Row %(n)s: %(name)s is empty, row will be skipped."
+msgstr "Zeile %(n)s: %(name)s ist leer, Zeile wird übersprungen."
 
 #: cmsv2/admins/word_import_resource.py
 #, python-format
@@ -1381,6 +1384,17 @@ msgstr "Zeile %(n)s: Unerwarteter Fehler - %(e)s"
 #, python-format
 msgid "Row %(n)s: %(msg)s"
 msgstr "Zeile %(n)s: %(msg)s"
+
+#: cmsv2/admins/word_import_resource.py
+#, python-format
+msgid "%(count)s alternative word could not be imported due to errors."
+msgid_plural "%(count)s alternative words could not be imported due to errors."
+msgstr[0] ""
+"%(count)s alternatives Wort konnte aufgrund von Fehlern nicht importiert "
+"werden."
+msgstr[1] ""
+"%(count)s alternative Wörter konnten aufgrund von Fehlern nicht importiert "
+"werden."
 
 #: cmsv2/admins/word_inlines.py
 msgid "Alternative Words"
@@ -2637,12 +2651,16 @@ msgid ""
 "The file must be UTF-8 encoded and comma-separated. It must contain the "
 "columns \"Vokabel\" and \"Einheit\", optionally also \"Wortart\", "
 "\"Singularartikel\", \"Plural\", \"Pluralartikel\", \"Beispielsatz\" and "
-"\"Aussprache\"."
+"\"Aussprache\". It can also contain the columns \"Alternative word 1\" and "
+"\"Alternative singular article 1\". If more than one alternative word should "
+"be imported, the number can be increased."
 msgstr ""
 "Die Datei muss UTF-8-kodiert und kommagetrennt sein. Sie muss die Spalten "
 "\"Vokabel\" und \"Einheit\" enthalten, optional zusätzlich \"Wortart\", "
 "\"Singularartikel\", \"Plural\", \"Pluralartikel\", \"Beispielsatz\" und "
-"\"Aussprache\"."
+"\"Aussprache\". Sie kann weiterhin die Spalten \"Alternatives Wort 1\" und "
+"\"Alternativer Singularartikel 1\" enthalten. Wenn mehr als ein alternatives "
+"Wort importiert werden soll, können die Zahlen erhöht werden."
 
 #: cmsv2/views/import_csv_view.py
 #, python-format
@@ -3053,6 +3071,14 @@ msgstr "Prüfung wurde gespeichert"
 #: help/apps.py
 msgid "help"
 msgstr "Hilfe"
+
+#, python-format
+#~ msgid "Row %(n)s: Unit column is empty, row will be skipped."
+#~ msgstr "Zeile %(n)s: Die Spalte Einheit ist leer, wird übersprungen."
+
+#, python-format
+#~ msgid "Row %(n)s: Vocabulary column is empty, row will be skipped."
+#~ msgstr "Zeile %(n)s: Die Spalte Vokabel ist leer, wird übersprungen."
 
 #~ msgid "Incomplete example sentence"
 #~ msgstr "Beispielsatz unvollständig"
