@@ -9,12 +9,11 @@ from django.contrib.auth.models import Group
 from django.core.files import File
 from django.db import models
 from django.db.models.fields.files import ImageFieldFile
-from django.utils.safestring import SafeString
 from django.utils.translation import gettext_lazy as _
 
 from lunes_cms.core.audio import run_ffmpeg, validate_audio_upload
 
-from ..utils import get_image_tag, make_safe_filename, word_to_string
+from ..utils import make_safe_filename, word_to_string
 from ..validators import (
     validate_file_extension,
     validate_file_size,
@@ -391,20 +390,6 @@ class Word(models.Model):
         """
         spoken_term = self.pronunciation or self.word
         return f"{self.singular_article_for_audio_generation()} {spoken_term}".strip()
-
-    def image_tag(self, width: int = 120) -> SafeString:
-        """
-        Generates an HTML image tag for the word's associated image.
-
-        Args:
-            width (int, optional): The desired width of the image in pixels. Defaults to 120.
-
-        Returns:
-            str: An HTML `<img>` tag if an image exists, otherwise an empty string.
-        """
-        return get_image_tag(self.image, width)
-
-    image_tag.short_description = ""  # type: ignore[attr-defined]
 
     def images_for_api(self) -> list[ImageFieldFile]:
         """

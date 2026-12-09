@@ -2125,16 +2125,6 @@ msgid ""
 "Indicates whether the audio has been regenerated with the new TTS model."
 msgstr "Gibt an, ob das Audio mit dem neuen TTS-Modell neu generiert wurde."
 
-#: cmsv2/models/unit.py cmsv2/templates/admin/generate_image_base.html
-#: cmsv2/templates/admin/unitword_generate_image.html
-msgid "Generate Image"
-msgstr "Bild generieren"
-
-#: cmsv2/models/unit.py
-#: cmsv2/templates/admin/unitword_generate_example_sentence_audio.html
-msgid "Generate Example Sentence Audio"
-msgstr "Generiere Beispielsatz Audio"
-
 #: cmsv2/models/unit.py
 msgid "Generate Example Sentence"
 msgstr "Beispielsatz generieren"
@@ -2321,6 +2311,11 @@ msgstr "Import starten"
 msgid "Generate Audio"
 msgstr "Audio generieren"
 
+#: cmsv2/templates/admin/generate_image_base.html
+#: cmsv2/templates/admin/unitword_generate_image.html
+msgid "Generate Image"
+msgstr "Bild generieren"
+
 #: cmsv2/templates/admin/image_prompt_info.html
 msgid ""
 "The image is generated from the prompt below. Besides the word, it names the "
@@ -2372,6 +2367,10 @@ msgstr ""
 #: cmsv2/templates/admin/image_prompt_info.html
 msgid "Prompt preview"
 msgstr "Prompt-Vorschau"
+
+#: cmsv2/templates/admin/unitword_generate_example_sentence_audio.html
+msgid "Generate Example Sentence Audio"
+msgstr "Generiere Beispielsatz Audio"
 
 #: cmsv2/templates/cmsv2/emails/expert_notification.txt
 #, python-format

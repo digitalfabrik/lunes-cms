@@ -123,17 +123,6 @@ class UnitWordRelation(models.Model):
         """
         return f"{self.word} ({self.unit})"
 
-    def image_tag(self) -> SafeString:
-        """
-        Generate an HTML image tag for the relation's image.
-
-        Returns:
-            str: HTML markup for displaying the image
-        """
-        return get_image_tag(self.image)
-
-    image_tag.short_description = ""  # type: ignore[attr-defined]
-
     @cached_property
     def area(self) -> Area:
         """
@@ -234,52 +223,6 @@ class UnitWordRelation(models.Model):
 
             notify_image_added(self)
 
-    def list_image(self) -> SafeString:
-        """
-        Generate HTML for displaying the relation's image with controls in the admin list view.
-
-        This method creates HTML that includes the image and buttons for adding,
-        replacing, or deleting the image.
-
-        Returns:
-            str: HTML markup for displaying the image with controls
-        """
-
-        image_html = f'<a href="{escape(f"{settings.MEDIA_URL}{self.image}")}" target="_blank">{get_image_tag(self.image, width=75)}</a>'
-
-        add_title = _("Add image")
-        upload_title = _("Upload image")
-        delete_title = _("Delete image")
-        controls_html = f"""
-        <div class="unitword-image-controls" data-unitword-id="{self.id}">
-            <button type="button" class="add-unitword-image-btn" style="display: {'none' if self.image else 'inline-flex'};" title="{add_title}">
-                <span class="unitword-image-add">+</span>
-            </button>
-            <button type="button" class="replace-unitword-image-btn" style="display: {'inline-flex' if self.image else 'none'};" title="{upload_title}">
-                <span class="unitword-image-replace"><i class="fas fa-upload"></i></span>
-            </button>
-            <button type="button" class="delete-unitword-image-btn" style="display: {'inline-flex' if self.image else 'none'};" title="{delete_title}">
-                <span class="unitword-image-delete">×</span>
-            </button>
-            <input type="file" class="unitword-image-file-input" style="display: none;" accept="image/*">
-        </div>
-        """
-
-        return mark_safe(
-            f'<div class="unitword-image-container">{image_html}{controls_html}</div>'
-        )
-
-    list_image.short_description = _("Image")  # type: ignore[attr-defined]
-
-    def generate_image_link(self) -> str | SafeString:
-        """Generate link for image generation."""
-        if self.pk:
-            url = reverse("cmsv2:unitword_generate_image", args=[self.pk])
-            return format_html('<a class="button" href="{}">Generate Image</a>', url)
-        return "Save to enable image generation."
-
-    generate_image_link.short_description = _("Generate Image")  # type: ignore[attr-defined]
-
     def effective_public_images(self) -> list[ImageFieldFile]:
         """
         Returns:
@@ -292,17 +235,6 @@ class UnitWordRelation(models.Model):
         if self.word.image and self.word.image_check_status == CheckStatus.CONFIRMED:
             return [self.word.image]
         return []
-
-    def generate_example_sentence_audio_link(self) -> str | SafeString:
-        """Generate link for example sentence audio generation."""
-        if self.pk and self.example_sentence and self.example_sentence.strip():
-            url = reverse(
-                "cmsv2:unitword_generate_example_sentence_audio", args=[self.pk]
-            )
-            return format_html('<a class="button" href="{}">Generate Audio</a>', url)
-        return "-"
-
-    generate_example_sentence_audio_link.short_description = _("Generate Example Sentence Audio")  # type: ignore[attr-defined]
 
     def example_sentence_generate(self) -> "SafeString | _StrPromise":
         """Display the inline example sentence generation widget."""
@@ -319,30 +251,6 @@ class UnitWordRelation(models.Model):
         return _("Save to enable example sentence generation.")
 
     example_sentence_generate.short_description = _("Generate Example Sentence")  # type: ignore[attr-defined]
-
-    def example_sentence_audio_with_player(self) -> str | SafeString:
-        """Display audio player and generate button in a single column."""
-        audio_html: str | SafeString = ""
-        if self.example_sentence_audio:
-            audio_html = format_html(
-                '<audio controls style="max-width: 100%;"><source src="{}" type="audio/mpeg"></audio><br>',
-                self.example_sentence_audio.url,
-            )
-
-        generate_html: str | SafeString = ""
-        if self.pk and self.example_sentence and self.example_sentence.strip():
-            url = reverse(
-                "cmsv2:unitword_generate_example_sentence_audio", args=[self.pk]
-            )
-            generate_html = format_html(
-                '<a class="button" href="{}">Generate Audio</a>', url
-            )
-
-        if audio_html or generate_html:
-            return mark_safe(audio_html + generate_html)
-        return "-"
-
-    example_sentence_audio_with_player.short_description = _("example sentence audio")  # type: ignore[attr-defined]
 
     def image_with_controls(self) -> SafeString:
         """Display image, upload controls, check status, and generate button in a single column."""
@@ -534,22 +442,6 @@ class Unit(models.Model):
             str: The title of the unit.
         """
         return str(self.title)
-
-    def style_description_field(self) -> SafeString:
-        """
-        Formats the description field for display, ensuring text wraps and
-        has a maximum width. This is useful for displaying descriptions in
-        a more readable format in tables or list views.
-
-        Returns:
-            str: An HTML div containing the styled description.
-        """
-        return format_html(
-            '<div style="overflow-wrap: break-word; max-width: 150px;" >{}</div>',
-            self.description,
-        )
-
-    style_description_field.short_description = "description"  # type: ignore[attr-defined]
 
     class Meta:
         """
