@@ -187,8 +187,7 @@ class ParsedRow:  # pylint: disable=too-many-instance-attributes
         """
         Parses a mapped row from the CSV file.
         A mapped row is a row where all the keys have been normalized according to ``_build_column_mapping``
-        :param raw_row: The row as read from the file, for the numbered
-            alternative word columns that the mapping does not cover
+        :param raw_row: The row as read from the file, for the numbered alternative word columns that the mapping does not cover
         :param mapped: The mapped row
         :return: A parsed row or the translated name of an empty required column
         """
@@ -351,8 +350,7 @@ def parse_alternative_words(
     "Alternative singular article 1" into alternative words.
     The numbers do not have to be ascending.
     :param raw_row: The current row
-    :return: The valid alternative words of this row, and the number of
-        alternative words that are filled in but invalid
+    :return: The valid alternative words of this row, and the number of alternative words that are filled in but invalid
     """
     alternative_words: defaultdict[int, ParsedAlternativeWord] = defaultdict(
         ParsedAlternativeWord
