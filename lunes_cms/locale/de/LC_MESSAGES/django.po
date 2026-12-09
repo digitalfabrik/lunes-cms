@@ -1353,19 +1353,22 @@ msgid "The file is not in the correct format."
 msgstr "Die Datei hat nicht das richtige Format."
 
 #: cmsv2/admins/word_import_resource.py
+msgid "Unit column"
+msgstr "Spalte Einheit"
+
+#: cmsv2/admins/word_import_resource.py
+msgid "Vocabulary column"
+msgstr "Spalte Vokabel"
+
+#: cmsv2/admins/word_import_resource.py
 #, python-format
 msgid "Row %(n)s: No recognised columns – row will be skipped."
 msgstr "Zeile %(n)s: Keine erkannten Spalten – Zeile wird übersprungen."
 
 #: cmsv2/admins/word_import_resource.py
 #, python-format
-msgid "Row %(n)s: Unit column is empty, row will be skipped."
-msgstr "Zeile %(n)s: Die Spalte Einheit ist leer, wird übersprungen."
-
-#: cmsv2/admins/word_import_resource.py
-#, python-format
-msgid "Row %(n)s: Vocabulary column is empty, row will be skipped."
-msgstr "Zeile %(n)s: Die Spalte Vokabel ist leer, wird übersprungen."
+msgid "Row %(n)s: %(name)s is empty, row will be skipped."
+msgstr ""
 
 #: cmsv2/admins/word_import_resource.py
 #, python-format
@@ -1381,6 +1384,13 @@ msgstr "Zeile %(n)s: Unerwarteter Fehler - %(e)s"
 #, python-format
 msgid "Row %(n)s: %(msg)s"
 msgstr "Zeile %(n)s: %(msg)s"
+
+#: cmsv2/admins/word_import_resource.py
+#, python-format
+msgid "%(count)s alternative word could not be imported due to errors."
+msgid_plural "%(count)s alternative words could not be imported due to errors."
+msgstr[0] ""
+msgstr[1] ""
 
 #: cmsv2/admins/word_inlines.py
 msgid "Alternative Words"
@@ -3053,6 +3063,14 @@ msgstr "Prüfung wurde gespeichert"
 #: help/apps.py
 msgid "help"
 msgstr "Hilfe"
+
+#, python-format
+#~ msgid "Row %(n)s: Unit column is empty, row will be skipped."
+#~ msgstr "Zeile %(n)s: Die Spalte Einheit ist leer, wird übersprungen."
+
+#, python-format
+#~ msgid "Row %(n)s: Vocabulary column is empty, row will be skipped."
+#~ msgstr "Zeile %(n)s: Die Spalte Vokabel ist leer, wird übersprungen."
 
 #~ msgid "Incomplete example sentence"
 #~ msgstr "Beispielsatz unvollständig"

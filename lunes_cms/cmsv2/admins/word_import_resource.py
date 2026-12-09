@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import dataclasses
 import logging
 import re
@@ -84,7 +86,7 @@ HEADER_ROW = 1
 
 def validate_header_structure(
     headers: Optional[list[str]],
-) -> "Optional[_StrOrPromise]":
+) -> Optional[_StrOrPromise]:
     """
     Checks that the dataset's header row contains the structurally required
     columns (unit and word). Returns a translated error message if the file
@@ -172,6 +174,47 @@ class ParsedRow:  # pylint: disable=too-many-instance-attributes
     word_type: str
     alternative_words: tuple[ParsedAlternativeWord, ...]
     invalid_alternative_word_count: int
+
+    @classmethod
+    def from_row(cls, raw_row: dict, mapped: dict[str, str]) -> Self | _StrOrPromise:
+        """
+        Parses a mapped row from the CSV file.
+        A mapped row is a row where all the keys have been normalized according to ``_build_column_mapping``
+        :param raw_row: The row as read from the file, for the numbered
+            alternative word columns that the mapping does not cover
+        :param mapped: The mapped row
+        :return: A parsed row or the translated name of an empty required column
+        """
+        unit = mapped.get("unit", "")
+        if not unit:
+            return _("Unit column")
+
+        word = mapped.get("word", "")
+        if not word:
+            return _("Vocabulary column")
+
+        article = mapped.get("article", "").lower()
+        plural = mapped.get("plural", "")
+        plural_article = mapped.get("plural_article", "")
+        pronunciation = mapped.get("pronunciation", "")
+        example = mapped.get("example", "")
+        word_type = mapped.get("word_type", "")
+        alternative_words, invalid_alternative_word_count = parse_alternative_words(
+            raw_row
+        )
+
+        return cls(
+            unit=unit,
+            word=word,
+            article=article,
+            plural=plural,
+            plural_article=plural_article,
+            pronunciation=pronunciation,
+            example=example,
+            word_type=word_type,
+            alternative_words=alternative_words,
+            invalid_alternative_word_count=invalid_alternative_word_count,
+        )
 
 
 class InvalidRowError(ValueError):
@@ -352,42 +395,13 @@ def parse_row(raw_row: dict, row_number: int) -> ParsedRow | RowResult:
                 ", ".join(sorted(unknown_keys)),
             )
 
-        unit = mapped.get("unit", "")
-        if not unit:
+        row_or_error = ParsedRow.from_row(raw_row, mapped)
+        if not isinstance(row_or_error, ParsedRow):
             return RowResult(
-                error=_("Row %(n)s: Unit column is empty, row will be skipped.")
-                % {"n": row_number}
+                error=_("Row %(n)s: %(name)s is empty, row will be skipped.")
+                % {"n": row_number, "name": row_or_error}
             )
-
-        word = mapped.get("word", "")
-        if not word:
-            return RowResult(
-                error=_("Row %(n)s: Vocabulary column is empty, row will be skipped.")
-                % {"n": row_number}
-            )
-
-        article = mapped.get("article", "").lower()
-        plural = mapped.get("plural", "")
-        plural_article = mapped.get("plural_article", "")
-        pronunciation = mapped.get("pronunciation", "")
-        example = mapped.get("example", "")
-        word_type = mapped.get("word_type", "")
-        alternative_words, invalid_alternative_word_count = parse_alternative_words(
-            raw_row
-        )
-
-        return ParsedRow(
-            unit=unit,
-            word=word,
-            article=article,
-            plural=plural,
-            plural_article=plural_article,
-            pronunciation=pronunciation,
-            example=example,
-            word_type=word_type,
-            alternative_words=alternative_words,
-            invalid_alternative_word_count=invalid_alternative_word_count,
-        )
+        return row_or_error
 
     except (AttributeError, TypeError) as exc:
         logger.warning("Row %s – malformed column data: %s", row_number, exc)
