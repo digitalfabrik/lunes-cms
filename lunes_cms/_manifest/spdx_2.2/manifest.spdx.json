@@ -3,14 +3,14 @@
  "dataLicense": "CC0-1.0",
  "SPDXID": "SPDXRef-DOCUMENT",
  "name": "lunes-cms",
- "documentNamespace": "https://anchore.com/syft/dir/lunes-cms-771f729a-f6bd-4639-8f2c-5bf91db042f1",
+ "documentNamespace": "https://anchore.com/syft/dir/lunes-cms-787a7855-b69b-40ea-8029-a4928cfe6565",
  "creationInfo": {
   "licenseListVersion": "3.29",
   "creators": [
    "Organization: Anchore, Inc",
    "Tool: syft-1.57.2"
   ],
-  "created": "2026-12-01T22:36:52Z"
+  "created": "2026-12-12T15:16:39Z"
  },
  "packages": [
   {
@@ -12631,12 +12631,12 @@
   },
   {
    "name": "filelock",
-   "SPDXID": "SPDXRef-Package-python-filelock-b20a70299b246978",
-   "versionInfo": "4.2.1",
+   "SPDXID": "SPDXRef-Package-python-filelock-53693a49c2179f79",
+   "versionInfo": "4.3.0",
    "supplier": "NOASSERTION",
    "downloadLocation": "NOASSERTION",
    "filesAnalyzed": false,
-   "sourceInfo": "acquired package info from installed python package manifest file: /.venv/lib/python3.11/site-packages/filelock-4.2.1.dist-info/METADATA, /.venv/lib/python3.11/site-packages/filelock-4.2.1.dist-info/RECORD",
+   "sourceInfo": "acquired package info from installed python package manifest file: /.venv/lib/python3.11/site-packages/filelock-4.3.0.dist-info/METADATA, /.venv/lib/python3.11/site-packages/filelock-4.3.0.dist-info/RECORD",
    "licenseConcluded": "NOASSERTION",
    "licenseDeclared": "MIT",
    "copyrightText": "NOASSERTION",
@@ -12644,74 +12644,74 @@
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-filelock:python-filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-filelock:python-filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-filelock:python_filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-filelock:python_filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_filelock:python-filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_filelock:python-filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_filelock:python_filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_filelock:python_filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:filelock:python-filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:filelock:python-filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:filelock:python_filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:filelock:python_filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-filelock:filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-filelock:filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_filelock:filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_filelock:filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:python-filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:python-filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:python_filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:python_filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:filelock:filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:filelock:filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "PACKAGE-MANAGER",
      "referenceType": "purl",
-     "referenceLocator": "pkg:pypi/filelock@4.2.1"
+     "referenceLocator": "pkg:pypi/filelock@4.3.0"
     }
    ]
   },
   {
    "name": "filelock",
-   "SPDXID": "SPDXRef-Package-python-filelock-4c8609a33c93e798",
-   "versionInfo": "4.2.1",
+   "SPDXID": "SPDXRef-Package-python-filelock-c093c3aa65ddc6d9",
+   "versionInfo": "4.3.0",
    "supplier": "NOASSERTION",
    "downloadLocation": "NOASSERTION",
    "filesAnalyzed": false,
@@ -12723,67 +12723,67 @@
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-filelock:python-filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-filelock:python-filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-filelock:python_filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-filelock:python_filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_filelock:python-filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_filelock:python-filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_filelock:python_filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_filelock:python_filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:filelock:python-filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:filelock:python-filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:filelock:python_filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:filelock:python_filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-filelock:filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-filelock:filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_filelock:filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_filelock:filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:python-filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:python-filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:python_filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:python_filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:filelock:filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:filelock:filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:filelock:4.2.1:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:filelock:4.3.0:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "PACKAGE-MANAGER",
      "referenceType": "purl",
-     "referenceLocator": "pkg:pypi/filelock@4.2.1"
+     "referenceLocator": "pkg:pypi/filelock@4.3.0"
     }
    ]
   },
@@ -20419,12 +20419,12 @@
   },
   {
    "name": "lunes-cms",
-   "SPDXID": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "versionInfo": "2026.11.3.dev17+ge3a420e25",
+   "SPDXID": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "versionInfo": "2026.12.1.dev13+g8eefa89aa",
    "supplier": "NOASSERTION",
    "downloadLocation": "NOASSERTION",
    "filesAnalyzed": false,
-   "sourceInfo": "acquired package info from installed python package manifest file: /.venv/lib/python3.11/site-packages/lunes_cms-2026.11.3.dev17+ge3a420e25.dist-info/METADATA, /.venv/lib/python3.11/site-packages/lunes_cms-2026.11.3.dev17+ge3a420e25.dist-info/RECORD, /.venv/lib/python3.11/site-packages/lunes_cms-2026.11.3.dev17+ge3a420e25.dist-info/direct_url.json, /.venv/lib/python3.11/site-packages/lunes_cms-2026.11.3.dev17+ge3a420e25.dist-info/top_level.txt",
+   "sourceInfo": "acquired package info from installed python package manifest file: /.venv/lib/python3.11/site-packages/lunes_cms-2026.12.1.dev13+g8eefa89aa.dist-info/METADATA, /.venv/lib/python3.11/site-packages/lunes_cms-2026.12.1.dev13+g8eefa89aa.dist-info/RECORD, /.venv/lib/python3.11/site-packages/lunes_cms-2026.12.1.dev13+g8eefa89aa.dist-info/direct_url.json, /.venv/lib/python3.11/site-packages/lunes_cms-2026.12.1.dev13+g8eefa89aa.dist-info/top_level.txt",
    "licenseConcluded": "NOASSERTION",
    "licenseDeclared": "Apache-2.0",
    "copyrightText": "NOASSERTION",
@@ -20432,167 +20432,167 @@
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-lunes-cms:python-lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-lunes-cms:python-lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-lunes-cms:python_lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-lunes-cms:python_lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_lunes_cms:python-lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_lunes_cms:python-lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_lunes_cms:python_lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_lunes_cms:python_lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-lunes:python-lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-lunes:python-lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-lunes:python_lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-lunes:python_lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_lunes:python-lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_lunes:python-lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_lunes:python_lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_lunes:python_lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes-cms:python-lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes-cms:python-lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes-cms:python_lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes-cms:python_lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes_cms:python-lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes_cms:python-lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes_cms:python_lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes_cms:python_lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-lunes-cms:lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-lunes-cms:lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-lunes-cms:lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-lunes-cms:lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_lunes_cms:lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_lunes_cms:lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_lunes_cms:lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_lunes_cms:lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:python-lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:python-lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:python_lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:python_lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes:python-lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes:python-lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes:python_lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes:python_lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-lunes:lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-lunes:lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python-lunes:lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python-lunes:lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_lunes:lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_lunes:lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python_lunes:lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python_lunes:lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes-cms:lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes-cms:lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes-cms:lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes-cms:lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes_cms:lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes_cms:lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes_cms:lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes_cms:lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:python:lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:python:lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes:lunes-cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes:lunes-cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "SECURITY",
      "referenceType": "cpe23Type",
-     "referenceLocator": "cpe:2.3:a:lunes:lunes_cms:2026.11.3.dev17\\+ge3a420e25:*:*:*:*:*:*:*"
+     "referenceLocator": "cpe:2.3:a:lunes:lunes_cms:2026.12.1.dev13\\+g8eefa89aa:*:*:*:*:*:*:*"
     },
     {
      "referenceCategory": "PACKAGE-MANAGER",
      "referenceType": "purl",
-     "referenceLocator": "pkg:pypi/lunes-cms@2026.11.3.dev17%2Bge3a420e25"
+     "referenceLocator": "pkg:pypi/lunes-cms@2026.12.1.dev13%2Bg8eefa89aa"
     }
    ]
   },
@@ -28553,7 +28553,7 @@
   },
   {
    "name": "psycopg2",
-   "SPDXID": "SPDXRef-Package-python-psycopg2-5d4478456fcadd2d",
+   "SPDXID": "SPDXRef-Package-python-psycopg2-26a7adacc5e04829",
    "versionInfo": "2.9.13",
    "supplier": "Person: Federico Di Gregorio (fog@initd.org)",
    "originator": "Person: Federico Di Gregorio (fog@initd.org)",
@@ -50238,12 +50238,12 @@
   {
    "name": "lunes-cms",
    "SPDXID": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "versionInfo": "2026.12.0",
+   "versionInfo": "2026.12.1",
    "supplier": "NOASSERTION",
    "downloadLocation": "NOASSERTION",
    "filesAnalyzed": true,
    "packageVerificationCode": {
-    "packageVerificationCodeValue": "93f4da0bf8ea900e597f9ebc300f05a983cb8bbf"
+    "packageVerificationCodeValue": "51832640c6736ea024cde51bd2c42d04e0f49e8d"
    },
    "licenseConcluded": "NOASSERTION",
    "licenseDeclared": "NOASSERTION",
@@ -53238,19 +53238,19 @@
    "copyrightText": "NOASSERTION"
   },
   {
-   "fileName": ".venv/lib/python3.11/site-packages/filelock-4.2.1.dist-info/METADATA",
-   "SPDXID": "SPDXRef-File-...filelock-4.2.1.dist-info-METADATA-45881794968218a7",
+   "fileName": ".venv/lib/python3.11/site-packages/filelock-4.3.0.dist-info/METADATA",
+   "SPDXID": "SPDXRef-File-...filelock-4.3.0.dist-info-METADATA-3608d6954ab41578",
    "fileTypes": [
     "TEXT"
    ],
    "checksums": [
     {
      "algorithm": "SHA1",
-     "checksumValue": "f094ac8addd1fb2ddadc48e8b98a2b9a7be56a62"
+     "checksumValue": "021c94f5e27950b9f1f0e2e2eaa80a2378376265"
     },
     {
      "algorithm": "SHA256",
-     "checksumValue": "bfaf7126025d4e55327f6d9497b754e469b5ce54224d46e6118150dd13598037"
+     "checksumValue": "2c065c60af9331d77ce8ba03ec443eea00a2b6d93cf69fc92f17fbf587cdbf9f"
     }
    ],
    "licenseConcluded": "NOASSERTION",
@@ -53260,19 +53260,19 @@
    "copyrightText": "NOASSERTION"
   },
   {
-   "fileName": ".venv/lib/python3.11/site-packages/filelock-4.2.1.dist-info/RECORD",
-   "SPDXID": "SPDXRef-File-...filelock-4.2.1.dist-info-RECORD-5cc91ce9052b3aa8",
+   "fileName": ".venv/lib/python3.11/site-packages/filelock-4.3.0.dist-info/RECORD",
+   "SPDXID": "SPDXRef-File-...filelock-4.3.0.dist-info-RECORD-1617e9989740a53e",
    "fileTypes": [
     "TEXT"
    ],
    "checksums": [
     {
      "algorithm": "SHA1",
-     "checksumValue": "e5ca6c0771cd8fbd67499bce4bc1689f3bc8e79d"
+     "checksumValue": "fe08ef589ecd29b18a33a4db435790016bb34454"
     },
     {
      "algorithm": "SHA256",
-     "checksumValue": "bb3f61b0053aa0b49869c2131d16416b2ceb247bde403c1d36df41bce4ebacc0"
+     "checksumValue": "8d48ee35d82c7ceee462b3cdc1115897ac2e35c0bb505f21c722b0cbcad7b7bd"
     }
    ],
    "licenseConcluded": "NOASSERTION",
@@ -55521,19 +55521,19 @@
    "copyrightText": "NOASSERTION"
   },
   {
-   "fileName": ".venv/lib/python3.11/site-packages/lunes_cms-2026.11.3.dev17+ge3a420e25.dist-info/METADATA",
-   "SPDXID": "SPDXRef-File-...METADATA-9c3aeadd4e94b591",
+   "fileName": ".venv/lib/python3.11/site-packages/lunes_cms-2026.12.1.dev13+g8eefa89aa.dist-info/METADATA",
+   "SPDXID": "SPDXRef-File-...METADATA-dd1e9ed5b77aeddc",
    "fileTypes": [
     "TEXT"
    ],
    "checksums": [
     {
      "algorithm": "SHA1",
-     "checksumValue": "5b1b27218400d291d901ac33131e62c3907f1e7a"
+     "checksumValue": "34c026555e57cd826ffa0978ee22bdca4460b682"
     },
     {
      "algorithm": "SHA256",
-     "checksumValue": "31e07d62f2f98c372b7c3a835ba4aab1a99ab2d6885f0c06bdafad8ba289344c"
+     "checksumValue": "d22f027c5068e20a8a93b72df4bd3720fbb92db5a9a22b10e224c22c8ac083a9"
     }
    ],
    "licenseConcluded": "NOASSERTION",
@@ -55543,19 +55543,19 @@
    "copyrightText": "NOASSERTION"
   },
   {
-   "fileName": ".venv/lib/python3.11/site-packages/lunes_cms-2026.11.3.dev17+ge3a420e25.dist-info/RECORD",
-   "SPDXID": "SPDXRef-File-...RECORD-1d5dd6d651c4e462",
+   "fileName": ".venv/lib/python3.11/site-packages/lunes_cms-2026.12.1.dev13+g8eefa89aa.dist-info/RECORD",
+   "SPDXID": "SPDXRef-File-...RECORD-c01b9d739a096c8c",
    "fileTypes": [
     "TEXT"
    ],
    "checksums": [
     {
      "algorithm": "SHA1",
-     "checksumValue": "33a9d43e6511355007e1b7d6c098e703f8bf7006"
+     "checksumValue": "b54e3475b3b3036fb2985339fc392b950c0b40e3"
     },
     {
      "algorithm": "SHA256",
-     "checksumValue": "129dff874ed23641f2d1e3dec73816721e4e242c29ca39cc82be2a1955e29c76"
+     "checksumValue": "dd97bd460a43b7d1f36455e78c751be0072ec20a32d9925332029292a977b4af"
     }
    ],
    "licenseConcluded": "NOASSERTION",
@@ -55565,8 +55565,8 @@
    "copyrightText": "NOASSERTION"
   },
   {
-   "fileName": ".venv/lib/python3.11/site-packages/lunes_cms-2026.11.3.dev17+ge3a420e25.dist-info/direct_url.json",
-   "SPDXID": "SPDXRef-File-...direct-url.json-a90e336e48000bff",
+   "fileName": ".venv/lib/python3.11/site-packages/lunes_cms-2026.12.1.dev13+g8eefa89aa.dist-info/direct_url.json",
+   "SPDXID": "SPDXRef-File-...direct-url.json-129488dff1096f2a",
    "fileTypes": [
     "APPLICATION"
    ],
@@ -55587,8 +55587,8 @@
    "copyrightText": "NOASSERTION"
   },
   {
-   "fileName": ".venv/lib/python3.11/site-packages/lunes_cms-2026.11.3.dev17+ge3a420e25.dist-info/top_level.txt",
-   "SPDXID": "SPDXRef-File-...top-level.txt-bd79ae900c1d7329",
+   "fileName": ".venv/lib/python3.11/site-packages/lunes_cms-2026.12.1.dev13+g8eefa89aa.dist-info/top_level.txt",
+   "SPDXID": "SPDXRef-File-...top-level.txt-d9a1f822e47a9fce",
    "fileTypes": [
     "TEXT"
    ],
@@ -60710,11 +60710,11 @@
    "checksums": [
     {
      "algorithm": "SHA1",
-     "checksumValue": "02eed4c701057430b138f9cf7343c1897a779e00"
+     "checksumValue": "53bf53e1dc28b0bc11684ff889badc8d4d6ec24f"
     },
     {
      "algorithm": "SHA256",
-     "checksumValue": "835fdd742679f50a3b0e42e4566be55adaf5b8f0875c2751e6756a1d057cc60a"
+     "checksumValue": "fd5f0e1f900dd5b05d01449e07275a52129f497765b84fbdde944c02e0d252e9"
     }
    ],
    "licenseConcluded": "NOASSERTION",
@@ -64402,11 +64402,11 @@
    "checksums": [
     {
      "algorithm": "SHA1",
-     "checksumValue": "e9003b0d8658ed47207484678ac6f5f4dfab3730"
+     "checksumValue": "e4a8b70f53d5c14e70bd8e5b794497ff09b1684e"
     },
     {
      "algorithm": "SHA256",
-     "checksumValue": "e3e13735d4baf075770bac7ffcf16e40323f75771d465b055399a780b9ac1d2f"
+     "checksumValue": "1d311701b5e1b90de1449240fb70f6ab6ea9d60ff37532f75db4fe4c965d2b69"
     }
    ],
    "licenseConcluded": "NOASSERTION",
@@ -64501,7 +64501,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-import-export-053e33c732f4a4f4",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -64512,6 +64512,11 @@
   {
    "spdxElementId": "SPDXRef-Package-python-inflection-059fbe4e4eae8c45",
    "relatedSpdxElement": "SPDXRef-Package-python-drf-spectacular-bede18f4db34cae3",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-build-071b59ffd50885e7",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -64532,11 +64537,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-build-071b59ffd50885e7",
    "relatedSpdxElement": "SPDXRef-Package-python-sqlparse-dacef0f4c1b51e02",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-build-071b59ffd50885e7",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -64606,7 +64606,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-bumpver-0b62f033483990c7",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -64651,22 +64651,22 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-sphinx-last-updated-by-git-0f665042942d2485",
-   "relatedSpdxElement": "SPDXRef-Package-python-sphinxcontrib-django-5303475dc3ff9e5a",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
    "spdxElementId": "SPDXRef-Package-python-sphinx-last-updated-by-git-0f665042942d2485",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-sphinxcontrib-django-5303475dc3ff9e5a",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pylint-runner-1017d6f340d26319",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-stubs-104bb687ee7c78b6",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -64951,7 +64951,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-drf-spectacular-196a7e5897332f15",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -65177,6 +65177,11 @@
   {
    "spdxElementId": "SPDXRef-Package-python-cryptography-256711888a6aeba1",
    "relatedSpdxElement": "SPDXRef-Package-python-secretstorage-0593661c782b921b",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-psycopg2-26a7adacc5e04829",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -65436,7 +65441,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-debug-toolbar-3ef7fda5626b38d1",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -65501,6 +65506,11 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-requests-455be117670001e0",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-requests-455be117670001e0",
    "relatedSpdxElement": "SPDXRef-Package-python-pytest-160a46f304127d5d",
    "relationshipType": "DEPENDENCY_OF"
   },
@@ -65532,11 +65542,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-requests-455be117670001e0",
    "relatedSpdxElement": "SPDXRef-Package-python-requests-toolbelt-f6ce6b4e6314a4e4",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-requests-455be117670001e0",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -65576,6 +65581,11 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-wheel-48f3a454bfcd36c7",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-wheel-48f3a454bfcd36c7",
    "relatedSpdxElement": "SPDXRef-Package-python-pytokens-1a34540cacca5db5",
    "relationshipType": "DEPENDENCY_OF"
   },
@@ -65590,11 +65600,6 @@
    "relationshipType": "DEPENDENCY_OF"
   },
   {
-   "spdxElementId": "SPDXRef-Package-python-wheel-48f3a454bfcd36c7",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
    "spdxElementId": "SPDXRef-Package-python-sphinxcontrib-applehelp-49279d06129c4747",
    "relatedSpdxElement": "SPDXRef-Package-python-jedi-c1360dd0ca660a2b",
    "relationshipType": "DEPENDENCY_OF"
@@ -65606,17 +65611,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pytest-django-49c38b8e1a86f101",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-filelock-4c8609a33c93e798",
-   "relatedSpdxElement": "SPDXRef-Package-python-virtualenv-df330042a34a3dd5",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-filelock-4c8609a33c93e798",
-   "relatedSpdxElement": "SPDXRef-Package-python-python-discovery-e7c51ba71949c77e",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -65671,7 +65666,22 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-sphinxcontrib-django-5303475dc3ff9e5a",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-filelock-53693a49c2179f79",
+   "relatedSpdxElement": "SPDXRef-Package-python-python-discovery-092f872f764e937f",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-filelock-53693a49c2179f79",
+   "relatedSpdxElement": "SPDXRef-Package-python-virtualenv-1a3c60e526aab10f",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-filelock-53693a49c2179f79",
+   "relatedSpdxElement": "SPDXRef-Package-python-pytest-xdist-597e46be12f876bc",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -65701,6 +65711,11 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pytest-xdist-597e46be12f876bc",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-pytest-xdist-597e46be12f876bc",
    "relatedSpdxElement": "SPDXRef-Package-python-psutil-3fd82ed2c43ae1d0",
    "relationshipType": "DEPENDENCY_OF"
   },
@@ -65717,11 +65732,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-pytest-xdist-597e46be12f876bc",
    "relatedSpdxElement": "SPDXRef-Package-python-pytest-cov-d364316f1691bac4",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-pytest-xdist-597e46be12f876bc",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -65742,11 +65752,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-babel-5b4321620082ed91",
    "relatedSpdxElement": "SPDXRef-Package-python-mkdocs-material-b2f257ccb57c1b4e",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-psycopg2-5d4478456fcadd2d",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -65806,12 +65811,12 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-djangorestframework-5fca335a9ff74797",
-   "relatedSpdxElement": "SPDXRef-Package-python-drf-spectacular-196a7e5897332f15",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
    "spdxElementId": "SPDXRef-Package-python-djangorestframework-5fca335a9ff74797",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-drf-spectacular-196a7e5897332f15",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66326,12 +66331,12 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pillow-86a6440668416006",
-   "relatedSpdxElement": "SPDXRef-Package-python-django-qr-code-e0f08fdcbdc9d563",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pillow-86a6440668416006",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-django-qr-code-e0f08fdcbdc9d563",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66366,6 +66371,11 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pre-commit-894707081fd13581",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-pre-commit-894707081fd13581",
    "relatedSpdxElement": "SPDXRef-Package-python-pluggy-395078431d5e8872",
    "relationshipType": "DEPENDENCY_OF"
   },
@@ -66385,11 +66395,6 @@
    "relationshipType": "DEPENDENCY_OF"
   },
   {
-   "spdxElementId": "SPDXRef-Package-python-pre-commit-894707081fd13581",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
    "spdxElementId": "SPDXRef-Package-python-psutil-897dfd0c38b4fe44",
    "relatedSpdxElement": "SPDXRef-Package-python-ipython-56d2bd3382a226f9",
    "relationshipType": "DEPENDENCY_OF"
@@ -66406,7 +66411,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-shellcheck-py-8aea03b12a798333",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66422,6 +66427,11 @@
   {
    "spdxElementId": "SPDXRef-Package-python-jeepney-8bf5014a7b487cdc",
    "relatedSpdxElement": "SPDXRef-Package-python-keyring-f9bc8b8c2011deb0",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-sphinx-rtd-theme-8c075cbccbb658cb",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66452,11 +66462,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-sphinx-rtd-theme-8c075cbccbb658cb",
    "relatedSpdxElement": "SPDXRef-Package-python-jedi-c1360dd0ca660a2b",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-sphinx-rtd-theme-8c075cbccbb658cb",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66671,6 +66676,11 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-a125739b0cbc6e5e",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-django-a125739b0cbc6e5e",
    "relatedSpdxElement": "SPDXRef-Package-python-django-import-export-053e33c732f4a4f4",
    "relationshipType": "DEPENDENCY_OF"
   },
@@ -66732,11 +66742,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-django-a125739b0cbc6e5e",
    "relatedSpdxElement": "SPDXRef-Package-python-django-jazzmin-fc8c0c3d513aed51",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-django-a125739b0cbc6e5e",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66840,28 +66845,13 @@
    "relationshipType": "DEPENDENCY_OF"
   },
   {
-   "spdxElementId": "SPDXRef-Package-python-filelock-b20a70299b246978",
-   "relatedSpdxElement": "SPDXRef-Package-python-python-discovery-092f872f764e937f",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-filelock-b20a70299b246978",
-   "relatedSpdxElement": "SPDXRef-Package-python-virtualenv-1a3c60e526aab10f",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-filelock-b20a70299b246978",
-   "relatedSpdxElement": "SPDXRef-Package-python-pytest-xdist-597e46be12f876bc",
+   "spdxElementId": "SPDXRef-Package-python-isort-b26e7efc96f53d64",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
    "spdxElementId": "SPDXRef-Package-python-isort-b26e7efc96f53d64",
    "relatedSpdxElement": "SPDXRef-Package-python-pylint-5f35016b4a2483fb",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-isort-b26e7efc96f53d64",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66881,7 +66871,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pylint-django-b5011ff09bd7676d",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66897,6 +66887,11 @@
   {
    "spdxElementId": "SPDXRef-Package-python-id-b5e3114a3657e62b",
    "relatedSpdxElement": "SPDXRef-Package-python-twine-eef9f56ce5cfbc29",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-ipython-b676174fa5206a65",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66917,11 +66912,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-ipython-b676174fa5206a65",
    "relatedSpdxElement": "SPDXRef-Package-python-black-c26175b9a1fdd664",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-ipython-b676174fa5206a65",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -66980,6 +66970,16 @@
    "relationshipType": "DEPENDENCY_OF"
   },
   {
+   "spdxElementId": "SPDXRef-Package-python-filelock-c093c3aa65ddc6d9",
+   "relatedSpdxElement": "SPDXRef-Package-python-virtualenv-df330042a34a3dd5",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-filelock-c093c3aa65ddc6d9",
+   "relatedSpdxElement": "SPDXRef-Package-python-python-discovery-e7c51ba71949c77e",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
    "spdxElementId": "SPDXRef-Package-python-jedi-c1360dd0ca660a2b",
    "relatedSpdxElement": "SPDXRef-Package-python-ipython-b676174fa5206a65",
    "relationshipType": "DEPENDENCY_OF"
@@ -66987,6 +66987,11 @@
   {
    "spdxElementId": "SPDXRef-Package-python-toml-c24f2d7ec37a6aa5",
    "relatedSpdxElement": "SPDXRef-Package-python-bumpver-0b62f033483990c7",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-black-c26175b9a1fdd664",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -67007,11 +67012,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-black-c26175b9a1fdd664",
    "relatedSpdxElement": "SPDXRef-Package-python-ipython-b676174fa5206a65",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-black-c26175b9a1fdd664",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -67206,6 +67206,11 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pytest-cov-d364316f1691bac4",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-pytest-cov-d364316f1691bac4",
    "relatedSpdxElement": "SPDXRef-Package-python-pytokens-1a34540cacca5db5",
    "relationshipType": "DEPENDENCY_OF"
   },
@@ -67275,11 +67280,6 @@
    "relationshipType": "DEPENDENCY_OF"
   },
   {
-   "spdxElementId": "SPDXRef-Package-python-pytest-cov-d364316f1691bac4",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
    "spdxElementId": "SPDXRef-Package-python-mypy-extensions-d42e1373252ce1a8",
    "relatedSpdxElement": "SPDXRef-Package-python-isort-b26e7efc96f53d64",
    "relationshipType": "DEPENDENCY_OF"
@@ -67322,6 +67322,11 @@
   {
    "spdxElementId": "SPDXRef-Package-python-idna-d515d5b4820c42b4",
    "relatedSpdxElement": "SPDXRef-Package-python-jedi-c1360dd0ca660a2b",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-mypy-d519c194f2164cb0",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -67386,11 +67391,6 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-mypy-d519c194f2164cb0",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-mypy-d519c194f2164cb0",
    "relatedSpdxElement": "SPDXRef-Package-python-asgiref-fefd98382488bcae",
    "relationshipType": "DEPENDENCY_OF"
   },
@@ -67401,7 +67401,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-openai-d62117e9eb882ad3",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -67472,6 +67472,11 @@
   {
    "spdxElementId": "SPDXRef-Package-python-mergedeep-dfc0965e25fda524",
    "relatedSpdxElement": "SPDXRef-Package-python-mkdocs-get-deps-488edcf1531c4b21",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-sphinx-e054c487f57502a7",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -67600,11 +67605,6 @@
    "relationshipType": "DEPENDENCY_OF"
   },
   {
-   "spdxElementId": "SPDXRef-Package-python-sphinx-e054c487f57502a7",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
    "spdxElementId": "SPDXRef-Package-python-mdurl-e060327b0fb151ab",
    "relatedSpdxElement": "SPDXRef-Package-python-markdown-it-py-769d1c495e5cae5c",
    "relationshipType": "DEPENDENCY_OF"
@@ -67636,7 +67636,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-qr-code-e0f08fdcbdc9d563",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -67776,12 +67776,12 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pytest-icdiff-ec0140b74afe8f37",
-   "relatedSpdxElement": "SPDXRef-Package-python-sphinxcontrib-django-5303475dc3ff9e5a",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pytest-icdiff-ec0140b74afe8f37",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-sphinxcontrib-django-5303475dc3ff9e5a",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -67811,6 +67811,11 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-twine-eef9f56ce5cfbc29",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relationshipType": "DEPENDENCY_OF"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-twine-eef9f56ce5cfbc29",
    "relatedSpdxElement": "SPDXRef-Package-python-pytokens-1a34540cacca5db5",
    "relationshipType": "DEPENDENCY_OF"
   },
@@ -67822,11 +67827,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-twine-eef9f56ce5cfbc29",
    "relatedSpdxElement": "SPDXRef-Package-python-sphinx-rtd-theme-8c075cbccbb658cb",
-   "relationshipType": "DEPENDENCY_OF"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-twine-eef9f56ce5cfbc29",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -67891,7 +67891,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-pyjwt-f40bca5e1b655ba7",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -68006,7 +68006,7 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-jazzmin-fc8c0c3d513aed51",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -68031,12 +68031,12 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-mptt-fe8aab88ad24010d",
-   "relatedSpdxElement": "SPDXRef-Package-python-sphinxcontrib-django-5303475dc3ff9e5a",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-mptt-fe8aab88ad24010d",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-sphinxcontrib-django-5303475dc3ff9e5a",
    "relationshipType": "DEPENDENCY_OF"
   },
   {
@@ -68064,6 +68064,30 @@
   {
    "spdxElementId": "SPDXRef-Package-python-pathspec-018de3b082d13354",
    "relatedSpdxElement": "SPDXRef-File-...pathspec-1.1.1.dist-info-RECORD-eeda2e7a9e0150a5",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relatedSpdxElement": "SPDXRef-File-...direct-url.json-129488dff1096f2a",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relatedSpdxElement": "SPDXRef-File-...RECORD-c01b9d739a096c8c",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relatedSpdxElement": "SPDXRef-File-...top-level.txt-d9a1f822e47a9fce",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
+   "relatedSpdxElement": "SPDXRef-File-...METADATA-dd1e9ed5b77aeddc",
    "relationshipType": "OTHER",
    "comment": "evident-by: indicates the package's existence is evident by the given file"
   },
@@ -68562,6 +68586,24 @@
   {
    "spdxElementId": "SPDXRef-Package-python-cryptography-256711888a6aeba1",
    "relatedSpdxElement": "SPDXRef-File-uv.lock-3717ae13dd3eb744",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-psycopg2-26a7adacc5e04829",
+   "relatedSpdxElement": "SPDXRef-File-...psycopg2-2.9.13.dist-info-RECORD-165dde4f5bdd020a",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-psycopg2-26a7adacc5e04829",
+   "relatedSpdxElement": "SPDXRef-File-...psycopg2-2.9.13.dist-info-METADATA-c6728f608e9ea681",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-psycopg2-26a7adacc5e04829",
+   "relatedSpdxElement": "SPDXRef-File-...top-level.txt-ef422a6d21655f81",
    "relationshipType": "OTHER",
    "comment": "evident-by: indicates the package's existence is evident by the given file"
   },
@@ -69094,12 +69136,6 @@
    "comment": "evident-by: indicates the package's existence is evident by the given file"
   },
   {
-   "spdxElementId": "SPDXRef-Package-python-filelock-4c8609a33c93e798",
-   "relatedSpdxElement": "SPDXRef-File-uv.lock-3717ae13dd3eb744",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
    "spdxElementId": "SPDXRef-Package-python-referencing-4e1c2b5ef0dba02e",
    "relatedSpdxElement": "SPDXRef-File-uv.lock-3717ae13dd3eb744",
    "relationshipType": "OTHER",
@@ -69168,6 +69204,18 @@
   {
    "spdxElementId": "SPDXRef-Package-python-sphinxcontrib-django-5303475dc3ff9e5a",
    "relatedSpdxElement": "SPDXRef-File-...METADATA-f9d9b5c5e00e6158",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-filelock-53693a49c2179f79",
+   "relatedSpdxElement": "SPDXRef-File-...filelock-4.3.0.dist-info-RECORD-1617e9989740a53e",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-filelock-53693a49c2179f79",
+   "relatedSpdxElement": "SPDXRef-File-...filelock-4.3.0.dist-info-METADATA-3608d6954ab41578",
    "relationshipType": "OTHER",
    "comment": "evident-by: indicates the package's existence is evident by the given file"
   },
@@ -69258,24 +69306,6 @@
   {
    "spdxElementId": "SPDXRef-Package-python-babel-5b4321620082ed91",
    "relatedSpdxElement": "SPDXRef-File-uv.lock-3717ae13dd3eb744",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-psycopg2-5d4478456fcadd2d",
-   "relatedSpdxElement": "SPDXRef-File-...psycopg2-2.9.13.dist-info-RECORD-165dde4f5bdd020a",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-psycopg2-5d4478456fcadd2d",
-   "relatedSpdxElement": "SPDXRef-File-...psycopg2-2.9.13.dist-info-METADATA-c6728f608e9ea681",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-psycopg2-5d4478456fcadd2d",
-   "relatedSpdxElement": "SPDXRef-File-...top-level.txt-ef422a6d21655f81",
    "relationshipType": "OTHER",
    "comment": "evident-by: indicates the package's existence is evident by the given file"
   },
@@ -70294,18 +70324,6 @@
    "comment": "evident-by: indicates the package's existence is evident by the given file"
   },
   {
-   "spdxElementId": "SPDXRef-Package-python-filelock-b20a70299b246978",
-   "relatedSpdxElement": "SPDXRef-File-...filelock-4.2.1.dist-info-METADATA-45881794968218a7",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-filelock-b20a70299b246978",
-   "relatedSpdxElement": "SPDXRef-File-...filelock-4.2.1.dist-info-RECORD-5cc91ce9052b3aa8",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
    "spdxElementId": "SPDXRef-Package-python-isort-b26e7efc96f53d64",
    "relatedSpdxElement": "SPDXRef-File-...isort-9.0.2.dist-info-RECORD-a6862a1e3df8ad63",
    "relationshipType": "OTHER",
@@ -70457,6 +70475,12 @@
   },
   {
    "spdxElementId": "SPDXRef-Package-python-django-jazzmin-c06cda72f6bff763",
+   "relatedSpdxElement": "SPDXRef-File-uv.lock-3717ae13dd3eb744",
+   "relationshipType": "OTHER",
+   "comment": "evident-by: indicates the package's existence is evident by the given file"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-python-filelock-c093c3aa65ddc6d9",
    "relatedSpdxElement": "SPDXRef-File-uv.lock-3717ae13dd3eb744",
    "relationshipType": "OTHER",
    "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -71482,30 +71506,6 @@
    "comment": "evident-by: indicates the package's existence is evident by the given file"
   },
   {
-   "spdxElementId": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relatedSpdxElement": "SPDXRef-File-...RECORD-1d5dd6d651c4e462",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relatedSpdxElement": "SPDXRef-File-...METADATA-9c3aeadd4e94b591",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relatedSpdxElement": "SPDXRef-File-...direct-url.json-a90e336e48000bff",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
-   "spdxElementId": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
-   "relatedSpdxElement": "SPDXRef-File-...top-level.txt-bd79ae900c1d7329",
-   "relationshipType": "OTHER",
-   "comment": "evident-by: indicates the package's existence is evident by the given file"
-  },
-  {
    "spdxElementId": "SPDXRef-Package-python-asttokens-fe047ccfe20875a1",
    "relatedSpdxElement": "SPDXRef-File-uv.lock-3717ae13dd3eb744",
    "relationshipType": "OTHER",
@@ -72059,12 +72059,12 @@
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-Package-python-filelock-b20a70299b246978",
+   "relatedSpdxElement": "SPDXRef-Package-python-filelock-53693a49c2179f79",
    "relationshipType": "CONTAINS"
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-Package-python-filelock-4c8609a33c93e798",
+   "relatedSpdxElement": "SPDXRef-Package-python-filelock-c093c3aa65ddc6d9",
    "relationshipType": "CONTAINS"
   },
   {
@@ -72349,7 +72349,7 @@
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-fd92fa3663d784f9",
+   "relatedSpdxElement": "SPDXRef-Package-python-lunes-cms-02dc3df422cbdbcd",
    "relationshipType": "CONTAINS"
   },
   {
@@ -72634,7 +72634,7 @@
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-Package-python-psycopg2-5d4478456fcadd2d",
+   "relatedSpdxElement": "SPDXRef-Package-python-psycopg2-26a7adacc5e04829",
    "relationshipType": "CONTAINS"
   },
   {
@@ -74069,12 +74069,12 @@
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-File-...filelock-4.2.1.dist-info-METADATA-45881794968218a7",
+   "relatedSpdxElement": "SPDXRef-File-...filelock-4.3.0.dist-info-METADATA-3608d6954ab41578",
    "relationshipType": "CONTAINS"
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-File-...filelock-4.2.1.dist-info-RECORD-5cc91ce9052b3aa8",
+   "relatedSpdxElement": "SPDXRef-File-...filelock-4.3.0.dist-info-RECORD-1617e9989740a53e",
    "relationshipType": "CONTAINS"
   },
   {
@@ -74669,22 +74669,22 @@
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-File-...METADATA-9c3aeadd4e94b591",
+   "relatedSpdxElement": "SPDXRef-File-...METADATA-dd1e9ed5b77aeddc",
    "relationshipType": "CONTAINS"
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-File-...RECORD-1d5dd6d651c4e462",
+   "relatedSpdxElement": "SPDXRef-File-...RECORD-c01b9d739a096c8c",
    "relationshipType": "CONTAINS"
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-File-...direct-url.json-a90e336e48000bff",
+   "relatedSpdxElement": "SPDXRef-File-...direct-url.json-129488dff1096f2a",
    "relationshipType": "CONTAINS"
   },
   {
    "spdxElementId": "SPDXRef-DocumentRoot-Directory-lunes-cms",
-   "relatedSpdxElement": "SPDXRef-File-...top-level.txt-bd79ae900c1d7329",
+   "relatedSpdxElement": "SPDXRef-File-...top-level.txt-d9a1f822e47a9fce",
    "relationshipType": "CONTAINS"
   },
   {
