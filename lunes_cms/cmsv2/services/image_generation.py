@@ -324,6 +324,21 @@ def read_generation_record(temp_image_path: str) -> tuple[ImagePrompt | None, st
     return image_prompt, model if isinstance(model, str) else ""
 
 
+def store_generation_record(temp_image_path: str) -> tuple[ImagePrompt | None, str]:
+    """
+    The prompt and model a temporarily stored image was generated with, as
+    :func:`read_generation_record`, for an image an editor is storing.
+
+    The prompt is marked as used, which locks its text (#1182). Generating
+    alone doesn't, so a prompt can be tried out and changed until an image
+    made with it is kept.
+    """
+    image_prompt, model = read_generation_record(temp_image_path)
+    if image_prompt is not None:
+        image_prompt.mark_used()
+    return image_prompt, model
+
+
 def _generate_for_word_image(
     word: Word, image_prompt: ImagePrompt, model: str, job: Job | None = None
 ) -> None:

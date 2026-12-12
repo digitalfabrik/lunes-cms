@@ -404,6 +404,8 @@ def test_store_image_keeps_the_prompt_and_model_it_was_generated_with(
     assert word.image_prompt == prompt
     assert word.image_model == "image-model"
     assert not Path(generation_record_path(str(temp_path))).exists()
+    # Storing the image is what locks the prompt (#1182).
+    assert ImagePrompt.get_default().is_used
 
 
 def test_store_unitword_image_keeps_the_prompt_and_model_it_was_generated_with(
@@ -427,6 +429,7 @@ def test_store_unitword_image_keeps_the_prompt_and_model_it_was_generated_with(
     relation.refresh_from_db()
     assert relation.image_prompt == prompt
     assert relation.image_model == "image-model"
+    assert ImagePrompt.get_default().is_used
 
 
 def test_store_image_without_a_record_stores_no_prompt(

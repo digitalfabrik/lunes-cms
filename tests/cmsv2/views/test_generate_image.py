@@ -132,14 +132,45 @@ def test_unitword_endpoint_uses_the_unit_of_the_relation(
 
 
 @pytest.mark.django_db
-def test_generating_an_image_locks_the_default_prompt(
+def test_generating_an_image_leaves_the_prompt_unlocked(
     admin_client: Client, fake_openai: None
 ) -> None:
+    """
+    Only storing the image locks the prompt (#1182), so a discarded try-out
+    leaves it editable.
+    """
     word = _content(Area.objects.create(name="Testarea")).word
 
-    admin_client.post(reverse("cmsv2:word_generate_image_via_openai", args=[word.pk]))
+    response = admin_client.post(
+        reverse("cmsv2:word_generate_image_via_openai", args=[word.pk])
+    )
 
-    assert ImagePrompt.get_default().is_used
+    assert response.status_code == 200
+    assert not ImagePrompt.get_default().is_used
+
+
+@pytest.mark.django_db
+def test_storing_a_generated_image_locks_its_prompt(
+    admin_client: Client, fake_openai: None
+) -> None:
+    selected = ImagePrompt.objects.create(name="Gewählt", prompt="GEWÄHLT {{ word }}")
+    word = _content(Area.objects.create(name="Testarea")).word
+    generated = admin_client.post(
+        reverse("cmsv2:word_generate_image_via_openai", args=[word.pk]),
+        {"image_prompt": selected.pk},
+    )
+
+    stored = admin_client.post(
+        reverse("cmsv2:word_store_generated_image_permanently", args=[word.pk]),
+        {"temp_filename": generated.json()["temp_image_filename"]},
+        HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+    )
+
+    assert stored.json()["status"] == "success"
+
+    selected.refresh_from_db()
+    assert selected.is_used
+    assert not ImagePrompt.get_default().is_used
 
 
 @pytest.mark.django_db
@@ -481,8 +512,7 @@ def test_generating_uses_the_selected_prompt_and_model(
         "model-b",
     )
     selected.refresh_from_db()
-    assert selected.is_used
-    assert not ImagePrompt.get_default().is_used
+    assert not selected.is_used
 
 
 @pytest.mark.django_db

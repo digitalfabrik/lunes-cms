@@ -16,7 +16,7 @@ from lunes_cms.cmsv2.areas import visible_unit_word_relations
 from lunes_cms.cmsv2.models.static import ImageSource
 from lunes_cms.cmsv2.services.image_generation import (
     image_prompt_context,
-    read_generation_record,
+    store_generation_record,
 )
 from lunes_cms.cmsv2.utils import replace_file, safe_temp_path
 from lunes_cms.core import settings
@@ -91,7 +91,7 @@ def unitword_store_generated_image_permanently(
             )
             replace_file(unitword_instance.image, content_file, save=False)
             unitword_instance.image_prompt, unitword_instance.image_model = (
-                read_generation_record(temp_filepath)
+                store_generation_record(temp_filepath)
             )
             unitword_instance.save(image_source=ImageSource.AI_LABELED)
 
