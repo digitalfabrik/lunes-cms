@@ -33,6 +33,7 @@ from django.urls import include, path, re_path, reverse
 from django.utils.translation import gettext_lazy as _
 from django.views.generic.base import RedirectView
 
+from ..cmsv2.admins.user_admin import LunesPasswordResetForm
 from ..cmsv2.models.static import should_redirect_to_expert_view
 from .views import android_asset_links, apple_app_site_association
 
@@ -90,7 +91,7 @@ urlpatterns += i18n_patterns(
     path("admin/cmsv2/", include("lunes_cms.cmsv2.urls", namespace="cmsv2")),
     path(
         "admin/password_reset/",
-        auth_views.PasswordResetView.as_view(),
+        auth_views.PasswordResetView.as_view(form_class=LunesPasswordResetForm),
         name="admin_password_reset",
     ),
     path(
