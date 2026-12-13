@@ -69,7 +69,8 @@ def test_review_of_other_expert_cannot_be_decided(
         REVIEW_URL, {"review_id": review.pk, "review_status": ReviewStatus.APPROVED}
     )
 
-    assert response.status_code == 404
+    assert response.status_code == 302
+    assert response["Location"] == REVIEW_URL
     review.refresh_from_db()
     assert review.review_status == ReviewStatus.PENDING
 
@@ -89,7 +90,8 @@ def test_decided_review_cannot_be_changed(client: Client, expert: User) -> None:
         },
     )
 
-    assert response.status_code == 404
+    assert response.status_code == 302
+    assert response["Location"] == REVIEW_URL
     review.refresh_from_db()
     assert review.review_status == ReviewStatus.APPROVED
 
@@ -102,7 +104,8 @@ def test_review_of_other_expert_cannot_be_skipped(
 
     response = client.post(REVIEW_URL, {"review_id": review.pk, "skip": "skip"})
 
-    assert response.status_code == 404
+    assert response.status_code == 302
+    assert response["Location"] == REVIEW_URL
     review.refresh_from_db()
     assert review.review_priority == priority
 
@@ -114,3 +117,18 @@ def test_invalid_review_id_returns_not_found(client: Client, review_id: str) -> 
     )
 
     assert response.status_code == 404
+
+
+def test_double_submission_redirects_back_to_queue(
+    client: Client, expert: User
+) -> None:
+    review = create_review(expert)
+    data = {"review_id": review.pk, "review_status": ReviewStatus.APPROVED}
+
+    client.post(REVIEW_URL, data)
+    response = client.post(REVIEW_URL, data, follow=True)
+
+    assert response.redirect_chain == [(REVIEW_URL, 302)]
+    assert "This review is no longer in your queue" in response.content.decode()
+    review.refresh_from_db()
+    assert review.review_status == ReviewStatus.APPROVED

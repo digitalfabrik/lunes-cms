@@ -8,7 +8,7 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.models import User
 from django.db.models import Max, Min, QuerySet
 from django.http import Http404, HttpRequest, HttpResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import redirect, render
 from django.utils.translation import gettext_lazy as _
 
 from lunes_cms.cmsv2.internal_notifications import notify_review_submitted
@@ -149,8 +149,13 @@ def review(request: HttpRequest) -> HttpResponse:
         except ValueError as e:
             raise Http404 from e
         # Only the user's own pending reviews may be decided or reordered,
-        # otherwise any expert could overwrite the reviews of others
-        instance = get_object_or_404(review_queue(user), id=review_id)
+        # otherwise any expert could overwrite the reviews of others. A review
+        # which has just been decided (e.g. by a double click or from another
+        # tab) is no longer in the queue, so redirect back instead of failing.
+        instance = review_queue(user).filter(id=review_id).first()
+        if instance is None:
+            messages.warning(request, _("This review is no longer in your queue"))
+            return redirect("expert_access:review")
         if request.POST.get("skip"):
             move_to_end_of_queue(user, instance)
             messages.info(request, _("Review was skipped"))
