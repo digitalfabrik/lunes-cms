@@ -70,7 +70,7 @@ class Migration(migrations.Migration):
     dependencies = [
         ("auth", "0012_alter_user_first_name_max_length"),
         ("contenttypes", "0002_remove_content_type_name"),
-        ("cmsv2", "0053_alter_area_secondary_logo"),
+        ("cmsv2", "0057_image_prompt_used_at_on_save"),
     ]
 
     operations = [
