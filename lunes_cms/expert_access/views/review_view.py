@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth.models import User
 from django.db.models import Max, Min, QuerySet
-from django.http import HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
 
@@ -144,7 +144,13 @@ def review(request: HttpRequest) -> HttpResponse:
     user = cast(User, request.user)
     form = None
     if request.method == "POST":
-        instance = get_object_or_404(Review, id=request.POST.get("review_id"))
+        try:
+            review_id = int(request.POST.get("review_id", ""))
+        except ValueError as e:
+            raise Http404 from e
+        # Only the user's own pending reviews may be decided or reordered,
+        # otherwise any expert could overwrite the reviews of others
+        instance = get_object_or_404(review_queue(user), id=review_id)
         if request.POST.get("skip"):
             move_to_end_of_queue(user, instance)
             messages.info(request, _("Review was skipped"))
