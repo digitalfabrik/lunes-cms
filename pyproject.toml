@@ -37,7 +37,7 @@ classifiers = [
     "Natural Language :: German",
 ]
 dependencies = [
-	"django==5.2.19",
+	"django==5.2.20",
 	"django-import-export==4.4.6",
 	"django-jazzmin==3.0.4",
 	"django-mptt==0.22.0",
