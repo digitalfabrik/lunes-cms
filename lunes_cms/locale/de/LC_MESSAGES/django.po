@@ -58,10 +58,6 @@ msgstr "Der Suchbegriff muss mindestens %(min)d Zeichen lang sein."
 msgid "Bildschatz"
 msgstr "Bildschatz"
 
-#: cms/urls.py core/urls.py
-msgid "Dashboard"
-msgstr "Dashboard"
-
 #: cmsv2/admins/area_admin.py cmsv2/models/area_access_token.py
 #: cmsv2/models/area_code.py
 msgid "code"
@@ -2576,6 +2572,10 @@ msgstr "Lunes-Verwaltung"
 #: core/settings.py
 msgid "Welcome to the vocabulary management of Lunes!"
 msgstr "Willkommen bei der Vokabelverwaltung von Lunes!"
+
+#: core/urls.py
+msgid "Dashboard"
+msgstr "Dashboard"
 
 #: expert_access/apps.py
 msgid "expert access"
