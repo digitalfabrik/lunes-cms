@@ -3039,6 +3039,10 @@ msgid "This reason cannot be given for this decision."
 msgstr "Dieser Grund ist für diese Aktion invalid."
 
 #: expert_access/views/review_view.py
+msgid "This review is no longer in your queue"
+msgstr "Diese Prüfung ist nicht mehr in Ihrer Warteschlange"
+
+#: expert_access/views/review_view.py
 msgid "Review was skipped"
 msgstr "Prüfung wurde übersprungen"
 
