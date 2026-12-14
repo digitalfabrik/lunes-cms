@@ -1,7 +1,7 @@
 from __future__ import absolute_import, annotations, unicode_literals
 
 from datetime import date
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 from django.contrib import admin
 from django.db.models import Count, Field, Q, QuerySet
@@ -10,6 +10,10 @@ from django.utils.translation import gettext_lazy as _
 
 from ..areas import may_access_area, scope_areas
 from ..models import Area, AreaAccessToken, AreaCode
+
+if TYPE_CHECKING:
+    # `_FieldGroups` only exists in django-stubs, not at runtime.
+    from django.contrib.admin.options import _FieldGroups
 
 
 class AreaCodeInline(admin.TabularInline):
@@ -144,6 +148,22 @@ class AreaAdmin(admin.ModelAdmin):
             .prefetch_related("admins")
         )
         return scope_areas(queryset, request.user)
+
+    def get_fields(self, request: HttpRequest, obj: Area | None = None) -> _FieldGroups:
+        """
+        Leave out the welcome texts for the main app area.
+
+        The app only loads the texts of areas that were unlocked with a code,
+        and the main app has none, so texts set there would never be shown.
+        """
+        fields = super().get_fields(request, obj)
+        if obj is not None and obj.is_main_app:
+            return [
+                field
+                for field in fields
+                if field not in ("welcome_title", "welcome_subtitle")
+            ]
+        return fields
 
     def get_readonly_fields(
         self, request: HttpRequest, obj: Area | None = None
