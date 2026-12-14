@@ -666,6 +666,8 @@ def test_branding_fields_are_optional(area: Area) -> None:
     assert area.learning_color == ""
     assert area.training_color == ""
     assert area.landing_page_logo_color == ""
+    assert area.welcome_title == ""
+    assert area.welcome_subtitle == ""
     assert area.additional_information_title == ""
     assert area.additional_information == ""
     assert area.additional_information_url == ""

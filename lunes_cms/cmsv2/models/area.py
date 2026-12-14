@@ -77,6 +77,24 @@ class Area(models.Model):
             "A hex color e.g. #000000 for black."
         ),
     )
+    welcome_title = models.CharField(
+        max_length=255,
+        blank=True,
+        verbose_name=_("welcome title"),
+        help_text=_(
+            "Heading at the top of the home screen in the app. "
+            "If empty, a generic welcome is shown."
+        ),
+    )
+    welcome_subtitle = models.CharField(
+        max_length=255,
+        blank=True,
+        verbose_name=_("welcome subtitle"),
+        help_text=_(
+            "Line below the welcome title in the app. "
+            "If empty, a generic line is shown."
+        ),
+    )
     additional_information_title = models.CharField(
         max_length=255,
         blank=True,

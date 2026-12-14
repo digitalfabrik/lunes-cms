@@ -94,6 +94,8 @@ class AreaAdmin(admin.ModelAdmin):
         "training_color",
         "landing_page_logo_color",
         "is_landing_page_area",
+        "welcome_title",
+        "welcome_subtitle",
         "additional_information_title",
         "additional_information",
         "additional_information_url",

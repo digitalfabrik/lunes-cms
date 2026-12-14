@@ -1554,6 +1554,29 @@ msgstr ""
 "#000000 für Schwarz."
 
 #: cmsv2/models/area.py
+msgid "welcome title"
+msgstr "Begrüßungstitel"
+
+#: cmsv2/models/area.py
+msgid ""
+"Heading at the top of the home screen in the app. If empty, a generic "
+"welcome is shown."
+msgstr ""
+"Titel oben auf dem Startbildschirm der App. Bleibt das Feld leer, wird die "
+"Standardbegrüßung angezeigt."
+
+#: cmsv2/models/area.py
+msgid "welcome subtitle"
+msgstr "Begrüßungsuntertitel"
+
+#: cmsv2/models/area.py
+msgid ""
+"Line below the welcome title in the app. If empty, a generic line is shown."
+msgstr ""
+"Zeile unter dem Begrüßungstitel in der App. Bleibt das Feld leer, wird der "
+"Standardtext angezeigt."
+
+#: cmsv2/models/area.py
 msgid "additional information title"
 msgstr "Überschrift der zusätzlichen Informationen"
 
