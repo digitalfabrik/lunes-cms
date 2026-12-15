@@ -4,6 +4,7 @@ from datetime import date
 from typing import Any, TYPE_CHECKING
 
 from django.contrib import admin, messages
+from django.contrib.admin.options import IS_POPUP_VAR
 from django.contrib.auth.models import User
 from django.db.models import QuerySet
 from django.forms import ModelForm
@@ -59,7 +60,12 @@ from lunes_cms.cmsv2.reviews import (
 )
 
 if TYPE_CHECKING:
+    from django.contrib.admin.options import _FieldsetSpec, InlineModelAdmin
     from django.utils.functional import _StrOrPromise
+
+
+def _is_popup(request: HttpRequest) -> bool:
+    return IS_POPUP_VAR in request.GET or IS_POPUP_VAR in request.POST
 
 
 class WordAdminForm(ModelForm):
@@ -293,6 +299,44 @@ class WordAdmin(
             super().get_queryset(request).prefetch_related("units__jobs__area"),
             request.user,
         )
+
+    def get_fieldsets(
+        self, request: HttpRequest, obj: Word | None = None
+    ) -> _FieldsetSpec:
+        """
+        Leave out the area when the word is added from a popup.
+
+        The popup is opened from the word inline of a unit, which moves the
+        word into the area of the unit when the unit is saved, see
+        :class:`~lunes_cms.cmsv2.admins.unit_admin.UnitWordRelationForm`.
+        """
+        fieldsets = super().get_fieldsets(request, obj)
+        if not _is_popup(request):
+            return fieldsets
+        return [
+            (
+                name,
+                {
+                    **options,
+                    "fields": [field for field in options["fields"] if field != "area"],
+                },
+            )
+            for name, options in fieldsets
+        ]
+
+    def get_inlines(
+        self, request: HttpRequest, obj: Word | None
+    ) -> list[type[InlineModelAdmin]]:
+        """
+        Leave out the units when the word is added from a popup.
+
+        The relation to the unit is only saved together with the unit that
+        opened the popup, so the word must not save it too.
+        """
+        inlines = list(super().get_inlines(request, obj))
+        if _is_popup(request):
+            return [inline for inline in inlines if inline is not UnitInline]
+        return inlines
 
     def save_formset(
         self,
