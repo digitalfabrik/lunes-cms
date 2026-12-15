@@ -440,12 +440,12 @@ class WordAdminListRenderersMixin:
         Returns:
             str: HTML markup for a single unit-word image container
         """
-        unit_name = relation.unit.title
+        unit_name = escape(relation.unit.title)
         if relation.image:
             unit_image_html = f"""<div class="image-hover-container">
                 <a href="{escape(f"{settings.MEDIA_URL}{relation.image}")}" target="_blank">{get_image_tag(relation.image, width=50)}</a>
                 <div class="image-hover-overlay">
-                    <img src="{escape(f"{settings.MEDIA_URL}{relation.image}")}" alt="{escape(relation.unit.title)}">
+                    <img src="{escape(f"{settings.MEDIA_URL}{relation.image}")}" alt="{unit_name}">
                 </div>
             </div>"""
         else:

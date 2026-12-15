@@ -20,7 +20,7 @@ from django.urls import reverse
 from pytest_django import Settings
 
 from lunes_cms.cmsv2.admins.word_admin import WordAdmin
-from lunes_cms.cmsv2.models import Word
+from lunes_cms.cmsv2.models import Unit, UnitWordRelation, Word
 from lunes_cms.cmsv2.models.static import CheckStatus
 
 
@@ -118,6 +118,17 @@ def test_list_example_sentence_escapes_html_in_sentence(
 
     assert "<script>" not in html
     assert "&lt;script&gt;" in html
+
+
+def test_list_image_escapes_html_in_unit_title(db: None, word_admin: WordAdmin) -> None:
+    word = Word.objects.create(word="Hammer", singular_article=1)
+    unit = Unit.objects.create(title="<img src=x onerror=alert(1)>")
+    UnitWordRelation.objects.create(unit=unit, word=word)
+
+    html = str(word_admin.list_image(word))
+
+    assert "<img src=x" not in html
+    assert '<div class="unit-name">&lt;img src=x onerror=alert(1)&gt;</div>' in html
 
 
 def test_list_example_sentence_renders_audio_player_when_present(
