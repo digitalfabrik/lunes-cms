@@ -25,9 +25,7 @@ if TYPE_CHECKING:
     from rest_framework.request import Request
 
 #: The keyword the token is sent with in the ``Authorization`` header, see
-#: :func:`~lunes_cms.api.utils.get_key`. It is the same keyword the v1 API uses
-#: for its group API keys, so that a client needs one way of sending a
-#: credential rather than one per API version.
+#: :func:`~lunes_cms.api.utils.get_key`.
 AREA_TOKEN_KEYWORD = "Api-Key"
 
 

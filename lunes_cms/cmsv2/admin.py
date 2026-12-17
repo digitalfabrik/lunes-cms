@@ -7,7 +7,7 @@ from __future__ import absolute_import, unicode_literals
 
 from django.contrib import admin
 from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth.models import Group, User
+from django.contrib.auth.models import User
 from django.http import HttpRequest
 
 from .admins import (
@@ -15,7 +15,6 @@ from .admins import (
     FeedbackAdmin,
     ImagePromptAdmin,
     JobAdmin,
-    LunesGroupAdmin,
     LunesUserAdmin,
     NotificationAdmin,
     ReviewAdmin,
@@ -60,8 +59,6 @@ admin.site.register(Review, ReviewAdmin)
 admin.site.register(Feedback, FeedbackAdmin)
 admin.site.register(Notification, NotificationAdmin)
 admin.site.register(ImagePrompt, ImagePromptAdmin)
-admin.site.unregister(Group)
-admin.site.register(Group, LunesGroupAdmin)
 admin.site.unregister(User)
 admin.site.register(User, LunesUserAdmin)
 admin.site.login_form = AuthenticationForm
