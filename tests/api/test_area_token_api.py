@@ -132,6 +132,8 @@ def test_registration_returns_a_token_and_the_area(area):
         "learning_color": "",
         "training_color": "",
         "landing_page_logo_color": "",
+        "welcome_title": "",
+        "welcome_subtitle": "",
         "additional_information_title": "",
         "additional_information": "",
         "additional_information_url": "",
@@ -140,7 +142,9 @@ def test_registration_returns_a_token_and_the_area(area):
     assert AreaAccessToken.objects.count() == 1
 
 
-ADDITIONAL_INFORMATION = {
+AREA_TEXTS = {
+    "welcome_title": "Welcome to this area",
+    "welcome_subtitle": "Have fun learning",
     "additional_information_title": "About this area",
     "additional_information": "Free text about this area.",
     "additional_information_url": "https://example.com/info",
@@ -155,7 +159,7 @@ def test_registration_returns_the_branding_of_the_area(area):
     area.area.learning_color = "#007DBE"
     area.area.training_color = "#027B91"
     area.area.landing_page_logo_color = "#FFFFFF"
-    for field, value in ADDITIONAL_INFORMATION.items():
+    for field, value in AREA_TEXTS.items():
         setattr(area.area, field, value)
     area.area.save()
 
@@ -167,7 +171,7 @@ def test_registration_returns_the_branding_of_the_area(area):
     assert body["learning_color"] == "#007DBE"
     assert body["training_color"] == "#027B91"
     assert body["landing_page_logo_color"] == "#FFFFFF"
-    assert body.items() >= ADDITIONAL_INFORMATION.items()
+    assert body.items() >= AREA_TEXTS.items()
 
 
 @pytest.mark.django_db()
@@ -298,6 +302,8 @@ def test_info_returns_the_area_without_a_token(area):
             "learning_color": "",
             "training_color": "",
             "landing_page_logo_color": "",
+            "welcome_title": "",
+            "welcome_subtitle": "",
             "additional_information_title": "",
             "additional_information": "",
             "additional_information_url": "",
@@ -309,9 +315,9 @@ def test_info_returns_the_area_without_a_token(area):
 
 
 @pytest.mark.django_db()
-def test_info_returns_the_additional_information_of_the_area(area):
-    """Additional information set on an area is served alongside it via info."""
-    for field, value in ADDITIONAL_INFORMATION.items():
+def test_info_returns_the_texts_of_the_area(area):
+    """The welcome texts and additional information set on an area are served alongside it via info."""
+    for field, value in AREA_TEXTS.items():
         setattr(area.area, field, value)
     area.area.save()
 
@@ -319,7 +325,7 @@ def test_info_returns_the_additional_information_of_the_area(area):
 
     assert response.status_code == 200
     body = response.json()["area"]
-    assert body.items() >= ADDITIONAL_INFORMATION.items()
+    assert body.items() >= AREA_TEXTS.items()
 
 
 @pytest.mark.django_db()

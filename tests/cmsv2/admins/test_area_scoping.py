@@ -792,6 +792,8 @@ def _area_form_data(**overrides: str) -> dict[str, str]:
         "learning_color": "",
         "training_color": "",
         "landing_page_logo_color": "",
+        "welcome_title": "",
+        "welcome_subtitle": "",
         "additional_information_title": "",
         "additional_information": "",
         "additional_information_url": "",
@@ -1016,6 +1018,25 @@ def test_main_app_area_cannot_be_given_a_code(db: None) -> None:
     assert inline.has_add_permission(HttpRequest(), main_app_area) is False
     assert inline.has_add_permission(HttpRequest(), regular_area) is True
     assert inline.has_add_permission(HttpRequest(), None) is True
+
+
+def test_main_app_area_has_no_welcome_texts(
+    db: None, request_factory: RequestFactory
+) -> None:
+    """The app never shows welcome texts of the main app, so they are not offered."""
+    area_admin = AreaAdmin(Area, admin.site)
+    superuser_request = _get_request(request_factory, _user("root", is_superuser=True))
+    main_app_area = Area.objects.get(is_main_app=True)
+    regular_area = Area.objects.create(name="Kolping")
+
+    main_app_fields = area_admin.get_fields(superuser_request, main_app_area)
+    regular_fields = area_admin.get_fields(superuser_request, regular_area)
+    add_fields = area_admin.get_fields(superuser_request)
+
+    assert "welcome_title" not in main_app_fields
+    assert "welcome_subtitle" not in main_app_fields
+    assert {"welcome_title", "welcome_subtitle"} <= set(regular_fields)
+    assert {"welcome_title", "welcome_subtitle"} <= set(add_fields)
 
 
 def test_the_job_count_of_the_main_app_area_counts_its_jobs(
