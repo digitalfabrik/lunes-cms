@@ -114,7 +114,9 @@ class ImportCSVForm(forms.Form):
         label=_("Select CSV file"),
         help_text=_(
             "The file must be UTF-8 encoded and comma-separated. It must "
-            'contain the columns "Vokabel" and "Einheit", optionally also "Wortart", "Singularartikel", "Plural", "Pluralartikel", "Beispielsatz" and "Aussprache".'
+            'contain the columns "Vokabel" and "Einheit", optionally also "Wortart", "Singularartikel", "Plural", "Pluralartikel", "Beispielsatz" and "Aussprache". '
+            'It can also contain the columns "Alternative word 1" and "Alternative singular article 1". '
+            "If more than one alternative word should be imported, the number can be increased."
         ),
     )
     image_model = forms.ChoiceField(
