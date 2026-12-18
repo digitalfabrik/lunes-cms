@@ -111,12 +111,17 @@ Webserver
 
         sudo apt -y install apache2 libapache2-mod-wsgi-py3
 
-    2. Enable the ``rewrite`` and ``wsgi``::
+    2. Enable the ``rewrite``, ``wsgi`` and ``headers`` modules::
 
-        sudo a2enmod rewrite wsgi
+        sudo a2enmod rewrite wsgi headers
 
-    3. Setup a vhost for the lunes-cms by using our example config: :github-source:`example-configs/apache2-lunes-vhost.conf`
+    3. Setup a vhost for the lunes-cms by using our example config: :github-source:`example-configs/apache2-vhost.conf.example`
        and edit the your domain and the paths for static files.
+
+    4. Keep the ``<Directory>`` block for the media directory from the example config. Files in ``MEDIA_ROOT`` are
+       uploaded by editors, so Apache must serve them as plain files only: no PHP or other handler may run for them,
+       and the ``X-Content-Type-Options`` and ``Content-Security-Policy`` headers stop browsers from running an
+       uploaded file as a page of the CMS.
 
 
 Database
