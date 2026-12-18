@@ -3,8 +3,7 @@
 .word-audio-container,
 .word-example-sentence-audio-container,
 .job-icon-container,
-.unit-icon-container,
-.unitword-image-container {
+.unit-icon-container {
     display: flex;
     align-items: center;
 }
