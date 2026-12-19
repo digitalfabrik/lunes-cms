@@ -11,6 +11,7 @@ from django.contrib.auth.models import Group, User
 from django.http import HttpRequest
 
 from .admins import (
+    AreaAccessTokenAdmin,
     AreaAdmin,
     FeedbackAdmin,
     ImagePromptAdmin,
@@ -25,6 +26,7 @@ from .admins import (
 )
 from .models import (
     Area,
+    AreaAccessToken,
     Feedback,
     ImagePrompt,
     Job,
@@ -52,6 +54,7 @@ def has_permission(self: admin.AdminSite, request: HttpRequest) -> bool:
 admin.AdminSite.has_permission = has_permission  # type: ignore[method-assign]
 
 admin.site.register(Area, AreaAdmin)
+admin.site.register(AreaAccessToken, AreaAccessTokenAdmin)
 admin.site.register(Job, JobAdmin)
 admin.site.register(Unit, UnitAdmin)
 admin.site.register(UnitWordRelation, UnitWordRelationAdmin)
