@@ -14,14 +14,22 @@ from collections.abc import Callable
 
 import pytest
 from django.contrib import admin
+from django.contrib.admin.utils import flatten_fieldsets
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser, Permission
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.core.exceptions import PermissionDenied
+from django.forms import BaseInlineFormSet, inlineformset_factory
 from django.http import HttpRequest
 from django.test import Client, RequestFactory
 
-from lunes_cms.cmsv2.admins.unit_admin import UnitAdmin
+from lunes_cms.cmsv2.admins.unit_admin import (
+    UnitAdmin,
+    UnitWordRelationForm,
+    WordInlineFormSet,
+)
+from lunes_cms.cmsv2.admins.word_admin import WordAdmin
+from lunes_cms.cmsv2.admins.word_inlines import UnitInline as WordUnitInline
 from lunes_cms.cmsv2.models import Area, Job, Review, Unit, UnitWordRelation, Word
 from tests.cmsv2.helpers import PermissionClient
 
@@ -298,10 +306,11 @@ def test_bulk_actions_are_offered_to_a_superuser(
     assert "assign_to_user" in actions
 
 
-def test_popup_add_form_leaves_out_the_jobs(
+def test_popup_add_form_leaves_out_the_jobs_and_the_area(
     db: None, unit_admin: UnitAdmin, request_factory: RequestFactory
 ) -> None:
-    """The popup of the job inline only creates the unit, the job saves the relation."""
+    """The popup of the job inline only creates the unit, the job saves the
+    relation and moves the unit into its area."""
     admin_user = get_user_model().objects.create_superuser(
         username="admin", password="password"
     )
@@ -311,7 +320,9 @@ def test_popup_add_form_leaves_out_the_jobs(
     plain_request.user = admin_user
 
     assert "jobs" not in unit_admin.get_fields(popup_request)
+    assert "area" not in unit_admin.get_fields(popup_request)
     assert "jobs" in unit_admin.get_fields(plain_request)
+    assert "area" in unit_admin.get_fields(plain_request)
 
 
 def test_saving_the_popup_form_creates_no_job_relation(
@@ -339,3 +350,79 @@ def test_saving_the_popup_form_creates_no_job_relation(
     assert response.status_code == 200
     unit = Unit.objects.get(title="Dough")
     assert not unit.jobs.exists()
+
+
+def _word_inline_formset(
+    unit: Unit, word: Word
+) -> BaseInlineFormSet[UnitWordRelation, Unit, UnitWordRelationForm]:
+    """Build the word inline of the unit with one new row that links the word."""
+    formset_class = inlineformset_factory(
+        Unit,
+        UnitWordRelation,
+        form=UnitWordRelationForm,
+        formset=WordInlineFormSet,
+        fields=["word"],
+        extra=0,
+    )
+    return formset_class(
+        {
+            "words-TOTAL_FORMS": "1",
+            "words-INITIAL_FORMS": "0",
+            "words-0-word": str(word.pk),
+        },
+        instance=unit,
+        prefix="words",
+    )
+
+
+def test_word_without_units_is_moved_into_the_area_of_the_unit(
+    db: None, main_app_area: Area
+) -> None:
+    """A word created from the popup of the inline ends up in the unit's area."""
+    area = Area.objects.create(name="Kolping")
+    unit = Unit.objects.create(title="Dough", area=area)
+    word = Word.objects.create(word="Mehl", singular_article=1, area=main_app_area)
+
+    formset = _word_inline_formset(unit, word)
+    assert formset.is_valid(), (formset.errors, formset.non_form_errors())
+    formset.save()
+
+    word.refresh_from_db()
+    assert word.area == area
+    assert list(unit.words.all()) == [word]
+
+
+def test_word_used_in_a_unit_of_another_area_is_rejected(
+    db: None, main_app_area: Area
+) -> None:
+    area = Area.objects.create(name="Kolping")
+    unit = Unit.objects.create(title="Dough", area=area)
+    other_unit = Unit.objects.create(title="Bread", area=main_app_area)
+    word = Word.objects.create(word="Mehl", singular_article=1, area=main_app_area)
+    other_unit.words.add(word)
+
+    formset = _word_inline_formset(unit, word)
+
+    assert not formset.is_valid()
+    word.refresh_from_db()
+    assert word.area == main_app_area
+
+
+def test_word_popup_leaves_out_the_area_and_the_units(
+    db: None, request_factory: RequestFactory
+) -> None:
+    """The popup of the word inline only creates the word, the unit saves the
+    relation and moves the word into its area."""
+    word_admin = WordAdmin(Word, admin.site)
+    admin_user = get_user_model().objects.create_superuser(
+        username="admin", password="password"
+    )
+    popup_request = request_factory.get("/", {"_popup": "1"})
+    popup_request.user = admin_user
+    plain_request = request_factory.get("/")
+    plain_request.user = admin_user
+
+    assert "area" not in flatten_fieldsets(word_admin.get_fieldsets(popup_request))
+    assert "area" in flatten_fieldsets(word_admin.get_fieldsets(plain_request))
+    assert WordUnitInline not in word_admin.get_inlines(popup_request, None)
+    assert WordUnitInline in word_admin.get_inlines(plain_request, None)

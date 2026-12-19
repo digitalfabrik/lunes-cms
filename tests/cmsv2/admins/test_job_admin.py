@@ -15,11 +15,16 @@ from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser, User
 from django.contrib.messages.storage.fallback import FallbackStorage
+from django.forms import BaseInlineFormSet, inlineformset_factory
 from django.http import HttpRequest
 from django.template.response import TemplateResponse
 from django.test import RequestFactory
 
-from lunes_cms.cmsv2.admins.job_admin import ArchivedFilter, JobAdmin
+from lunes_cms.cmsv2.admins.job_admin import (
+    ArchivedFilter,
+    JobAdmin,
+    UnitJobInlineFormSet,
+)
 from lunes_cms.cmsv2.models import Area, Job, Review, Unit, UnitWordRelation, Word
 from tests.cmsv2.helpers import PermissionClient
 
@@ -338,3 +343,79 @@ def test_assign_to_user_only_assigns_jobs_of_the_area_of_the_user(
     )
 
     assert [review.unit_word for review in Review.objects.all()] == [own_unit_word]
+
+
+def _unit_job_formset(job: Job, unit: Unit) -> BaseInlineFormSet:
+    """Build the unit inline of the job with one new row that links the unit."""
+    formset_class = inlineformset_factory(
+        Job,
+        Unit.jobs.through,
+        formset=UnitJobInlineFormSet,
+        fields=["unit"],
+        extra=0,
+    )
+    return formset_class(
+        {
+            "units-TOTAL_FORMS": "1",
+            "units-INITIAL_FORMS": "0",
+            "units-0-unit": str(unit.pk),
+        },
+        instance=job,
+        prefix="units",
+    )
+
+
+def test_unit_without_jobs_is_moved_into_the_area_of_the_job(
+    db: None, main_app_area: Area
+) -> None:
+    """A unit created from the popup of the inline ends up in the job's area,
+    together with its words."""
+    area = Area.objects.create(name="Kolping")
+    job = Job.objects.create(name="Baker", area=area)
+    unit = Unit.objects.create(title="Dough", area=main_app_area)
+    word = Word.objects.create(word="Mehl", singular_article=1, area=main_app_area)
+    unit.words.add(word)
+
+    formset = _unit_job_formset(job, unit)
+    assert formset.is_valid(), formset.non_form_errors()
+    formset.save()
+
+    unit.refresh_from_db()
+    word.refresh_from_db()
+    assert unit.area == area
+    assert word.area == area
+    assert list(unit.jobs.all()) == [job]
+
+
+def test_unit_with_a_job_of_another_area_is_rejected(
+    db: None, main_app_area: Area
+) -> None:
+    area = Area.objects.create(name="Kolping")
+    job = Job.objects.create(name="Baker", area=area)
+    unit = Unit.objects.create(title="Dough", area=main_app_area)
+    unit.jobs.add(Job.objects.create(name="Cook", area=main_app_area))
+
+    formset = _unit_job_formset(job, unit)
+
+    assert not formset.is_valid()
+    unit.refresh_from_db()
+    assert unit.area == main_app_area
+
+
+def test_unit_without_jobs_but_with_shared_words_is_rejected(
+    db: None, main_app_area: Area
+) -> None:
+    """Its words would be dragged into the area of the job, so it is not moved."""
+    area = Area.objects.create(name="Kolping")
+    job = Job.objects.create(name="Baker", area=area)
+    unit = Unit.objects.create(title="Dough", area=main_app_area)
+    other_unit = Unit.objects.create(title="Bread", area=main_app_area)
+    word = Word.objects.create(word="Mehl", singular_article=1, area=main_app_area)
+    unit.words.add(word)
+    other_unit.words.add(word)
+
+    formset = _unit_job_formset(job, unit)
+
+    assert not formset.is_valid()
+    unit.refresh_from_db()
+    assert unit.area == main_app_area

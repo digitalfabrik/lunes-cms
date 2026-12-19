@@ -21,8 +21,10 @@ from tablib import Dataset
 
 from ..areas import (
     move_job_to_area,
+    move_unit_to_area,
     scope_jobs,
     validate_job_area,
+    validate_unit_area,
     validate_unit_jobs,
     visible_unit_word_relations,
 )
@@ -81,11 +83,20 @@ class UnitJobInlineFormSet(BaseInlineFormSet):
     the same unit are not checked again: when the job is moved into another
     area, its units are moved along (see
     :func:`~lunes_cms.cmsv2.areas.move_job_to_area`).
+
+    A unit that is not assigned to any job yet, such as one just created from
+    the popup of the inline, is moved into the area of the job instead, along
+    with its words (see :func:`~lunes_cms.cmsv2.areas.move_unit_to_area`).
     """
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.units_to_move: list[Unit] = []
 
     def clean(self) -> None:
         super().clean()
         job = self.instance
+        self.units_to_move = []
         for form in self.forms:
             if not form.cleaned_data or form.cleaned_data.get("DELETE"):
                 continue
@@ -97,7 +108,18 @@ class UnitJobInlineFormSet(BaseInlineFormSet):
             other_jobs = (
                 list(unit.jobs.exclude(pk=job.pk)) if job.pk else list(unit.jobs.all())
             )
+            if not other_jobs and unit.area_id != job.area_id:
+                validate_unit_area(unit, job.area)
+                self.units_to_move.append(unit)
+                continue
             validate_unit_jobs([job, *other_jobs], unit.area)
+
+    def save(self, commit: bool = True) -> list[Any]:
+        for unit in self.units_to_move:
+            unit.area = self.instance.area
+            unit.save(update_fields=["area"])
+            move_unit_to_area(unit)
+        return super().save(commit)
 
 
 class UnitInline(admin.TabularInline):
