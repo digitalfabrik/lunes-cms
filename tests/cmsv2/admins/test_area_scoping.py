@@ -597,6 +597,11 @@ def test_codes_are_managed_on_the_area_page(area: Area, client: Client) -> None:
     )
     client.force_login(superuser)
     url = f"/en/admin/cmsv2/area/{area.pk}/change/"
+    response = client.get(url)
+    assert response.status_code == 200
+    assert b"codes-TOTAL_FORMS" in response.content
+    assert b"access_tokens-" not in response.content
+
     form_data = {
         "name": area.name,
         "admins": [],
@@ -606,10 +611,6 @@ def test_codes_are_managed_on_the_area_page(area: Area, client: Client) -> None:
         "codes-MAX_NUM_FORMS": "1000",
         "codes-0-id": "",
         "codes-0-area": str(area.pk),
-        "access_tokens-TOTAL_FORMS": "0",
-        "access_tokens-INITIAL_FORMS": "0",
-        "access_tokens-MIN_NUM_FORMS": "0",
-        "access_tokens-MAX_NUM_FORMS": "0",
     }
 
     rejected = client.post(url, {**form_data, "codes-0-code": "short"})
@@ -802,10 +803,6 @@ def _area_form_data(**overrides: str) -> dict[str, str]:
         "codes-INITIAL_FORMS": "0",
         "codes-MIN_NUM_FORMS": "0",
         "codes-MAX_NUM_FORMS": "1000",
-        "access_tokens-TOTAL_FORMS": "0",
-        "access_tokens-INITIAL_FORMS": "0",
-        "access_tokens-MIN_NUM_FORMS": "0",
-        "access_tokens-MAX_NUM_FORMS": "0",
         **overrides,
     }
 
@@ -925,50 +922,142 @@ def test_area_admin_edits_their_own_area_through_the_admin(
     assert AreaCode.objects.filter(area=area, code="KOLPING9").exists()
 
 
-def test_area_admin_revokes_tokens_of_their_own_area_only(
-    area: Area, client: Client
+TOKEN_LIST_URL = "/en/admin/cmsv2/areaaccesstoken/"
+
+
+@pytest.fixture
+def token(area: Area) -> AreaAccessToken:
+    code = AreaCode.objects.create(area=area, code="OWNCODE1")
+    return AreaAccessToken.issue(code, installation_id="device")[0]
+
+
+def test_token_list_is_scoped_and_paginated(
+    area: Area, token: AreaAccessToken, client: Client
 ) -> None:
-    """The tokens inline is the one place an area admin can write to a token."""
     other = Area.objects.create(name="Telc")
-    own_token, _ = AreaAccessToken.issue(
-        AreaCode.objects.create(area=area, code="OWNCODE1")
-    )
-    other_token, _ = AreaAccessToken.issue(
+    foreign, _ = AreaAccessToken.issue(
         AreaCode.objects.create(area=other, code="OTHERCODE1")
     )
     manager = _area_manager(
-        "manager",
-        area,
-        codenames=(
-            "view_area",
-            "change_area",
-            "view_areaaccesstoken",
-            "change_areaaccesstoken",
-        ),
+        "manager", area, codenames=("view_area", "view_areaaccesstoken")
     )
     client.force_login(manager)
+    response = client.get(TOKEN_LIST_URL)
+    assert response.status_code == 200
+    assert token.token_prefix.encode() in response.content
+    assert foreign.token_prefix.encode() not in response.content
+    assert token.token_hash.encode() not in response.content
 
-    def revoke(target: Area, token: AreaAccessToken) -> None:
-        client.post(
-            f"/en/admin/cmsv2/area/{target.pk}/change/",
-            _area_form_data(
-                **{
-                    "access_tokens-TOTAL_FORMS": "1",
-                    "access_tokens-INITIAL_FORMS": "1",
-                    "access_tokens-0-id": str(token.pk),
-                    "access_tokens-0-area": str(target.pk),
-                    "access_tokens-0-revoked": "on",
-                }
-            ),
-        )
+    client.force_login(_user("root", is_staff=True, is_superuser=True))
+    response = client.get(TOKEN_LIST_URL)
+    assert list(response.context["cl"].result_list) == [foreign, token]
+    assert foreign.token_hash.encode() not in response.content
+    for _ in range(24):
+        AreaAccessToken.issue(token.code)
+    response = client.get(TOKEN_LIST_URL)
+    assert len(response.context["cl"].result_list) == 25
+    response = client.get(TOKEN_LIST_URL, {"p": 2})
+    assert list(response.context["cl"].result_list) == [token]
 
-    revoke(other, other_token)
-    other_token.refresh_from_db()
-    assert other_token.revoked is False
 
-    revoke(area, own_token)
-    own_token.refresh_from_db()
-    assert own_token.revoked is True
+def test_area_admin_revokes_tokens_of_their_own_area_only(
+    area: Area, token: AreaAccessToken, client: Client
+) -> None:
+    other = Area.objects.create(name="Telc")
+    foreign, _ = AreaAccessToken.issue(
+        AreaCode.objects.create(area=other, code="OTHERCODE1")
+    )
+    manager = _area_manager(
+        "manager", area, codenames=("change_area", "change_areaaccesstoken")
+    )
+    client.force_login(manager)
+    foreign_url = f"{TOKEN_LIST_URL}{foreign.pk}/change/"
+    assert client.get(foreign_url).status_code == 302
+    client.post(foreign_url, {"revoked": "on"})
+    foreign.refresh_from_db()
+    assert not foreign.revoked
+
+    url = f"{TOKEN_LIST_URL}{token.pk}/change/"
+    response = client.get(url)
+    assert response.status_code == 200
+    assert token.token_hash.encode() not in response.content
+    assert list(response.context["adminform"].form.fields) == ["revoked"]
+    response = client.post(
+        url,
+        {
+            "revoked": "on",
+            "area": other.pk,
+            "code": foreign.code_id,
+            "installation_id": "changed",
+            "token_hash": "changed",
+            "token_prefix": "changed",
+        },
+    )
+    assert response.status_code == 302
+    saved = AreaAccessToken.objects.get(pk=token.pk)
+    assert saved.revoked
+    assert saved.area == area
+    assert saved.code == token.code
+    assert saved.installation_id == token.installation_id
+    assert saved.token_hash == token.token_hash
+    assert saved.token_prefix == token.token_prefix
+
+
+@pytest.mark.parametrize(
+    "codenames",
+    [
+        ("view_area", "view_areaaccesstoken"),
+        ("change_area", "view_areaaccesstoken"),
+        ("view_area", "change_areaaccesstoken"),
+    ],
+)
+def test_token_viewer_cannot_revoke(
+    area: Area, token: AreaAccessToken, client: Client, codenames: tuple[str, ...]
+) -> None:
+    client.force_login(_area_manager("viewer", area, codenames=codenames))
+    url = f"{TOKEN_LIST_URL}{token.pk}/change/"
+    response = client.get(url)
+    assert response.status_code == 200
+    assert token.token_hash.encode() not in response.content
+    assert client.post(url, {"revoked": "on"}).status_code == 403
+    token.refresh_from_db()
+    assert not token.revoked
+
+
+@pytest.mark.parametrize("codenames", [("change_area",), ("change_areaaccesstoken",)])
+def test_token_admin_requires_both_permissions(
+    area: Area, token: AreaAccessToken, client: Client, codenames: tuple[str, ...]
+) -> None:
+    client.force_login(_area_manager("manager", area, codenames=codenames))
+    assert client.get(TOKEN_LIST_URL).status_code == 403
+    url = f"{TOKEN_LIST_URL}{token.pk}/change/"
+    assert client.get(url).status_code == 403
+    assert client.post(url, {"revoked": "on"}).status_code == 403
+
+
+def test_token_admin_requires_an_administered_area(
+    token: AreaAccessToken, client: Client
+) -> None:
+    manager = _area_manager(
+        "manager", codenames=("change_area", "change_areaaccesstoken")
+    )
+    client.force_login(manager)
+    assert client.get(TOKEN_LIST_URL).status_code == 403
+    url = f"{TOKEN_LIST_URL}{token.pk}/change/"
+    assert client.get(url).status_code == 403
+    assert client.post(url, {"revoked": "on"}).status_code == 403
+    token.refresh_from_db()
+    assert not token.revoked
+
+
+def test_superuser_cannot_add_or_delete_tokens(
+    token: AreaAccessToken, client: Client
+) -> None:
+    client.force_login(_user("root", is_staff=True, is_superuser=True))
+    assert client.post(f"{TOKEN_LIST_URL}add/").status_code == 403
+    url = f"{TOKEN_LIST_URL}{token.pk}/delete/"
+    assert client.post(url, {"post": "yes"}).status_code == 403
+    assert list(AreaAccessToken.objects.all()) == [token]
 
 
 def test_area_list_shows_an_area_admin_only_their_own_areas(
@@ -1118,10 +1207,6 @@ def test_a_new_area_is_saved_with_the_typed_code(client: Client) -> None:
             "codes-MAX_NUM_FORMS": "1000",
             "codes-0-id": "",
             "codes-0-code": "TESTKURS2026",
-            "access_tokens-TOTAL_FORMS": "0",
-            "access_tokens-INITIAL_FORMS": "0",
-            "access_tokens-MIN_NUM_FORMS": "0",
-            "access_tokens-MAX_NUM_FORMS": "0",
         },
     )
 
