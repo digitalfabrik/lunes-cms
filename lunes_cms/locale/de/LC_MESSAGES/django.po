@@ -2978,6 +2978,10 @@ msgid "Word currently under review"
 msgstr "Aktuell zu prüfende Vokabel"
 
 #: expert_access/templates/review_view.html
+msgid "At the moment there is no example sentence for this word."
+msgstr "Der Vokabel wurde noch kein Beispielsatz zugewiesen."
+
+#: expert_access/templates/review_view.html
 msgid "At the moment there is no word type for this word."
 msgstr "Der Vokabel wurde noch keine Wortart zugewiesen."
 
