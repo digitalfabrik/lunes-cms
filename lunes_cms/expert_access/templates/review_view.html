@@ -42,6 +42,13 @@
                     <span>{{ current_review.unit_word.word.word }}</span>
                     <span class="word__article">{{ current_review.unit_word.word.singular_article_as_text }}</span>
                 </h1>
+                <p class="word__example-sentence">
+                {% if current_review.unit_word.word.example_sentence %}
+                    {{ current_review.unit_word.word.example_sentence }}
+                {% else %}
+                    <em>{% translate "At the moment there is no example sentence for this word." %}</em>
+                {% endif %}
+                </p>
                 <p class="word-meta">
                     {% if current_review.unit_word.word.word_type %}
                         {{ current_review.unit_word.word.get_word_type_display }}

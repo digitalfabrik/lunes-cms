@@ -264,6 +264,12 @@ main {
     color: var(--text-muted);
 }
 
+.word__example-sentence {
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
 .word-meta {
     margin: 0;
     color: var(--primary);
