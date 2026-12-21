@@ -951,6 +951,12 @@ msgstr "%(count)d Benachrichtigung(en) als ungelesen markiert."
 msgid "Meta information"
 msgstr "Meta-Informationen"
 
+#: cmsv2/admins/review_admin.py cmsv2/admins/word_filters.py
+#: cmsv2/models/review.py cmsv2/models/unit.py
+#: cmsv2/templates/admin/image_prompt_info.html
+msgid "Unit"
+msgstr "Einheit"
+
 #: cmsv2/admins/review_admin.py
 msgid "word and article"
 msgstr "Wort und Artikel"
@@ -1318,11 +1324,6 @@ msgstr "Bildquelle"
 #: cmsv2/templates/admin/image_prompt_info.html cmsv2/views/import_csv_view.py
 msgid "Job"
 msgstr "Beruf"
-
-#: cmsv2/admins/word_filters.py cmsv2/models/review.py cmsv2/models/unit.py
-#: cmsv2/templates/admin/image_prompt_info.html
-msgid "Unit"
-msgstr "Einheit"
 
 #: cmsv2/admins/word_filters.py
 msgid "Example sentence text"
