@@ -1,3 +1,4 @@
+from django.contrib import admin
 from django.utils.html import format_html
 from django.utils.safestring import SafeString
 from django.utils.translation import gettext_lazy as _
@@ -48,7 +49,11 @@ class ReviewAdmin(BaseAdmin):
             },
         ),
     ]
-    list_filter = ["review_status", "reviewer"]
+    list_filter = [
+        ("unit_word__unit", admin.RelatedOnlyFieldListFilter),
+        "review_status",
+        "reviewer",
+    ]
     search_fields = ["unit_word__word__word"]
     readonly_fields = [
         "word_and_article",
@@ -64,10 +69,12 @@ class ReviewAdmin(BaseAdmin):
         "assigned_at",
         "completed_at",
     ]
+    ordering = ["unit_word__unit__title", "unit_word__unit_id"]
     list_display = [
         "word_and_article",
         "word_type",
         "unit",
+        "jobs",
         "styled_review_status",
         "styled_reviewer",
     ]
