@@ -720,14 +720,6 @@ msgstr "Code"
 msgid "codes"
 msgstr "Codes"
 
-#: cmsv2/admins/area_admin.py
-msgid "access token"
-msgstr "Zugangstoken"
-
-#: cmsv2/admins/area_admin.py
-msgid "access tokens"
-msgstr "Zugangstoken"
-
 #: cmsv2/admins/area_admin.py cmsv2/models/area.py
 msgid "administrators"
 msgstr "Administratoren"

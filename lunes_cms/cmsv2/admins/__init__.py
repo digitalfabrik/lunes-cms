@@ -1,3 +1,4 @@
+from .area_access_token_admin import AreaAccessTokenAdmin
 from .area_admin import AreaAdmin
 from .feedback_admin import FeedbackAdmin
 from .image_prompt_admin import ImagePromptAdmin
@@ -10,6 +11,7 @@ from .user_admin import LunesUserAdmin
 from .word_admin import WordAdmin
 
 __all__ = [
+    "AreaAccessTokenAdmin",
     "AreaAdmin",
     "JobAdmin",
     "WordAdmin",

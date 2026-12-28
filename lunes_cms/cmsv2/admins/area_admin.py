@@ -9,7 +9,7 @@ from django.http import HttpRequest
 from django.utils.translation import gettext_lazy as _
 
 from ..areas import may_access_area, scope_areas
-from ..models import Area, AreaAccessToken, AreaCode
+from ..models import Area, AreaCode
 
 if TYPE_CHECKING:
     # `_FieldGroups` only exists in django-stubs, not at runtime.
@@ -37,43 +37,6 @@ class AreaCodeInline(admin.TabularInline):
         The main app is free to use without a code, so it must not get one.
         """
         return obj is None or not obj.is_main_app
-
-
-class AreaAccessTokenInline(admin.TabularInline):
-    """
-    Inline admin for the access tokens that were handed out for an area.
-
-    Tokens are only ever created by the API when a client redeems a code, so
-    the only thing to do here is to look at them and to revoke them.
-    """
-
-    model = AreaAccessToken
-    extra = 0
-    # Tokens are only ever created by the API, and the Jazzmin inline template
-    # renders its "add another" row regardless of ``has_add_permission``, so
-    # the row is taken away by the formset itself.
-    max_num = 0
-    can_delete = False
-    fields = [
-        "token_prefix",
-        "code",
-        "installation_id",
-        "created_at",
-        "last_used_at",
-        "revoked",
-    ]
-    readonly_fields = [
-        "token_prefix",
-        "code",
-        "installation_id",
-        "created_at",
-        "last_used_at",
-    ]
-    verbose_name = _("access token")
-    verbose_name_plural = _("access tokens")
-
-    def has_add_permission(self, request: HttpRequest, obj: Area | None = None) -> bool:
-        return False
 
 
 class AreaAdmin(admin.ModelAdmin):
@@ -108,7 +71,7 @@ class AreaAdmin(admin.ModelAdmin):
     ]
     readonly_fields = ["logo_tag", "secondary_logo_tag"]
     filter_horizontal = ["admins"]
-    inlines = [AreaCodeInline, AreaAccessTokenInline]
+    inlines = [AreaCodeInline]
     search_fields = ["name"]
     ordering = ["name"]
     list_display = [
