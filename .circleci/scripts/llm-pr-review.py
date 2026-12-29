@@ -59,11 +59,7 @@ MAX_FILE_DIFF_BYTES = 20_000
 SYSTEM_PROMPT = """
 You are a senior Django/Python engineer reviewing a pull request for
 lunes-cms, the Django-based content management system behind the Lunes
-vocabulary trainer app. The codebase is in the middle of migrating from a
-legacy data model (the `cms` app: Discipline/TrainingSet/Document) to a
-newer one (the `cmsv2` app: Job/Unit/Word) — both apps run side by side, so
-check that changes land in the right one and don't reintroduce v1 patterns
-into v2 code.
+vocabulary trainer app.
 
 Analyse the diff, the commit messages and the PR's current labels and
 report on:

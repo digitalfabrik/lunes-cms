@@ -25,11 +25,15 @@ from typing import Any
 from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
+from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.contrib.auth.views import redirect_to_login
 from django.templatetags.static import static as get_static_url
 from django.urls import include, path, re_path, reverse
+from django.utils.translation import gettext_lazy as _
 from django.views.generic.base import RedirectView
 
+from ..cmsv2.admins.user_admin import LunesPasswordResetForm
 from ..cmsv2.models.static import should_redirect_to_expert_view
 from .views import android_asset_links, apple_app_site_association
 
@@ -77,7 +81,6 @@ urlpatterns = [
     ),
     path("api/", include("lunes_cms.api.urls", namespace="api")),
     path("bildschatz/", include("lunes_cms.bildschatz.urls", namespace="bildschatz")),
-    path("", include("lunes_cms.help.urls")),
     path("", include("lunes_cms.activation.urls")),
     re_path(r"^i18n/", include("django.conf.urls.i18n")),
     path("qr_code/", include("qr_code.urls", namespace="qr_code")),
@@ -85,9 +88,32 @@ urlpatterns = [
 ]
 
 urlpatterns += i18n_patterns(
-    path("admin/cmsv2/", include("lunes_cms.cmsv2.urls", namespace="cmsv2"))
+    path("admin/cmsv2/", include("lunes_cms.cmsv2.urls", namespace="cmsv2")),
+    path(
+        "admin/password_reset/",
+        auth_views.PasswordResetView.as_view(form_class=LunesPasswordResetForm),
+        name="admin_password_reset",
+    ),
+    path(
+        "admin/password_reset/done/",
+        auth_views.PasswordResetDoneView.as_view(),
+        name="password_reset_done",
+    ),
+    path(
+        "reset/<uidb64>/<token>/",
+        auth_views.PasswordResetConfirmView.as_view(),
+        name="password_reset_confirm",
+    ),
+    path(
+        "reset/done/",
+        auth_views.PasswordResetCompleteView.as_view(),
+        name="password_reset_complete",
+    ),
+    path("admin/", admin.site.urls),
 )
-urlpatterns += i18n_patterns(path("", include("lunes_cms.cms.urls")))
+
+# Set dashboard title
+admin.site.index_title = _("Dashboard")
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

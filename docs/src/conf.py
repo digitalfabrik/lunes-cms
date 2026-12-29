@@ -92,10 +92,10 @@ intersphinx_mapping = {
 intersphinx_timeout = 5
 #: Render type hints with their fully qualified path for readability.
 autodoc_typehints_format = "fully-qualified"
-#: Several models (e.g. ``Discipline``) are both defined in a submodule and
+#: Several models (e.g. ``Word``) are both defined in a submodule and
 #: re-exported from their package's ``__init__.py``, so autodoc documents them
-#: as two separate objects. Self-referential fields (e.g. MPTT's ``parent``)
-#: then produce a short ``~Discipline`` cross-reference that matches both by
+#: as two separate objects. Fields referring to them then produce a short
+#: ``~Word`` cross-reference that matches both by
 #: suffix and can't be resolved uniquely — harmless, but ``-W`` turns it into
 #: a build failure. Suppress just this warning subtype, not others.
 suppress_warnings = ["ref.python"]

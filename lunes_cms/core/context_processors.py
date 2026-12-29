@@ -9,8 +9,6 @@ from typing import Any
 from django.conf import settings
 from django.http import HttpRequest
 
-from ..cms.feedback_filter import filter_feedback_by_creator
-from ..cms.models import Feedback
 from ..cmsv2.feedback_filter import (
     filter_feedback_by_creator_and_area as filter_feedbackv2_by_creator_and_area,
 )
@@ -36,26 +34,6 @@ def legal_links_processor(  # pylint: disable=unused-argument
         "privacy_policy_url": settings.PRIVACY_POLICY_URL,
         "imprint_url": settings.IMPRINT_URL,
     }
-
-
-def feedback_processor(request: HttpRequest) -> dict[str, Any]:
-    """
-    This context processor injects the number of unread feedback entries into the template context.
-
-    :param request: The current http request
-    :type request: ~django.http.HttpRequest
-
-    :return: The template context containing the number of unread feedback entries
-    :rtype: dict
-    """
-    unread_feedback_entries = Feedback.objects.filter(read_by=None)
-
-    if not request.user.is_superuser:
-        unread_feedback_entries = filter_feedback_by_creator(
-            unread_feedback_entries, request.user
-        )
-
-    return {"unread_feedback_count": unread_feedback_entries.count()}
 
 
 def feedbackv2_processor(request: HttpRequest) -> dict[str, Any]:
