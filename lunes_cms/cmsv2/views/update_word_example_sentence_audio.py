@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.http import HttpRequest, JsonResponse
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from ..areas import visible_words
 from ..models import Word
+from ..uploads import clean_upload, invalid_upload, validate_audio_file_upload
 from ..utils import cache_busted_url, is_not_blank
 from .decorators import json_not_found, require_any_permission_json
 
@@ -35,15 +37,17 @@ def update_word_example_sentence_audio(
     action = request.POST.get("action")
 
     if action in ("add", "replace"):
-        error = None
-        if not is_not_blank(word.example_sentence):
-            error = _("The word has no example sentence")
-        elif "audio" not in request.FILES:
-            error = _("No audio file provided")
-        if error:
-            return JsonResponse({"status": "error", "message": error}, status=400)
-
-        word.example_sentence_audio = request.FILES["audio"]
+        try:
+            if not is_not_blank(word.example_sentence):
+                raise ValidationError(_("The word has no example sentence"))
+            uploaded_file = clean_upload(
+                request.FILES.get("audio"),
+                validate_audio_file_upload,
+                _("No audio file provided"),
+            )
+        except ValidationError as e:
+            return invalid_upload(e)
+        word.example_sentence_audio = uploaded_file
         word.save()
 
         return JsonResponse(

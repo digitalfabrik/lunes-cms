@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.http import HttpRequest, JsonResponse
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from ..areas import visible_unit_word_relations
 from ..models.unit import UnitWordRelation
+from ..uploads import clean_upload, invalid_upload, validate_image_upload
 from .decorators import require_any_permission_json
 
 
@@ -35,12 +37,15 @@ def update_unitword_image(request: HttpRequest, unitword_id: int) -> JsonRespons
     action = request.POST.get("action")
 
     if action in ("add", "replace"):
-        if "image" not in request.FILES:
-            return JsonResponse(
-                {"status": "error", "message": _("No image provided")}, status=400
+        try:
+            uploaded_file = clean_upload(
+                request.FILES.get("image"),
+                validate_image_upload,
+                _("No image provided"),
             )
-
-        unitword.image = request.FILES["image"]
+        except ValidationError as e:
+            return invalid_upload(e)
+        unitword.image = uploaded_file
         unitword.save()
 
         return JsonResponse(

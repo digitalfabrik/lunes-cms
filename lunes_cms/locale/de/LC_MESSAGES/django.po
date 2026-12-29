@@ -2584,6 +2584,10 @@ msgstr "Weitere Filter"
 msgid "Search term"
 msgstr "Suchbegriff"
 
+#: cmsv2/uploads.py
+msgid "Invalid image file! Use: .jpg .png .webp"
+msgstr "Ungültige Bilddatei! Erlaubt: .jpg .png .webp"
+
 #: cmsv2/utils.py
 msgid "Regenerate example sentence"
 msgstr "Beispielsatz neu generieren"

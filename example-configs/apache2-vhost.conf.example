@@ -5,7 +5,7 @@
 # On Debian/Ubuntu systems, replace the content of the /etc/apache2/sites-enabled/default
 #
 # To activate the required modules, run:
-# sudo a2enmod ssl rewrite proxy proxy_http
+# sudo a2enmod ssl rewrite proxy proxy_http headers
 #
 # If you have certbot installed, use it to obtain a certificate with
 # certbot certonly --webroot --webroot-path=/var/www/html/ -d example.com
@@ -38,5 +38,20 @@
         ProxyPass /media/ !
         ProxyPass "/"  "http://localhost:8080/"
         ProxyPassReverse "/"  "http://localhost:8080/"
+
+        # Uploaded media is user content: serve it as plain files only. No
+        # handler (PHP, CGI, ...) may run for it, browsers must not guess its
+        # type, and a document opened from it runs in a sandbox without
+        # access to the CMS origin.
+        <Directory /var/www/lunes-cms/media>
+                Options -ExecCGI -Indexes -Includes
+                AllowOverride None
+                SetHandler None
+                <IfModule mod_php.c>
+                        php_admin_flag engine off
+                </IfModule>
+                Header always set X-Content-Type-Options "nosniff"
+                Header always set Content-Security-Policy "sandbox; default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'"
+        </Directory>
 </VirtualHost>
 

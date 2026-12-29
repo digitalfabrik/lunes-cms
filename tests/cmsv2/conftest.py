@@ -9,6 +9,8 @@ from unittest import mock
 
 import pytest
 from django.contrib.auth.models import Group, Permission, User
+from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import UploadedFile
 from pytest_django import Settings
 
 from lunes_cms.cmsv2.models import Area, Word
@@ -22,6 +24,24 @@ def bypass_audio_conversion() -> Generator[None, None, None]:
     audio file is set. Tests feed dummy bytes through, so skip the conversion.
     """
     with mock.patch.object(Word, "convert_audio", lambda self: None):
+        yield
+
+
+def _fake_probe(uploaded_file: UploadedFile) -> None:
+    """Accept the dummy mp3 bytes of the tests, reject anything else."""
+    content = uploaded_file.read(3)
+    uploaded_file.seek(0)
+    if content != b"ID3":
+        raise ValidationError({"audio": "Invalid audio file"})
+
+
+@pytest.fixture(autouse=True)
+def bypass_audio_probe() -> Generator[None, None, None]:
+    """
+    The upload views probe audio with ffmpeg, which isn't installed everywhere
+    (e.g. CI). Stand in for the probe, accepting files that start like an mp3.
+    """
+    with mock.patch("lunes_cms.cmsv2.uploads.validate_audio_upload", _fake_probe):
         yield
 
 

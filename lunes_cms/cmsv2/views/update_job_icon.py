@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.http import HttpRequest, JsonResponse
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from ..areas import visible_jobs
 from ..models import Job
+from ..uploads import clean_upload, invalid_upload, validate_image_upload
 from .decorators import require_any_permission_json
 
 
@@ -34,12 +36,13 @@ def update_job_icon(request: HttpRequest, job_id: int) -> JsonResponse:
     action = request.POST.get("action")
 
     if action in ("add", "replace"):
-        if "icon" not in request.FILES:
-            return JsonResponse(
-                {"status": "error", "message": _("No icon provided")}, status=400
+        try:
+            uploaded_file = clean_upload(
+                request.FILES.get("icon"), validate_image_upload, _("No icon provided")
             )
-
-        job.icon = request.FILES["icon"]
+        except ValidationError as e:
+            return invalid_upload(e)
+        job.icon = uploaded_file
         job.save()
 
         return JsonResponse(
