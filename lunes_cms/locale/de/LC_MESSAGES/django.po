@@ -192,7 +192,7 @@ msgstr "Nein"
 
 #: cms/admins/document_resource.py cmsv2/admins/word_admin_list_renderers.py
 #: cmsv2/admins/word_export_resource.py cmsv2/admins/word_filters.py
-#: cmsv2/models/static.py
+#: cmsv2/models/static.py expert_access/templates/review_view.html
 msgid "Example sentence"
 msgstr "Beispielsatz"
 
@@ -2136,6 +2136,14 @@ msgid "Bad audio quality"
 msgstr "Audioqualität mangelhaft"
 
 #: cmsv2/models/static.py
+msgid "Bad quality of example sentence"
+msgstr "Qualität des Beispielsatzes mangelhaft"
+
+#: cmsv2/models/static.py
+msgid "Bad quality of example sentence audio"
+msgstr "Qualität des Audios des Beispielsatzes mangelhaft"
+
+#: cmsv2/models/static.py
 msgid "Other"
 msgstr "Sonstiges"
 
@@ -2992,6 +3000,18 @@ msgstr "Vokabel abspielen"
 #: expert_access/templates/review_view.html
 msgid "There is no audio for this word yet."
 msgstr "Der Vokabel wurde noch kein Audio zugewiesen."
+
+#: expert_access/templates/review_view.html
+msgid "Play example sentence"
+msgstr "Beispielsatz abspielen"
+
+#: expert_access/templates/review_view.html
+msgid "At the moment there is no audio for the example sentence of this word"
+msgstr "Aktuell gibt es noch kein Audio für den Beispielsatz dieses Wortes"
+
+#: expert_access/templates/review_view.html
+msgid "At the moment there is no example sentence for this word"
+msgstr "Aktuell gibt es noch keinen Beispielsatz für dieses Wort"
 
 #: expert_access/templates/review_view.html
 msgid "Approve"

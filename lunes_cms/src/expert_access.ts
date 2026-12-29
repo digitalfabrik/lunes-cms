@@ -1,14 +1,21 @@
-const initAudioPlayer = (): void => {
-    const button = document.querySelector<HTMLButtonElement>("button.media__play")
-    const audio = document.querySelector<HTMLAudioElement>("audio.media__player")
-    const waveform = document.querySelector<HTMLElement>(".media__waveform")
-    if (!button || !audio || !waveform) {
+/*
+ * Wires a play button to the audio element named in its aria-controls.
+ * The waveform is optional: buttons without one only play the recording.
+ */
+const initAudioPlayer = (button: HTMLButtonElement): void => {
+    const audioId = button.getAttribute("aria-controls")
+    const audio = audioId ? document.getElementById(audioId) : null
+    if (!(audio instanceof HTMLAudioElement)) {
         return
     }
+    const waveform = button.closest(".media__audio")?.querySelector<HTMLElement>(".media__waveform")
     let frame = 0
 
     // fills the waveform up to the position the recording is currently at
     const renderProgress = (): void => {
+        if (!waveform) {
+            return
+        }
         let progress = 0
         if (audio.ended) {
             // the last frame can stop just short of the duration
@@ -30,6 +37,12 @@ const initAudioPlayer = (): void => {
     }
 
     button.addEventListener("click", function () {
+        // only one recording plays at a time
+        document.querySelectorAll<HTMLAudioElement>("audio").forEach(function (other) {
+            if (other !== audio) {
+                other.pause()
+            }
+        })
         audio.currentTime = 0
         void audio.play()
     })
@@ -113,6 +126,6 @@ const initFeedbackDialog = (): void => {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    initAudioPlayer()
+    document.querySelectorAll<HTMLButtonElement>("button.media__play").forEach(initAudioPlayer)
     initFeedbackDialog()
 })
