@@ -675,3 +675,44 @@ form:has(:invalid) .button--submit {
         font-size: 1.5rem;
     }
 }
+
+.example {
+    margin-block: 1rem;
+    padding: 1rem;
+    border: 1px solid rgb(255 255 255 / 12%); /* an .media__tile angleichen */
+    border-radius: 0.75rem;
+    text-align: left;
+}
+
+.example__title {
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #8f9baa;
+}
+
+.example__content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.example__play {
+    flex: none;
+    min-width: 1rem;
+    min-height: 1rem;
+}
+
+.example-no-audio {
+    width: 15rem;
+}
+
+.example__play:focus-visible {
+    outline: 0.125rem solid #7b95f6;
+    outline-offset: 0.125rem;
+}
+
+.example__sentence {
+    margin: 0;
+    font-size: 1.125rem;
+}

@@ -15,7 +15,7 @@ from .static import (
 )
 
 if TYPE_CHECKING:
-    from . import Unit
+    from . import Unit, UnitWordRelation, Word
 
 
 def upload_review_suggestions(_: models.Model, filename: str) -> str:
@@ -119,6 +119,17 @@ class Review(models.Model):
         return self.unit_word.word.audio
 
     audio.fget.short_description = _("Audio")  # type: ignore[attr-defined]
+
+    @property
+    def example_sentence_source(self) -> UnitWordRelation | Word:
+        """
+        Returns the object whose example sentence is shown for the reviewed word:
+        the unit's own one if it has one, otherwise the word's. Sentence and audio
+        are both read from it, so they never come from different sources.
+        """
+        if self.unit_word.example_sentence:
+            return self.unit_word
+        return self.unit_word.word
 
     class Meta:
         """

@@ -166,6 +166,12 @@ class ChangeRequestReason(models.TextChoices):
     WRONG_WORD = "WRONG_WORD", _("Wrong word")
     BAD_IMAGE_QUALITY = "BAD_IMAGE_QUALITY", _("Bad image quality")
     BAD_AUDIO_QUALITY = "BAD_AUDIO_QUALITY", _("Bad audio quality")
+    BAD_EXAMPLE_SENTENCE_QUALITY = "BAD_EXAMPLE_SENTENCE_QUALITY", _(
+        "Bad quality of example sentence"
+    )
+    BAD_EXAMPLE_SENTENCE_AUDIO_QUALITY = "BAD_EXAMPLE_SENTENCE_AUDIO_QUALITY", _(
+        "Bad quality of example sentence audio"
+    )
     OTHER = "OTHER", _("Other")
 
 

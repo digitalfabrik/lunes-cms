@@ -44,14 +44,13 @@
                 </h1>
                 <p class="word-meta">
                     {% if current_review.unit_word.word.word_type %}
-                        {{ current_review.unit_word.word.get_word_type_display }}
+                    {{ current_review.unit_word.word.get_word_type_display }}
                     {% else %}
-                        <em>{% translate "At the moment there is no word type for this word." %}</em>
+                    <em>{% translate "At the moment there is no word type for this word." %}</em>
                     {% endif %}
                     <span class="word-meta__separator">&middot;</span>
                     {{ current_review.unit_word.unit }}
                 </p>
-
                 <div class="media">
                     {% with image=current_review.unit_word.image|default:current_review.unit_word.word.image %}
                         <div class="media__tile{% if not image %} media__tile--empty{% endif %}">
@@ -94,6 +93,36 @@
                         </div>
                     {% endwith %}
                 </div>
+
+                {% with example=current_review.example_sentence_source %}
+                <section class="example" aria-labelledby="example-title">
+                        {% if example.example_sentence %}
+                            <h4 class="example__title" id="example-title">{% translate "Example sentence" %}</h4>
+                            <div class="example__content">
+                                {% if example.example_sentence_audio %}
+                                    <button type="button"
+                                            class="media__play example__play"
+                                            aria-controls="example-audio"
+                                            aria-label="{% translate "Play example sentence" %}">
+                                        {% include "icons/play.svg" %}
+                                    </button>
+                                {% else %}
+                                    <i class="example-no-audio">{% translate "At the moment there is no audio for the example sentence of this word" %}</i>
+                                {% endif %}
+                                {% if example.example_sentence %}
+                                <p class="example__sentence">{{ example.example_sentence }}</p>
+                                {% else %}
+                                    <i>{% translate "At the moment there is no example sentence for this word" %}</i>
+                                {% endif %}
+                            </div>
+                            {% if example.example_sentence_audio %}
+                                <audio id="example-audio"
+                                       preload="none"
+                                       src="{{ example.example_sentence_audio.url }}"></audio>
+                            {% endif %}
+                        </section>
+                        {% endif %}
+                {% endwith %}
 
                 <button type="submit" name="review_status" value="APPROVED" class="button button--approve">
                     {% include "icons/tick.svg" %}
